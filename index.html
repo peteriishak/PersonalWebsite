@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peter Ishak · Software developer and electrical engineer</title>
+  <meta name="description" content="Peter Ishak is a software applications developer and electrical engineer who builds LarkLaunch, LarkBeat, LarkVeo and Roadmapit.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10100e" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Peter Ishak">
+  <meta property="og:description" content="Software applications developer and electrical engineer. I build LarkLaunch, LarkBeat, LarkVeo and Roadmapit.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@peteriishak">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- The mark: π for P.I., its bar drawn as a signal going from analog to digital. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pi" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 14q1-3 4-3H16V5.5h8V11h12.5"/>
+      <path d="M12 11v19.5"/>
+      <path d="M28 11v13.5q0 6 6 6"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Peter Ishak, home">
+        <svg aria-hidden="true"><use href="#pi"/></svg>
+        <span>Peter Ishak</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work<sup>04</sup></a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="pill" href="https://x.com/peteriishak" target="_blank" rel="noopener me">Say hello</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-meta mono">
+          <span><b>Peter Ishak</b> · Folio 2026</span>
+          <span>Software applications developer</span>
+          <span>Electrical engineer</span>
+        </div>
+
+        <h1 class="name" aria-label="Peter Ishak">
+          <span class="line l1" aria-hidden="true"><span>Peter</span></span>
+          <span class="line l2" aria-hidden="true"><span><em>Ishak</em><span class="dot">.</span></span></span>
+        </h1>
+
+        <figure class="hero-photo marks">
+          <div class="frame">
+            <img src="assets/peter-profile.webp" width="1200" height="1500" alt="Peter Ishak, in profile, outdoors" fetchpriority="high">
+          </div>
+          <figcaption class="mono"><span>Fig. 00</span><span>P.I. = <span class="pi-glyph">π</span></span></figcaption>
+        </figure>
+
+        <p class="hero-lede">
+          I design and build small, useful software products. I trained as an electrical engineer, and I still build like one:
+          <em>start from the problem, keep the system simple, be honest about its limits.</em>
+        </p>
+
+        <ol class="hero-index" aria-label="Selected work">
+          <li><a href="#larklaunch"><span class="mono">01</span><span>LarkLaunch</span><span class="arr" aria-hidden="true">↓</span></a></li>
+          <li><a href="#larkbeat"><span class="mono">02</span><span>LarkBeat</span><span class="arr" aria-hidden="true">↓</span></a></li>
+          <li><a href="#larkveo"><span class="mono">03</span><span>LarkVeo</span><span class="arr" aria-hidden="true">↓</span></a></li>
+          <li><a href="#roadmapit"><span class="mono">04</span><span>Roadmapit</span><span class="arr" aria-hidden="true">↓</span></a></li>
+        </ol>
+      </div>
+
+      <div class="signal" aria-hidden="true">
+        <div class="wrap">
+          <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path pathLength="1" d="M0 40 L4 35.4 L8 31.1 L12 27.1 L16 23.7 L20 20.9 L24 19.1 L28 18.1 L32 18.1 L36 19.1 L40 20.9 L44 23.7 L48 27.1 L52 31.1 L56 35.4 L60 40.0 L64 44.6 L68 48.9 L72 52.9 L76 56.3 L80 59.1 L84 60.9 L88 61.9 L92 61.9 L96 60.9 L100 59.1 L104 56.3 L108 52.9 L112 48.9 L116 44.6 L120 40.0 L124 35.4 L128 31.1 L132 27.1 L136 23.7 L140 20.9 L144 19.1 L148 18.1 L152 18.1 L156 19.1 L160 20.9 L164 23.7 L168 27.1 L172 31.1 L176 35.4 L180 40.0 L184 44.6 L188 48.9 L192 52.9 L196 56.3 L200 59.1 L204 60.9 L208 61.9 L212 61.9 L216 60.9 L220 59.1 L224 56.3 L228 52.9 L232 48.9 L236 44.6 L240 40.0 L244 35.4 L248 31.1 L252 27.1 L256 23.7 L260 20.9 L264 19.1 L268 18.1 L272 18.1 L276 19.1 L280 20.9 L284 23.7 L288 27.1 L292 31.1 L296 35.4 L300 40.0 L304 44.6 L308 48.9 L312 52.9 L316 56.3 L320 59.1 L324 60.9 L328 61.9 L332 61.9 L336 60.9 L340 59.1 L344 56.3 L348 52.9 L352 48.9 L356 44.6 L360 40.0 L364 35.4 L368 31.1 L372 27.1 L376 23.7 L380 20.9 L384 19.1 L388 18.1 L392 18.1 L396 19.1 L400 20.9 L404 23.7 L408 27.1 L412 31.1 L416 35.4 L420 40.0 L424 44.6 L428 48.9 L432 52.9 L436 56.3 L440 59.1 L444 60.9 L448 61.9 L452 61.9 L456 60.9 L460 59.1 L464 56.3 L468 52.9 L472 48.9 L476 44.6 L480 40.0 L484 35.4 L488 31.1 L492 27.1 L496 23.7 L500 20.9 L504 19.1 L508 18.1 L512 18.1 L516 19.1 L520 20.9 L524 23.7 L528 27.1 L532 31.1 L536 35.4 L540 40.0 L544 44.6 L548 48.9 L552 52.9 L556 56.3 L560 59.1 L564 60.9 L568 61.9 L572 61.9 L576 60.9 L580 59.1 L584 56.3 L588 52.9 L592 48.9 L596 44.6 L600 40.0 V18 H660 V62 H720 V18 H780 V62 H840 V18 H900 V62 H960 V18 H1020 V62 H1080 V18 H1140 V62 H1200 V40"/>
+          </svg>
+          <div class="ruler"></div>
+          <div class="signal-labels mono">
+            <span><i>Analog · </i>Electrical engineering</span>
+            <span class="blue">A / D</span>
+            <span><i>Digital · </i>Software</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-rule mono reveal">
+          <span><b>01</b> · Selected work</span>
+          <span>Four products, all live</span>
+        </div>
+
+        <div class="work-head reveal">
+          <h2 class="display">Things I've built, <em>and still run.</em></h2>
+          <p>Each one began as a problem worth solving properly. They are small on purpose.</p>
+        </div>
+
+        <article class="project" id="larklaunch" style="--tint:#ef7b54; --plate-dot:rgba(60,15,0,.2); --plate-ink:rgba(40,10,0,.75)">
+          <header class="p-head reveal">
+            <span class="p-num mono">01</span>
+            <h3>Lark<em>Launch</em></h3>
+            <p class="p-kicker">A weekly launch leaderboard for SaaS and AI products.</p>
+          </header>
+          <a class="plate" href="https://larklaunch.com" target="_blank" rel="noopener" aria-label="Visit LarkLaunch">
+            <span class="tag l mono">Fig. 01 · Leaderboard</span>
+            <span class="tag r mono">larklaunch.com</span>
+            <div class="screen"><img src="assets/work/larklaunch.webp" width="2000" height="1250" alt="LarkLaunch home page showing this week's leaderboard" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larklaunch-phone.webp" width="780" height="1688" alt="LarkLaunch on a phone" loading="lazy"></div>
+          </a>
+          <div class="p-foot reveal">
+            <p class="p-desc">Makers submit a product, the community upvotes, and the board resets every Monday. It is free to launch, and every submission is reviewed by hand before it goes live.</p>
+            <dl class="p-facts">
+              <div><dt class="mono">Role</dt><dd>Built and run solo</dd></div>
+              <div><dt class="mono">Kind</dt><dd>Launch platform</dd></div>
+              <div class="visit"><a class="link" href="https://larklaunch.com" target="_blank" rel="noopener">larklaunch.com <span class="arr" aria-hidden="true">↗</span></a></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project flip" id="larkbeat" style="--tint:#e2ddd0">
+          <header class="p-head reveal">
+            <span class="p-num mono">02</span>
+            <h3>Lark<em>Beat</em></h3>
+            <p class="p-kicker">Every post planned in one place, published on time.</p>
+          </header>
+          <a class="plate" href="https://larkbeat.com" target="_blank" rel="noopener" aria-label="Visit LarkBeat">
+            <span class="tag l mono">larkbeat.com</span>
+            <span class="tag r mono">Fig. 02 · Scheduler</span>
+            <div class="screen"><img src="assets/work/larkbeat.webp" width="2000" height="1250" alt="LarkBeat home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larkbeat-phone.webp" width="780" height="1688" alt="LarkBeat on a phone" loading="lazy"></div>
+          </a>
+          <div class="p-foot reveal">
+            <p class="p-desc">A social media scheduler for X, Instagram, TikTok and YouTube. One calendar to plan the week, posts that publish at the minute you chose, and a clear view of what worked.</p>
+            <dl class="p-facts">
+              <div><dt class="mono">Role</dt><dd>Founder</dd></div>
+              <div><dt class="mono">Status</dt><dd>In preview</dd></div>
+              <div class="visit"><a class="link" href="https://larkbeat.com" target="_blank" rel="noopener">larkbeat.com <span class="arr" aria-hidden="true">↗</span></a></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project" id="larkveo" style="--tint:#18181b; --plate-dot:rgba(255,255,255,.13); --plate-ink:rgba(245,240,230,.75)">
+          <header class="p-head reveal">
+            <span class="p-num mono">03</span>
+            <h3>Lark<em>Veo</em></h3>
+            <p class="p-kicker">Long videos in. Vertical clips with captions out.</p>
+          </header>
+          <a class="plate" href="https://larkveo.com" target="_blank" rel="noopener" aria-label="Visit LarkVeo">
+            <span class="tag l mono">Fig. 03 · Clipping</span>
+            <span class="tag r mono">larkveo.com</span>
+            <div class="screen"><img src="assets/work/larkveo.webp" width="2000" height="1250" alt="LarkVeo home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larkveo-phone.webp" width="780" height="1688" alt="LarkVeo on a phone" loading="lazy"></div>
+          </a>
+          <div class="p-foot reveal">
+            <p class="p-desc">Paste a link to a podcast, interview or talk. LarkVeo finds the strongest moments, reframes them to 9:16 and adds word-by-word captions, ready to post.</p>
+            <dl class="p-facts">
+              <div><dt class="mono">Studio</dt><dd>LarkLabs</dd></div>
+              <div><dt class="mono">Kind</dt><dd>AI video clipping</dd></div>
+              <div class="visit"><a class="link" href="https://larkveo.com" target="_blank" rel="noopener">larkveo.com <span class="arr" aria-hidden="true">↗</span></a></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project flip" id="roadmapit" style="--tint:#0e6a4d; --plate-dot:rgba(255,255,255,.16); --plate-ink:rgba(236,246,240,.8)">
+          <header class="p-head reveal">
+            <span class="p-num mono">04</span>
+            <h3>Roadmap<em>it</em></h3>
+            <p class="p-kicker">Dynamic learning, at your pace.</p>
+          </header>
+          <a class="plate" href="https://roadmapit.xyz" target="_blank" rel="noopener" aria-label="Visit Roadmapit">
+            <span class="tag l mono">roadmapit.xyz</span>
+            <span class="tag r mono">Fig. 04 · Roadmaps</span>
+            <div class="screen"><img src="assets/work/roadmapit.webp" width="2000" height="1250" alt="Roadmapit home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/roadmapit-phone.webp" width="780" height="1688" alt="Roadmapit on a phone" loading="lazy"></div>
+          </a>
+          <div class="p-foot reveal">
+            <p class="p-desc">AI learning roadmaps. Describe what you want to learn and get a phase-by-phase path with milestones and tasks you can actually follow, then track your progress through it.</p>
+            <dl class="p-facts">
+              <div><dt class="mono">Role</dt><dd>Design and development</dd></div>
+              <div><dt class="mono">Kind</dt><dd>AI learning tool</dd></div>
+              <div class="visit"><a class="link" href="https://roadmapit.xyz" target="_blank" rel="noopener">roadmapit.xyz <span class="arr" aria-hidden="true">↗</span></a></div>
+            </dl>
+          </div>
+        </article>
+
+        <!-- To add a project: copy one <article class="project"> block, change the id, number,
+             copy, links and --tint colour, and add a 16:10 desktop shot plus a phone shot to assets/work/.
+             Add class "flip" to alternate the layout. -->
+
+        <div class="next reveal">
+          <span class="mono">05</span>
+          <p>Something new is usually on the bench.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap">
+        <div class="section-rule mono reveal">
+          <span><b>02</b> · About</span>
+          <span>Engineer first, then builder</span>
+        </div>
+
+        <p class="statement reveal">I'm Peter, a software applications developer and electrical engineer. I work independently, taking products from the <em>first idea</em> to a live site people use.</p>
+
+        <div class="about-grid">
+          <figure class="portrait marks reveal">
+            <div class="frame">
+              <img src="assets/peter.webp" width="1120" height="1400" alt="Portrait of Peter Ishak" loading="lazy">
+            </div>
+            <figcaption class="mono"><span>Fig. 05</span><span>Peter Ishak</span></figcaption>
+          </figure>
+
+          <div class="about-body">
+            <p class="reveal">Engineering taught me to think in systems: what goes in, what should come out, and what can go wrong in between. I bring the same habit to software.</p>
+            <p class="reveal">Most of what I build starts as a problem I ran into myself. Roadmapit exists because most people don't give up on learning for lack of resources. They give up because they don't know what to do next.</p>
+
+            <blockquote class="quote reveal">
+              <p>“I built LarkBeat because posting to X, Instagram and TikTok meant three apps, three sets of rules and a lot of remembering.”</p>
+              <cite class="mono">On starting LarkBeat</cite>
+            </blockquote>
+
+            <p class="reveal">I care about the parts people feel without noticing: typography, spacing, plain language and speed. I would rather ship a small product that does one job well than a large one that does many badly.</p>
+            <p class="reveal">I build in public on X, where I talk about launching, distribution and the daily work of making products on your own.</p>
+
+            <figure class="loop reveal">
+              <svg viewBox="0 0 560 160" role="img" aria-label="Diagram: a problem goes through design, build and launch, and feedback from people using the product loops back to the start.">
+                <text class="m" x="0" y="26">In</text>
+                <text x="0" y="54">Problem</text>
+                <path class="s" d="M70 48H104"/><path class="ah" d="M108 48l-7-3.5v7z"/>
+                <circle class="b" cx="120" cy="48" r="12"/>
+                <path class="s" d="M114 48h12M120 42v12"/>
+                <path class="s" d="M132 48h22"/><path class="ah" d="M160 48l-7-3.5v7z"/>
+                <rect class="b" x="160" y="27" width="96" height="42" rx="3"/>
+                <text x="208" y="54" text-anchor="middle">Design</text>
+                <path class="s" d="M256 48h24"/><path class="ah" d="M286 48l-7-3.5v7z"/>
+                <rect class="b" x="286" y="27" width="96" height="42" rx="3"/>
+                <text x="334" y="54" text-anchor="middle">Build</text>
+                <path class="s" d="M382 48h24"/><path class="ah" d="M412 48l-7-3.5v7z"/>
+                <rect class="b" x="412" y="27" width="96" height="42" rx="3"/>
+                <text x="460" y="54" text-anchor="middle">Launch</text>
+                <path class="s" d="M508 48h42"/><path class="ah" d="M556 48l-7-3.5v7z"/>
+                <text class="m" x="532" y="26">Out</text>
+                <circle class="ahb" cx="530" cy="48" r="2.6"/>
+                <path class="f" d="M530 48V124H120V66"/><path class="ahb" d="M120 61l-3.5 7h7z"/>
+                <text class="m mb" x="325" y="143" text-anchor="middle">Feedback from people using it</text>
+              </svg>
+              <figcaption class="mono">Fig. 06 · How I work, drawn the way I was taught</figcaption>
+            </figure>
+
+            <ol class="principles reveal">
+              <li><b>Free to start</b><span>Every product can be tried without paying, and most without a subscription.</span></li>
+              <li><b>Honest about limits</b><span>If something doesn't work yet, the product page says so.</span></li>
+              <li><b>Done by hand</b><span>Every LarkLaunch submission is reviewed by me, not a filter.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="section-rule mono reveal">
+          <span><b>03</b> · Contact</span>
+          <span>Open to conversations</span>
+        </div>
+
+        <div class="contact-grid">
+          <h2 class="reveal">Let's <em>connect.</em></h2>
+          <div class="contact-side reveal" style="--d:.1s">
+            <div class="avatar"><img src="assets/peter-smile.webp" width="480" height="480" alt="Peter Ishak smiling" loading="lazy"></div>
+            <p>I'm always glad to meet people in tech. The fastest way to reach me is a reply or a message on X.</p>
+          </div>
+        </div>
+
+        <div class="contact-links reveal">
+          <a href="https://x.com/peteriishak" target="_blank" rel="noopener me">
+            <span class="mono">X</span><span class="v">@peteriishak</span><span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <!-- Add your profile URL / address, then uncomment:
+          <a href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener me">
+            <span class="mono">LinkedIn</span><span class="v">Peter Ishak</span><span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:YOU@EXAMPLE.COM">
+            <span class="mono">Email</span><span class="v">you@example.com</span><span class="arr" aria-hidden="true">↗</span>
+          </a>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg aria-hidden="true"><use href="#pi"/></svg>
+          <p>Software applications developer and electrical engineer, building small products that do one job well.</p>
+        </div>
+        <div class="footer-col first">
+          <h4 class="mono">Work</h4>
+          <ul>
+            <li><a href="https://larklaunch.com" target="_blank" rel="noopener">LarkLaunch</a></li>
+            <li><a href="https://larkbeat.com" target="_blank" rel="noopener">LarkBeat</a></li>
+            <li><a href="https://larkveo.com" target="_blank" rel="noopener">LarkVeo</a></li>
+            <li><a href="https://roadmapit.xyz" target="_blank" rel="noopener">Roadmapit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="mono">Site</h4>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="mono">Elsewhere</h4>
+          <ul>
+            <li><a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">Peter <em>Ishak</em></div>
+
+    <div class="wrap">
+      <div class="footer-base mono">
+        <span>© 2026 Peter Ishak</span>
+        <span>Set in Fraunces, Instrument Sans and IBM Plex Mono</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
