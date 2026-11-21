@@ -2,6 +2,8 @@
   const header = document.getElementById("site-header");
   const menuBtn = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const heroStage = document.getElementById("hero-stage");
+  const densityTrigger = document.getElementById("density-trigger");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Mobile navigation drawer
@@ -25,6 +27,93 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeMenu();
+    });
+  }
+
+  // Hero symbol density control (default: high/most detailed -> medium -> low -> high)
+  if (heroStage && densityTrigger) {
+    const order = [2, 1, 0];
+    let step = 0;
+    const layers = [...heroStage.querySelectorAll(".math-layer")];
+    const dots = [...densityTrigger.querySelectorAll(".density-dots i")];
+    const glyphs = ["Δ", "∑", "∫"];
+
+    const applyDensity = (level) => {
+      heroStage.dataset.level = String(level);
+      layers.forEach((img) => {
+        img.classList.toggle("is-active", Number(img.dataset.level) === level);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("is-on", idx === level);
+      });
+      const glyphEl = densityTrigger.querySelector(".density-glyph");
+      if (glyphEl) glyphEl.textContent = glyphs[level] || "∑";
+    };
+
+    densityTrigger.addEventListener("click", () => {
+      step = (step + 1) % order.length;
+      applyDensity(order[step]);
+    });
+  }
+
+  // Smooth cursor-hover photo reveal across the mathematical symbol portrait (non-touch pointers)
+  if (heroStage && !reduce) {
+    let targetX = 50;
+    let targetY = 46;
+    let curX = 50;
+    let curY = 46;
+    let hovering = false;
+    let rafId = 0;
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      heroStage.style.setProperty("--mx", `${curX.toFixed(2)}%`);
+      heroStage.style.setProperty("--my", `${curY.toFixed(2)}%`);
+
+      if (hovering || Math.abs(targetX - curX) > 0.15 || Math.abs(targetY - curY) > 0.15) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const setPointer = (e) => {
+      if (e.pointerType === "touch") return;
+      const r = heroStage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      targetX = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+      targetY = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+      if (!hovering) {
+        hovering = true;
+        heroStage.classList.add("is-hovering");
+      }
+      startLoop();
+    };
+
+    heroStage.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
+      hovering = true;
+      const r = heroStage.getBoundingClientRect();
+      if (r.width && r.height) {
+        curX = targetX = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+        curY = targetY = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+        heroStage.style.setProperty("--mx", `${curX.toFixed(2)}%`);
+        heroStage.style.setProperty("--my", `${curY.toFixed(2)}%`);
+      }
+      heroStage.classList.add("is-hovering");
+      startLoop();
+    });
+
+    heroStage.addEventListener("pointermove", setPointer, { passive: true });
+
+    heroStage.addEventListener("pointerleave", () => {
+      hovering = false;
+      heroStage.classList.remove("is-hovering");
     });
   }
 

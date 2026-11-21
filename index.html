@@ -20,11 +20,12 @@
   <meta name="twitter:description" content="Independent software developer and electrical engineer building LarkLaunch, LarkBeat, LarkVeo, and Roadmapit.">
   <meta name="twitter:image" content="https://peterishak.dev/assets/peter-profile.webp">
 
-  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/art/peter-ascii.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="preload" href="assets/art/peter-math-high.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/art/peter-hero-photo.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=6">
 
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -153,15 +154,60 @@
             </div>
           </div>
 
-          <figure class="hero-ascii">
-            <img
-              src="assets/art/peter-ascii.webp"
-              width="1200"
-              height="1559"
-              alt="Colored ASCII art portrait of Peter Ishak"
-              fetchpriority="high"
+          <div class="hero-visual">
+            <div class="hero-stage" id="hero-stage" data-level="2">
+              <img
+                class="math-layer"
+                data-level="0"
+                src="assets/art/peter-math-low.webp"
+                width="1080"
+                height="1440"
+                alt="Portrait of Peter Ishak rendered in low-density mathematical and physics symbols"
+                loading="lazy"
+              >
+              <img
+                class="math-layer"
+                data-level="1"
+                src="assets/art/peter-math-mid.webp"
+                width="1080"
+                height="1440"
+                alt="Portrait of Peter Ishak rendered in medium-density mathematical and physics symbols"
+                loading="lazy"
+              >
+              <img
+                class="math-layer is-active"
+                data-level="2"
+                src="assets/art/peter-math-high.webp"
+                width="1080"
+                height="1440"
+                alt="Portrait of Peter Ishak rendered in fine mathematical and physics symbols"
+                fetchpriority="high"
+              >
+              <img
+                class="photo-reveal"
+                src="assets/art/peter-hero-photo.webp"
+                width="1080"
+                height="1440"
+                alt=""
+                aria-hidden="true"
+              >
+            </div>
+
+            <button
+              class="density-trigger"
+              id="density-trigger"
+              type="button"
+              aria-label="Change portrait symbol density"
+              title="Change symbol density"
             >
-          </figure>
+              <span class="density-glyph" aria-hidden="true">∫</span>
+              <span class="density-dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i class="is-on"></i>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -182,7 +228,7 @@
             </p>
           </div>
 
-          <figure class="dragon-art" aria-hidden="true">
+          <figure class="motif-spot dragon-art" aria-hidden="true">
             <img
               src="assets/art/dragon-line.webp"
               width="932"
@@ -218,12 +264,12 @@
 
           <li class="discipline reveal" style="--d:.12s">
             <span class="mono d-label">Foundation</span>
-            <h3>Electrical &amp; Systems Thinking</h3>
-            <p>Rooted in power and control circuits, signal flow, and closed-loop feedback — solving problems by mapping inputs, outputs, and failure modes.</p>
+            <h3>Electronics &amp; Systems Thinking</h3>
+            <p>Rooted in electronics engineering, analog and digital circuits, signal flow, and feedback systems — solving problems by mapping inputs, outputs, and failure modes.</p>
             <ul class="tags px" aria-label="Focus areas">
+              <li>ELECTRONICS</li>
               <li>CIRCUITS</li>
-              <li>CONTROL</li>
-              <li>FEEDBACK</li>
+              <li>SIGNALS</li>
             </ul>
           </li>
 
@@ -363,8 +409,19 @@
         </article>
 
         <div class="bench reveal">
-          <span class="mono">On the bench</span>
-          <p>Something new is usually in progress — electromechanical simulation, native Linux utilities, and focused web tools.</p>
+          <div class="bench-copy">
+            <span class="mono">On the bench</span>
+            <p>Something new is usually in progress — electromechanical simulation, native Linux utilities, and focused web tools.</p>
+          </div>
+          <figure class="motif-spot wave-art" aria-hidden="true">
+            <img
+              src="assets/art/wave-crane.webp"
+              width="1040"
+              height="362"
+              alt=""
+              loading="lazy"
+            >
+          </figure>
         </div>
       </div>
     </section>
@@ -434,6 +491,15 @@
             <p class="exp-note">
               Every role I take on blends design, engineering, and operations — keeping the distance between a user's problem and the shipped product as short as possible.
             </p>
+            <figure class="motif-spot horizon-art" aria-hidden="true">
+              <img
+                src="assets/art/fuji-horizon.webp"
+                width="1040"
+                height="627"
+                alt=""
+                loading="lazy"
+              >
+            </figure>
           </div>
 
           <ul class="exp-list">
@@ -456,8 +522,8 @@
               </div>
               <div class="exp-detail">
                 <h3>Software Applications Developer — Web &amp; Native Tools</h3>
-                <p>Building Roadmapit for structured AI-assisted learning alongside native Linux desktop applications, including electromechanical power-and-control circuit simulation software and hardware utilities built with C++/Qt and GTK.</p>
-                <div class="exp-meta mono">Roadmapit · Native Linux · Electromechanical Simulation</div>
+                <p>Building Roadmapit for structured AI-assisted learning alongside native Linux desktop applications, including circuit simulation software and hardware utilities built with C++/Qt and GTK.</p>
+                <div class="exp-meta mono">Roadmapit · Native Linux · Circuit Simulation</div>
               </div>
             </li>
 
@@ -467,9 +533,9 @@
                 <span class="mono">Discipline</span>
               </div>
               <div class="exp-detail">
-                <h3>Electrical Engineering — Power, Control &amp; Signal Systems</h3>
-                <p>Formally trained in electrical engineering: circuit analysis, analog-to-digital conversion, power and control systems, and closed-loop feedback design. This foundation continues to shape how I architect resilient, uncluttered software.</p>
-                <div class="exp-meta mono">Systems Analysis · Signal Flow · Hardware Rigor</div>
+                <h3>Electronics Engineering — Circuits &amp; Signal Systems</h3>
+                <p>Formally trained as an electronics engineer: analog and digital circuit design, signal processing, and systems analysis. This foundation continues to shape how I architect resilient, uncluttered software.</p>
+                <div class="exp-meta mono">Electronics · Circuit Design · Signal Systems</div>
               </div>
             </li>
           </ul>
@@ -628,6 +694,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>
