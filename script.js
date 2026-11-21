@@ -1,10 +1,37 @@
 (() => {
+  const root = document.documentElement;
   const header = document.getElementById("site-header");
-  const progressBar = document.querySelector(".scroll-progress span");
-  const creamSection = document.querySelector(".section-cream");
   const menuBtn = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const themeButtons = [...document.querySelectorAll("#theme-toggle, #theme-toggle-mobile")];
+  const darkSections = [...document.querySelectorAll(".surface-charcoal")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Theme switch: Balanced (default) <-> Dark
+  const syncThemeUI = () => {
+    const isDark = root.dataset.theme === "dark";
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(isDark));
+      const label = btn.querySelector(".theme-label");
+      if (label) label.textContent = isDark ? "LIGHT" : "DARK";
+    });
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#111114" : "#F4EFE6");
+  };
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "balanced" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("pi-theme", next);
+      } catch {}
+      syncThemeUI();
+      update();
+    });
+  });
+
+  syncThemeUI();
 
   // Mobile navigation drawer
   if (menuBtn && mobileNav) {
@@ -30,7 +57,7 @@
     });
   }
 
-  // Scroll reveals with viewport fallback for instant anchor jumps
+  // Scroll reveals with viewport fallback for anchor jumps
   const reveals = [...document.querySelectorAll(".reveal")];
   const revealVisible = () => {
     const vh = window.innerHeight;
@@ -82,7 +109,7 @@
     sections.forEach((s) => navIo.observe(s));
   }
 
-  // Header state, adaptive cream-band contrast, reading progress, and gentle plate parallax
+  // Adaptive header contrast (matches charcoal vs cream/white underneath) + gentle plate parallax
   const plates = [...document.querySelectorAll(".plate")];
   let ticking = false;
 
@@ -91,17 +118,15 @@
     const y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 16);
 
-    if (progressBar) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll)).toFixed(4)})`;
-    }
-
-    if (creamSection) {
-      const rect = creamSection.getBoundingClientRect();
-      const headerH = header.offsetHeight || 70;
-      const inCream = rect.top <= headerH * 0.45 && rect.bottom >= headerH + 2;
-      header.classList.toggle("on-cream", inCream);
-    }
+    const headerH = header.offsetHeight || 72;
+    const isDarkTheme = root.dataset.theme === "dark";
+    const overDarkSection =
+      isDarkTheme ||
+      darkSections.some((sec) => {
+        const rect = sec.getBoundingClientRect();
+        return rect.top <= headerH + 2 && rect.bottom > headerH;
+      });
+    header.classList.toggle("on-dark", overDarkSection);
 
     revealVisible();
     if (reduce) return;
