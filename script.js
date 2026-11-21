@@ -1,37 +1,8 @@
 (() => {
-  const root = document.documentElement;
   const header = document.getElementById("site-header");
   const menuBtn = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
-  const themeButtons = [...document.querySelectorAll("#theme-toggle, #theme-toggle-mobile")];
-  const darkSections = [...document.querySelectorAll(".surface-charcoal")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Theme switch: Balanced (default) <-> Dark
-  const syncThemeUI = () => {
-    const isDark = root.dataset.theme === "dark";
-    themeButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isDark));
-      const label = btn.querySelector(".theme-label");
-      if (label) label.textContent = isDark ? "LIGHT" : "DARK";
-    });
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#111114" : "#F4EFE6");
-  };
-
-  themeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const next = root.dataset.theme === "dark" ? "balanced" : "dark";
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem("pi-theme", next);
-      } catch {}
-      syncThemeUI();
-      update();
-    });
-  });
-
-  syncThemeUI();
 
   // Mobile navigation drawer
   if (menuBtn && mobileNav) {
@@ -109,25 +80,13 @@
     sections.forEach((s) => navIo.observe(s));
   }
 
-  // Adaptive header contrast (matches charcoal vs cream/white underneath) + gentle plate parallax
+  // Header scroll state + gentle plate parallax
   const plates = [...document.querySelectorAll(".plate")];
   let ticking = false;
 
   const update = () => {
     ticking = false;
-    const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 16);
-
-    const headerH = header.offsetHeight || 72;
-    const isDarkTheme = root.dataset.theme === "dark";
-    const overDarkSection =
-      isDarkTheme ||
-      darkSections.some((sec) => {
-        const rect = sec.getBoundingClientRect();
-        return rect.top <= headerH + 2 && rect.bottom > headerH;
-      });
-    header.classList.toggle("on-dark", overDarkSection);
-
+    header.classList.toggle("is-scrolled", window.scrollY > 16);
     revealVisible();
     if (reduce) return;
 
