@@ -11,9 +11,11 @@ npm run dev   # serves the folder at http://localhost:5173 (python3 -m http.serv
 ## Structure
 
 - `index.html`, `styles.css`, `script.js`: the site
+- `picks/index.html`: the Picks page (software, hardware and books, with affiliate links); its filter and search live in `script.js`
+- `robots.txt`, `sitemap.xml` (index) and `pages-sitemap.xml`: crawl files, same layout as the Lark Labs sites. Update `lastmod` in `pages-sitemap.xml` (and the index) when a page's content changes
 - `assets/`: images and icons used by the page
 - `Design/Reference/Profile/`: source profile photos (local only, never in git or the deployed site)
-- `Dockerfile`, `nginx.conf`: the production image (nginx serving only `index.html`, `styles.css`, `script.js` and `assets/`)
+- `Dockerfile`, `nginx.conf`: the production image (nginx serving only the files above and `assets/`)
 
 ## Deployment
 

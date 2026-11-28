@@ -169,6 +169,86 @@
     sections.forEach((s) => navIo.observe(s));
   }
 
+  // Picks page: category chips + search, all client-side over static cards
+  const picksRoot = document.getElementById("picks");
+  const picksInput = document.getElementById("picks-search");
+  if (picksRoot && picksInput) {
+    const chips = [...document.querySelectorAll(".chip[data-filter]")];
+    const cards = [...picksRoot.querySelectorAll(".pick-card")];
+    const groups = [...picksRoot.querySelectorAll(".pick-group")];
+    const clearBtn = document.getElementById("search-clear");
+    const resetBtn = document.getElementById("picks-reset");
+    const status = document.getElementById("picks-status");
+    const empty = document.getElementById("picks-empty");
+    const emptyTerm = document.getElementById("picks-empty-term");
+    const filters = new Set(chips.map((c) => c.dataset.filter));
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const haystack = new Map(cards.map((c) => [c, norm(`${c.textContent} ${c.dataset.keywords || ""}`)]));
+    let filter = "all";
+
+    chips.forEach((chip) => {
+      const n = chip.dataset.filter === "all"
+        ? cards.length
+        : cards.filter((c) => c.dataset.category === chip.dataset.filter).length;
+      const count = chip.querySelector(".chip-count");
+      if (count) count.textContent = String(n);
+    });
+
+    const apply = () => {
+      const raw = picksInput.value.trim();
+      const terms = norm(raw).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((card) => {
+        const ok = (filter === "all" || card.dataset.category === filter)
+          && terms.every((t) => haystack.get(card).includes(t));
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      groups.forEach((g) => { g.hidden = !g.querySelector(".pick-card:not([hidden])"); });
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+      if (clearBtn) clearBtn.hidden = !picksInput.value;
+      if (empty) empty.hidden = shown > 0;
+      if (emptyTerm) emptyTerm.textContent = raw || filter;
+      if (status) {
+        status.textContent = shown === cards.length
+          ? `${shown} picks`
+          : `Showing ${shown} of ${cards.length} picks`;
+      }
+    };
+
+    const setFilter = (next) => {
+      filter = filters.has(next) ? next : "all";
+      history.replaceState(null, "", filter === "all" ? location.pathname : `#${filter}`);
+      apply();
+    };
+
+    chips.forEach((chip) => chip.addEventListener("click", () => setFilter(chip.dataset.filter)));
+    picksInput.addEventListener("input", apply);
+    picksInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && picksInput.value) {
+        picksInput.value = "";
+        apply();
+      }
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        picksInput.value = "";
+        apply();
+        picksInput.focus();
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        picksInput.value = "";
+        setFilter("all");
+      });
+    }
+
+    const fromHash = location.hash.slice(1);
+    if (filters.has(fromHash)) filter = fromHash;
+    apply();
+  }
+
   // Header scroll state + gentle plate parallax
   const plates = [...document.querySelectorAll(".plate")];
   let ticking = false;
