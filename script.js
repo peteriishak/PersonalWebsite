@@ -426,6 +426,12 @@
       return u.href;
     };
 
+    // A category with no search shares its own page (/picks/software/), which carries that
+    // category's link-preview card; anything else shares the list URL with the Picks card.
+    const shareListUrl = () => (filter !== "all" && !picksInput.value.trim()
+      ? new URL(`/picks/${filter}/`, location.origin).href
+      : currentListUrl());
+
     const apply = () => {
       const raw = picksInput.value.trim();
       const terms = norm(raw).split(/\s+/).filter(Boolean);
@@ -498,7 +504,7 @@
     }
     if (shareListBtn) {
       shareListBtn.addEventListener("click", async () => {
-        const url = currentListUrl();
+        const url = shareListUrl();
         const copied = await copyText(url);
         if (copied) {
           flashCopied(shareListBtn, "Copied link to picks", shareListLabel, "Share");

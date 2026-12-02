@@ -2,6 +2,7 @@
   "name": "peter-ishak-personal-site",
   "private": true,
   "scripts": {
-    "dev": "python3 -m http.server 5173"
+    "dev": "python3 -m http.server 5173",
+    "og": "node tools/og/build.mjs"
   }
 }
