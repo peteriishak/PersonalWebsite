@@ -169,7 +169,220 @@
     sections.forEach((s) => navIo.observe(s));
   }
 
-  // Picks page: category chips + search, all client-side over static cards
+  // Share link copy helper (used by per-pick share links and the Picks toolbar)
+  const shareLive = document.getElementById("share-live");
+  const copyTimers = new WeakMap();
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+    return ok;
+  };
+
+  const flashCopied = (el, announcement, labelEl, idleText) => {
+    el.classList.add("is-copied");
+    if (labelEl) labelEl.textContent = "Copied";
+    if (shareLive && announcement) {
+      shareLive.textContent = "";
+      requestAnimationFrame(() => { shareLive.textContent = announcement; });
+    }
+    clearTimeout(copyTimers.get(el));
+    copyTimers.set(el, setTimeout(() => {
+      el.classList.remove("is-copied");
+      if (labelEl && idleText) labelEl.textContent = idleText;
+    }, 1800));
+  };
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".pick-share[data-share-pick]");
+    if (!btn) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const url = btn.href;
+    const title = btn.closest(".pick-card")?.querySelector("h3")?.textContent.trim() || "pick";
+    const copied = await copyText(url);
+    if (copied) {
+      flashCopied(btn, `Copied share link for ${title}`);
+    } else if (navigator.share) {
+      try { await navigator.share({ title: `${title} — Peter Ishak's Picks`, url }); } catch (_) {}
+    } else {
+      location.href = url;
+    }
+  });
+
+  // Landing page: rotate 3 daily picks (1 software, 1 hardware, 1 book) from /picks/
+  const dailyGrid = document.getElementById("daily-picks-grid");
+  if (dailyGrid) {
+    const dateEl = document.getElementById("daily-picks-date");
+    const allLink = document.getElementById("daily-picks-all");
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+
+    if (dateEl) {
+      const label = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(now);
+      dateEl.textContent = `${label} · Rotates Daily`;
+    }
+
+    const seededOrder = (items, seed) => {
+      const arr = [...items];
+      let s = seed >>> 0;
+      const next = () => {
+        s = (s + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(next() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+
+    const pickDailyThree = (cards) => {
+      const byCategory = new Map();
+      cards.forEach((c) => {
+        const cat = c.dataset.category || "other";
+        if (!byCategory.has(cat)) byCategory.set(cat, []);
+        byCategory.get(cat).push(c);
+      });
+
+      const preferred = ["software", "hardware", "books"];
+      const seeds = { software: 101, hardware: 202, books: 303 };
+      const chosen = [];
+      const seen = new Set();
+
+      preferred.forEach((cat) => {
+        const list = byCategory.get(cat);
+        if (!list || !list.length) return;
+        const ordered = seededOrder(list, seeds[cat] || 404);
+        const pick = ordered[((day % ordered.length) + ordered.length) % ordered.length];
+        chosen.push(pick);
+        seen.add(pick);
+      });
+
+      if (chosen.length < 3) {
+        const rest = seededOrder(cards.filter((c) => !seen.has(c)), 505);
+        for (let i = 0; chosen.length < 3 && i < rest.length; i += 1) {
+          chosen.push(rest[(day + i) % rest.length]);
+        }
+      }
+      return chosen;
+    };
+
+    const catLabels = { software: "Software", hardware: "Hardware", books: "Book" };
+
+    const buildDailyCard = (srcCard) => {
+      const cat = srcCard.dataset.category || "";
+      const li = document.createElement("li");
+      li.className = "pick-card";
+      if (cat) li.dataset.category = cat;
+
+      const article = document.createElement("article");
+      article.className = "pick-link dp-card";
+
+      const stage = document.createElement("div");
+      stage.setAttribute("aria-hidden", "true");
+      const catTag = document.createElement("span");
+      catTag.className = "mono dp-cat";
+      catTag.textContent = catLabels[cat] || cat;
+      stage.appendChild(catTag);
+
+      if (cat === "software") {
+        stage.className = "dp-stage dp-stage--soft";
+        const badge = srcCard.querySelector(".pc-badge");
+        if (badge) stage.appendChild(document.importNode(badge, true));
+        const tile = srcCard.querySelector(".logo-tile");
+        if (tile) stage.appendChild(document.importNode(tile, true));
+      } else if (cat === "hardware") {
+        stage.className = "dp-stage dp-stage--visual pc-visual";
+        const svg = srcCard.querySelector(".pc-visual svg");
+        if (svg) stage.appendChild(document.importNode(svg, true));
+      } else {
+        stage.className = "dp-stage dp-stage--book";
+        const cover = srcCard.querySelector(".book-cover");
+        if (cover) stage.appendChild(document.importNode(cover, true));
+      }
+
+      const body = document.createElement("div");
+      body.className = "pc-body";
+
+      const metaSrc = srcCard.querySelector(".pc-meta");
+      const authorSrc = srcCard.querySelector(".book-author");
+      const meta = document.createElement("span");
+      meta.className = "mono pc-meta";
+      const metaText = metaSrc ? metaSrc.textContent.trim() : "";
+      const authorText = authorSrc ? authorSrc.textContent.trim() : "";
+      meta.textContent = authorText && metaText ? `${authorText} · ${metaText}` : (authorText || metaText);
+      body.appendChild(meta);
+
+      const h3Src = srcCard.querySelector("h3");
+      if (h3Src) body.appendChild(document.importNode(h3Src, true));
+
+      const descSrc = srcCard.querySelector("p");
+      if (descSrc) body.appendChild(document.importNode(descSrc, true));
+
+      const footSrc = srcCard.querySelector(".pc-foot");
+      if (footSrc) body.appendChild(document.importNode(footSrc, true));
+
+      article.append(stage, body);
+      li.appendChild(article);
+      return li;
+    };
+
+    const syncSymbols = (doc, cards) => {
+      const defs = document.querySelector(".svg-defs");
+      if (!defs) return;
+      cards.forEach((card) => {
+        card.querySelectorAll("use").forEach((u) => {
+          const ref = u.getAttribute("href") || u.getAttribute("xlink:href") || "";
+          if (!ref.startsWith("#")) return;
+          const id = ref.slice(1);
+          if (document.getElementById(id)) return;
+          const sym = doc.getElementById(id);
+          if (sym) defs.appendChild(document.importNode(sym, true));
+        });
+      });
+    };
+
+    (async () => {
+      try {
+        const res = await fetch(new URL("picks/", location.href).href);
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const allCards = [...doc.querySelectorAll("#picks .pick-card")];
+        if (!allCards.length) return;
+
+        if (allLink) {
+          const span = allLink.querySelector("span");
+          if (span) span.textContent = `Browse all ${allCards.length} picks`;
+        }
+
+        const chosen = pickDailyThree(allCards);
+        syncSymbols(doc, chosen);
+        dailyGrid.replaceChildren(...chosen.map(buildDailyCard));
+      } catch (_) {
+        // Keep the 3 static fallback cards if /picks/ cannot be fetched
+      }
+    })();
+  }
+
+  // Picks page: category chips + search + share links, all client-side over static cards
   const picksRoot = document.getElementById("picks");
   const picksInput = document.getElementById("picks-search");
   if (picksRoot && picksInput) {
@@ -178,13 +391,17 @@
     const groups = [...picksRoot.querySelectorAll(".pick-group")];
     const clearBtn = document.getElementById("search-clear");
     const resetBtn = document.getElementById("picks-reset");
+    const shareListBtn = document.getElementById("picks-share");
+    const shareListLabel = shareListBtn?.querySelector(".picks-share-label");
     const status = document.getElementById("picks-status");
     const empty = document.getElementById("picks-empty");
     const emptyTerm = document.getElementById("picks-empty-term");
     const filters = new Set(chips.map((c) => c.dataset.filter));
+    const cardById = new Map(cards.filter((c) => c.id).map((c) => [c.id, c]));
     const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const haystack = new Map(cards.map((c) => [c, norm(`${c.textContent} ${c.dataset.keywords || ""}`)]));
     let filter = "all";
+    let sharedCard = null;
 
     chips.forEach((chip) => {
       const n = chip.dataset.filter === "all"
@@ -193,6 +410,21 @@
       const count = chip.querySelector(".chip-count");
       if (count) count.textContent = String(n);
     });
+
+    const clearShared = () => {
+      if (sharedCard) {
+        sharedCard.classList.remove("is-shared");
+        sharedCard = null;
+      }
+    };
+
+    const currentListUrl = () => {
+      const u = new URL(location.pathname, location.origin);
+      const q = picksInput.value.trim();
+      if (q) u.searchParams.set("q", q);
+      if (filter !== "all") u.hash = filter;
+      return u.href;
+    };
 
     const apply = () => {
       const raw = picksInput.value.trim();
@@ -204,6 +436,7 @@
         card.hidden = !ok;
         if (ok) shown += 1;
       });
+      if (sharedCard && sharedCard.hidden) clearShared();
       groups.forEach((g) => { g.hidden = !g.querySelector(".pick-card:not([hidden])"); });
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
       if (clearBtn) clearBtn.hidden = !picksInput.value;
@@ -217,9 +450,28 @@
     };
 
     const setFilter = (next) => {
+      clearShared();
       filter = filters.has(next) ? next : "all";
-      history.replaceState(null, "", filter === "all" ? location.pathname : `#${filter}`);
+      history.replaceState(null, "", currentListUrl());
       apply();
+    };
+
+    const highlightPick = (slug, scroll) => {
+      clearShared();
+      const card = cardById.get(slug);
+      if (!card) return;
+      if (card.hidden) {
+        filter = "all";
+        picksInput.value = "";
+        apply();
+      }
+      card.classList.add("is-shared");
+      sharedCard = card;
+      if (scroll) {
+        requestAnimationFrame(() => {
+          card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        });
+      }
     };
 
     chips.forEach((chip) => chip.addEventListener("click", () => setFilter(chip.dataset.filter)));
@@ -233,6 +485,7 @@
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
         picksInput.value = "";
+        history.replaceState(null, "", currentListUrl());
         apply();
         picksInput.focus();
       });
@@ -243,10 +496,53 @@
         setFilter("all");
       });
     }
+    if (shareListBtn) {
+      shareListBtn.addEventListener("click", async () => {
+        const url = currentListUrl();
+        const copied = await copyText(url);
+        if (copied) {
+          flashCopied(shareListBtn, "Copied link to picks", shareListLabel, "Share");
+        } else if (navigator.share) {
+          try { await navigator.share({ title: document.title, url }); } catch (_) {}
+        }
+      });
+    }
 
-    const fromHash = location.hash.slice(1);
+    const readHash = () => {
+      const raw = location.hash.slice(1);
+      try { return decodeURIComponent(raw); } catch (_) { return raw; }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const initQuery = params.get("q");
+    const initPick = params.get("pick");
+    const fromHash = readHash();
+
+    if (initQuery) picksInput.value = initQuery;
     if (filters.has(fromHash)) filter = fromHash;
     apply();
+
+    const sharedSlug = cardById.has(fromHash)
+      ? fromHash
+      : (initPick && cardById.has(initPick) ? initPick : "");
+    if (sharedSlug) {
+      highlightPick(sharedSlug, true);
+    }
+
+    window.addEventListener("hashchange", () => {
+      const h = readHash();
+      if (cardById.has(h)) {
+        highlightPick(h, true);
+      } else if (filters.has(h)) {
+        clearShared();
+        filter = h;
+        apply();
+      } else if (!h) {
+        clearShared();
+        filter = "all";
+        apply();
+      }
+    });
   }
 
   // Header scroll state + gentle plate parallax

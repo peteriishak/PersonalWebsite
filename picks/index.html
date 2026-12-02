@@ -22,7 +22,7 @@
 
   <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
 
   <script>document.documentElement.classList.add("js");</script>
   <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
@@ -68,6 +68,13 @@
 
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 11 11 5M6 5h5v5"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="3.5" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="12.5" r="2"/>
+      <path d="M5.8 7 10.2 4.5M5.8 9l4.4 2.5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
     </symbol>
     <symbol id="i-search" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
       <circle cx="8.6" cy="8.6" r="5.6"/><path d="m13 13 4 4"/>
@@ -180,12 +187,20 @@
           <button class="chip" type="button" data-filter="books" aria-pressed="false">Books <span class="chip-count">3</span></button>
         </div>
 
-        <div class="picks-search">
-          <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <label class="visually-hidden" for="picks-search">Search picks</label>
-          <input id="picks-search" type="search" placeholder="Search picks, e.g. arduino, email" autocomplete="off" spellcheck="false">
-          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
-            <svg aria-hidden="true"><use href="#i-close"/></svg>
+        <div class="picks-tools">
+          <div class="picks-search">
+            <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="visually-hidden" for="picks-search">Search picks</label>
+            <input id="picks-search" type="search" placeholder="Search picks, e.g. arduino, email" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+              <svg aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+          </div>
+
+          <button class="picks-share-btn" id="picks-share" type="button" aria-label="Copy share link to picks">
+            <svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg>
+            <svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="picks-share-label">Share</span>
           </button>
         </div>
       </div>
@@ -206,95 +221,125 @@
           </header>
 
           <ul class="pick-grid pick-grid--software">
-            <li class="pick-card" data-category="software" data-keywords="anthropic ai assistant llm chatbot coding claude code writing">
-              <a class="pick-link is-soft" href="https://claude.ai" target="_blank" rel="noopener" data-ph-capture-attribute-pick="claude">
+            <li class="pick-card" id="claude" data-category="software" data-keywords="anthropic ai assistant llm chatbot coding claude code writing">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-claude"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Claude</h3><span class="mono pc-meta">Anthropic · AI assistant</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://claude.ai" target="_blank" rel="noopener" data-ph-capture-attribute-pick="claude">Claude</a></h3><span class="mono pc-meta">Anthropic · AI assistant</span></div>
                 <p>My everyday partner for writing code, debugging and drafting copy.</p>
-                <span class="pc-cta">claude.ai <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">claude.ai <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#claude" data-share-pick="claude" data-ph-capture-attribute-pick-share="claude" aria-label="Copy share link for Claude" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="google ai assistant llm chatbot research multimodal">
-              <a class="pick-link is-soft" href="https://gemini.google.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="gemini">
+            <li class="pick-card" id="gemini" data-category="software" data-keywords="google ai assistant llm chatbot research multimodal">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-gemini"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Gemini</h3><span class="mono pc-meta">Google · AI assistant</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://gemini.google.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="gemini">Gemini</a></h3><span class="mono pc-meta">Google · AI assistant</span></div>
                 <p>Google's AI model, handy for research, long documents and images.</p>
-                <span class="pc-cta">gemini.google.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">gemini.google.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#gemini" data-share-pick="gemini" data-ph-capture-attribute-pick-share="gemini" aria-label="Copy share link for Gemini" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="ai voice text to speech tts voiceover audio video narration">
-              <a class="pick-link is-soft" href="https://elevenlabs.io" target="_blank" rel="noopener" data-ph-capture-attribute-pick="elevenlabs">
+            <li class="pick-card" id="elevenlabs" data-category="software" data-keywords="ai voice text to speech tts voiceover audio video narration">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-elevenlabs"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>ElevenLabs</h3><span class="mono pc-meta">Voice AI</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://elevenlabs.io" target="_blank" rel="noopener" data-ph-capture-attribute-pick="elevenlabs">ElevenLabs</a></h3><span class="mono pc-meta">Voice AI</span></div>
                 <p>Natural-sounding AI voiceovers and text to speech for videos.</p>
-                <span class="pc-cta">elevenlabs.io <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">elevenlabs.io <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#elevenlabs" data-share-pick="elevenlabs" data-ph-capture-attribute-pick-share="elevenlabs" aria-label="Copy share link for ElevenLabs" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="hosting vps cloud server linux infrastructure">
-              <a class="pick-link is-soft" href="https://www.hetzner.com/cloud" target="_blank" rel="noopener" data-ph-capture-attribute-pick="hetzner">
+            <li class="pick-card" id="hetzner" data-category="software" data-keywords="hosting vps cloud server linux infrastructure">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-hetzner"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Hetzner</h3><span class="mono pc-meta">Cloud servers</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://www.hetzner.com/cloud" target="_blank" rel="noopener" data-ph-capture-attribute-pick="hetzner">Hetzner</a></h3><span class="mono pc-meta">Cloud servers</span></div>
                 <p>Fast, fairly priced servers. My products run on a Hetzner VPS.</p>
-                <span class="pc-cta">hetzner.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">hetzner.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#hetzner" data-share-pick="hetzner" data-ph-capture-attribute-pick-share="hetzner" aria-label="Copy share link for Hetzner" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="deploy deployment self hosted paas docker hosting open source ci">
-              <a class="pick-link is-soft" href="https://coolify.io" target="_blank" rel="noopener" data-ph-capture-attribute-pick="coolify">
+            <li class="pick-card" id="coolify" data-category="software" data-keywords="deploy deployment self hosted paas docker hosting open source ci">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-coolify"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Coolify</h3><span class="mono pc-meta">Self-hosted deploys</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://coolify.io" target="_blank" rel="noopener" data-ph-capture-attribute-pick="coolify">Coolify</a></h3><span class="mono pc-meta">Self-hosted deploys</span></div>
                 <p>Open-source platform that builds and deploys my apps on every push.</p>
-                <span class="pc-cta">coolify.io <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">coolify.io <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#coolify" data-share-pick="coolify" data-ph-capture-attribute-pick-share="coolify" aria-label="Copy share link for Coolify" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="dns cdn domains https security email routing network">
-              <a class="pick-link is-soft" href="https://www.cloudflare.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="cloudflare">
+            <li class="pick-card" id="cloudflare" data-category="software" data-keywords="dns cdn domains https security email routing network">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-cloudflare"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Cloudflare</h3><span class="mono pc-meta">DNS &amp; CDN</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://www.cloudflare.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="cloudflare">Cloudflare</a></h3><span class="mono pc-meta">DNS &amp; CDN</span></div>
                 <p>DNS, caching, HTTPS and email routing in front of my domains.</p>
-                <span class="pc-cta">cloudflare.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">cloudflare.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#cloudflare" data-share-pick="cloudflare" data-ph-capture-attribute-pick-share="cloudflare" aria-label="Copy share link for Cloudflare" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="email api transactional developer smtp newsletter">
-              <a class="pick-link is-soft" href="https://resend.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="resend">
+            <li class="pick-card" id="resend" data-category="software" data-keywords="email api transactional developer smtp newsletter">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-resend"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Resend</h3><span class="mono pc-meta">Email API</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://resend.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="resend">Resend</a></h3><span class="mono pc-meta">Email API</span></div>
                 <p>A clean email API for sign-ups, receipts and product emails.</p>
-                <span class="pc-cta">resend.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">resend.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#resend" data-share-pick="resend" data-ph-capture-attribute-pick-share="resend" aria-label="Copy share link for Resend" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="analytics product funnels session replay feature flags tracking">
-              <a class="pick-link is-soft" href="https://posthog.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="posthog">
+            <li class="pick-card" id="posthog" data-category="software" data-keywords="analytics product funnels session replay feature flags tracking">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-posthog"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>PostHog</h3><span class="mono pc-meta">Product analytics</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://posthog.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="posthog">PostHog</a></h3><span class="mono pc-meta">Product analytics</span></div>
                 <p>Analytics, funnels and session replays to see how people use my sites.</p>
-                <span class="pc-cta">posthog.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">posthog.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#posthog" data-share-pick="posthog" data-ph-capture-attribute-pick-share="posthog" aria-label="Copy share link for PostHog" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="seo keywords backlinks site audit search marketing">
-              <a class="pick-link is-soft" href="https://ahrefs.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="ahrefs">
+            <li class="pick-card" id="ahrefs" data-category="software" data-keywords="seo keywords backlinks site audit search marketing">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-ahrefs"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Ahrefs</h3><span class="mono pc-meta">SEO</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://ahrefs.com" target="_blank" rel="noopener" data-ph-capture-attribute-pick="ahrefs">Ahrefs</a></h3><span class="mono pc-meta">SEO</span></div>
                 <p>Keyword research, backlink checks and site audits for my products.</p>
-                <span class="pc-cta">ahrefs.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">ahrefs.com <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#ahrefs" data-share-pick="ahrefs" data-ph-capture-attribute-pick-share="ahrefs" aria-label="Copy share link for Ahrefs" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
-            <li class="pick-card" data-category="software" data-keywords="notes markdown knowledge base writing planning second brain">
-              <a class="pick-link is-soft" href="https://obsidian.md" target="_blank" rel="noopener" data-ph-capture-attribute-pick="obsidian">
+            <li class="pick-card" id="obsidian" data-category="software" data-keywords="notes markdown knowledge base writing planning second brain">
+              <article class="pick-link is-soft">
                 <span class="logo-tile"><svg aria-hidden="true"><use href="#logo-obsidian"/></svg></span>
                 <span class="px pc-badge">In my stack</span>
-                <div class="pc-head"><h3>Obsidian</h3><span class="mono pc-meta">Notes</span></div>
+                <div class="pc-head"><h3><a class="pick-stretched" href="https://obsidian.md" target="_blank" rel="noopener" data-ph-capture-attribute-pick="obsidian">Obsidian</a></h3><span class="mono pc-meta">Notes</span></div>
                 <p>Local-first notes for plans, specs and ideas, all in plain Markdown.</p>
-                <span class="pc-cta">obsidian.md <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </a>
+                <div class="pc-foot">
+                  <span class="pc-cta" aria-hidden="true">obsidian.md <svg><use href="#i-arrow"/></svg></span>
+                  <a class="pick-share" href="/picks/#obsidian" data-share-pick="obsidian" data-ph-capture-attribute-pick-share="obsidian" aria-label="Copy share link for Obsidian" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                </div>
+              </article>
             </li>
           </ul>
         </section>
@@ -309,8 +354,8 @@
           </header>
 
           <ul class="pick-grid pick-grid--hardware">
-            <li class="pick-card" data-category="hardware" data-keywords="arduino uno microcontroller starter kit beginner electronics projects book">
-              <a class="pick-link has-visual" href="https://link.amazon/B0j59pVx5" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="arduino-starter-kit">
+            <li class="pick-card" id="arduino-starter-kit" data-category="hardware" data-keywords="arduino uno microcontroller starter kit beginner electronics projects book">
+              <article class="pick-link has-visual">
                 <div class="pc-visual" aria-hidden="true">
                   <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="52" y="28" width="148" height="104" rx="7"/>
@@ -332,14 +377,17 @@
                 </div>
                 <div class="pc-body">
                   <span class="mono pc-meta">Arduino · Starter kit</span>
-                  <h3>Official Arduino Starter Kit</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0j59pVx5" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="arduino-starter-kit">Official Arduino Starter Kit</a></h3>
                   <p>An Arduino Uno, a printed project book and the parts for 12 guided builds. A classic way into electronics and code.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#arduino-starter-kit" data-share-pick="arduino-starter-kit" data-ph-capture-attribute-pick-share="arduino-starter-kit" aria-label="Copy share link for Official Arduino Starter Kit" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
-            <li class="pick-card" data-category="hardware" data-keywords="raspberry pi 5 canakit single board computer linux sbc starter kit">
-              <a class="pick-link has-visual" href="https://link.amazon/B0dxSOGmA" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="raspberry-pi-5-kit">
+            <li class="pick-card" id="raspberry-pi-5-kit" data-category="hardware" data-keywords="raspberry pi 5 canakit single board computer linux sbc starter kit">
+              <article class="pick-link has-visual">
                 <div class="pc-visual" aria-hidden="true">
                   <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="58" y="26" width="124" height="108" rx="14"/>
@@ -364,14 +412,17 @@
                 </div>
                 <div class="pc-body">
                   <span class="mono pc-meta">CanaKit · Single-board computer</span>
-                  <h3>Raspberry Pi 5 Starter Kit PRO</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0dxSOGmA" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="raspberry-pi-5-kit">Raspberry Pi 5 Starter Kit PRO</a></h3>
                   <p>A Raspberry Pi 5 with a cooled case, power supply and a pre-loaded microSD card, ready to boot.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#raspberry-pi-5-kit" data-share-pick="raspberry-pi-5-kit" data-ph-capture-attribute-pick-share="raspberry-pi-5-kit" aria-label="Copy share link for Raspberry Pi 5 Starter Kit PRO" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
-            <li class="pick-card" data-category="hardware" data-keywords="bench power supply dc variable adjustable lab psu 30v 10a jesverty sps-3010 tool">
-              <a class="pick-link has-visual" href="https://link.amazon/B0iIIShFU" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="bench-power-supply">
+            <li class="pick-card" id="bench-power-supply" data-category="hardware" data-keywords="bench power supply dc variable adjustable lab psu 30v 10a jesverty sps-3010 tool">
+              <article class="pick-link has-visual">
                 <div class="pc-visual" aria-hidden="true">
                   <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="28" y="30" width="184" height="100" rx="9"/>
@@ -392,14 +443,17 @@
                 </div>
                 <div class="pc-body">
                   <span class="mono pc-meta">Jesverty SPS-3010 · Bench tool</span>
-                  <h3>Adjustable DC Bench Power Supply</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0iIIShFU" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="bench-power-supply">Adjustable DC Bench Power Supply</a></h3>
                   <p>0–30 V and 0–10 A with coarse and fine knobs, so you can power a circuit and set a current limit before anything gets hot.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#bench-power-supply" data-share-pick="bench-power-supply" data-ph-capture-attribute-pick-share="bench-power-supply" aria-label="Copy share link for Adjustable DC Bench Power Supply" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
-            <li class="pick-card" data-category="hardware" data-keywords="sensor kit modules keyestudio 37 arduino raspberry pi components stem">
-              <a class="pick-link has-visual" href="https://link.amazon/B04d2GTnS" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="sensor-kit">
+            <li class="pick-card" id="sensor-kit" data-category="hardware" data-keywords="sensor kit modules keyestudio 37 arduino raspberry pi components stem">
+              <article class="pick-link has-visual">
                 <div class="pc-visual" aria-hidden="true">
                   <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="32" y="30" width="52" height="40" rx="3"/><rect x="94" y="30" width="52" height="40" rx="3"/><rect x="156" y="30" width="52" height="40" rx="3"/>
@@ -416,11 +470,14 @@
                 </div>
                 <div class="pc-body">
                   <span class="mono pc-meta">KEYESTUDIO · Sensor modules</span>
-                  <h3>37-in-1 Sensor Kit</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B04d2GTnS" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="sensor-kit">37-in-1 Sensor Kit</a></h3>
                   <p>37 plug-in sensor modules for light, sound, temperature and more, with a tutorial. Works with Arduino and Raspberry Pi.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#sensor-kit" data-share-pick="sensor-kit" data-ph-capture-attribute-pick-share="sensor-kit" aria-label="Copy share link for 37-in-1 Sensor Kit" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
           </ul>
         </section>
@@ -435,8 +492,8 @@
           </header>
 
           <ul class="pick-grid pick-grid--books">
-            <li class="pick-card" data-category="books" data-keywords="robert greene strategy power influence history psychology">
-              <a class="pick-link is-book" href="https://link.amazon/B0aBcEABM" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="48-laws-of-power">
+            <li class="pick-card" id="48-laws-of-power" data-category="books" data-keywords="robert greene strategy power influence history psychology">
+              <article class="pick-link is-book">
                 <div class="book-cover cover-charcoal" aria-hidden="true">
                   <span class="bc-author">Robert Greene</span>
                   <span class="bc-title">The 48 Laws of Power</span>
@@ -444,15 +501,18 @@
                 </div>
                 <div class="book-body">
                   <span class="mono pc-meta">Strategy</span>
-                  <h3>The 48 Laws of Power</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0aBcEABM" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="48-laws-of-power">The 48 Laws of Power</a></h3>
                   <span class="book-author">Robert Greene</span>
                   <p>Three thousand years of history distilled into 48 laws on power, influence and how people use them.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#48-laws-of-power" data-share-pick="48-laws-of-power" data-ph-capture-attribute-pick-share="48-laws-of-power" aria-label="Copy share link for The 48 Laws of Power" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
-            <li class="pick-card" data-category="books" data-keywords="daniel kahneman psychology decision making biases behavioral economics thinking">
-              <a class="pick-link is-book" href="https://link.amazon/B0jbLO0Vz" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="thinking-fast-and-slow">
+            <li class="pick-card" id="thinking-fast-and-slow" data-category="books" data-keywords="daniel kahneman psychology decision making biases behavioral economics thinking">
+              <article class="pick-link is-book">
                 <div class="book-cover cover-cream" aria-hidden="true">
                   <span class="bc-author">Daniel Kahneman</span>
                   <span class="bc-title">Thinking, Fast and Slow</span>
@@ -460,15 +520,18 @@
                 </div>
                 <div class="book-body">
                   <span class="mono pc-meta">Psychology</span>
-                  <h3>Thinking, Fast and Slow</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0jbLO0Vz" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="thinking-fast-and-slow">Thinking, Fast and Slow</a></h3>
                   <span class="book-author">Daniel Kahneman</span>
                   <p>A Nobel-winning psychologist on the fast and slow systems behind every decision, and the biases they create.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#thinking-fast-and-slow" data-share-pick="thinking-fast-and-slow" data-ph-capture-attribute-pick-share="thinking-fast-and-slow" aria-label="Copy share link for Thinking, Fast and Slow" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
-            <li class="pick-card" data-category="books" data-keywords="jordan peterson self development self help life meaning responsibility antidote to chaos">
-              <a class="pick-link is-book" href="https://link.amazon/B04uiMjek" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="12-rules-for-life">
+            <li class="pick-card" id="12-rules-for-life" data-category="books" data-keywords="jordan peterson self development self help life meaning responsibility antidote to chaos">
+              <article class="pick-link is-book">
                 <div class="book-cover cover-gold" aria-hidden="true">
                   <span class="bc-author">Jordan B. Peterson</span>
                   <span class="bc-title">12 Rules for Life</span>
@@ -476,12 +539,15 @@
                 </div>
                 <div class="book-body">
                   <span class="mono pc-meta">Self-development</span>
-                  <h3>12 Rules for Life</h3>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B04uiMjek" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="12-rules-for-life">12 Rules for Life</a></h3>
                   <span class="book-author">Jordan B. Peterson</span>
                   <p>Twelve practical principles for a more responsible, meaningful life. Subtitled <i>An Antidote to Chaos</i>.</p>
-                  <span class="pc-cta">View on Amazon <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/#12-rules-for-life" data-share-pick="12-rules-for-life" data-ph-capture-attribute-pick-share="12-rules-for-life" aria-label="Copy share link for 12 Rules for Life" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
                 </div>
-              </a>
+              </article>
             </li>
           </ul>
         </section>
@@ -558,6 +624,7 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=8" defer></script>
+  <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
+  <script src="/script.js?v=9" defer></script>
 </body>
 </html>
