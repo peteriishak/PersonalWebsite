@@ -33,8 +33,9 @@ the browser gets.
 ├── robots.txt            Crawl rules
 ├── sitemap.xml           Sitemap index
 ├── pages-sitemap.xml     Page sitemap
-├── Dockerfile            Production image (nginx)
-└── nginx.conf            nginx server configuration
+├── vercel.json           Hosting config: build, headers, redirects, PostHog proxy
+├── Dockerfile            Previous nginx image (kept for rollback)
+└── nginx.conf            Previous nginx configuration (kept for rollback)
 ```
 
 ## Running locally
@@ -70,11 +71,13 @@ content changes, update its `<lastmod>` in `pages-sitemap.xml` and in the index.
 
 ## Deployment
 
-The site runs as a small nginx container, built from the `Dockerfile` on every push to `main`. The image contains
-only the files the site serves. `nginx.conf` sets security and cache headers, serves a `/healthz` check for the
-container, and proxies `/ingest` to PostHog so privacy-respecting analytics aren't dropped by ad blockers.
+The site is hosted on Vercel and deploys on every push to `main`. `vercel.json` copies only the files the site
+serves into `dist/`, so nothing else in the repository is public. It also sets the security and cache headers,
+redirects folder URLs to their trailing-slash form, and proxies `/ingest` to PostHog so privacy-respecting
+analytics aren't dropped by ad blockers.
 
-To build and run the image yourself:
+Until 2026-12-09 the site ran as an nginx container (`Dockerfile`, `nginx.conf`). Those files are kept for now and
+can still build and run the site:
 
 ```bash
 docker build -t peterishak-dev .
