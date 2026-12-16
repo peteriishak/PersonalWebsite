@@ -224,7 +224,55 @@
     }
   });
 
-  // Landing page: rotate 3 daily picks (1 software, 1 hardware, 1 book) from /picks/
+  // Blog: copy buttons on code blocks, a copy-link share button, and the article contents highlight
+  document.querySelectorAll(".prose pre").forEach((pre) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy";
+    btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy code");
+    btn.addEventListener("click", async () => {
+      const code = pre.querySelector("code");
+      const ok = await copyText((code || pre).innerText.replace(/\n$/, ""));
+      if (ok) flashCopied(btn, "Copied code", btn, "Copy");
+    });
+    pre.appendChild(btn);
+  });
+
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    const label = btn.querySelector("span");
+    const idle = label ? label.textContent : "";
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.copyLink || location.href;
+      const ok = await copyText(url);
+      if (ok) {
+        flashCopied(btn, "Copied link to this post", label, idle);
+      } else if (navigator.share) {
+        try { await navigator.share({ title: document.title, url }); } catch (_) {}
+      }
+    });
+  });
+
+  const tocLinks = [...document.querySelectorAll(".post-toc a[href^='#']")];
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    const heads = tocLinks
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter(Boolean);
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle("is-active", a.hash.slice(1) === id));
+    };
+    const tocIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+    );
+    heads.forEach((h) => tocIo.observe(h));
+  }
+
+  // Landing page: three picks for today (1 software, 1 hardware, 1 book) from /picks/
   const dailyGrid = document.getElementById("daily-picks-grid");
   if (dailyGrid) {
     const dateEl = document.getElementById("daily-picks-date");
@@ -234,7 +282,7 @@
 
     if (dateEl) {
       const label = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(now);
-      dateEl.textContent = `${label} · Rotates Daily`;
+      dateEl.textContent = `Picks for ${label}`;
     }
 
     const seededOrder = (items, seed) => {

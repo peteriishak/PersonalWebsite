@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog: Guides on Software, Servers &amp; Circuits | Peter Ishak</title>
+  <meta name="description" content="Practical guides from Peter Ishak, a software developer and electrical engineer, on building software, home servers and electronics, in plain language.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="canonical" href="https://peterishak.dev/blog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/blog/">
+  <meta property="og:title" content="Blog: Guides on Software, Servers &amp; Circuits | Peter Ishak">
+  <meta property="og:description" content="Practical guides on building software, home servers and electronics, in plain language.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/blog.png?v=77440344">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Peter Ishak's blog: notes from the bench, written down">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="Blog: Guides on Software, Servers &amp; Circuits | Peter Ishak">
+  <meta name="twitter:description" content="Practical guides on building software, home servers and electronics, in plain language.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/blog.png?v=77440344">
+  <meta name="twitter:image:alt" content="Peter Ishak's blog: notes from the bench, written down">
+
+  <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="alternate" type="application/rss+xml" title="Peter Ishak: Blog" href="/blog/rss.xml">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
+       (proxied in vercel.json) so ad blockers don't drop them. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Peter Ishak: Blog",
+    "url": "https://peterishak.dev/blog/",
+    "description": "Practical guides on building software, home servers and electronics, in plain language.",
+    "author": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to build a homelab: a practical guide for beginners",
+        "url": "https://peterishak.dev/blog/how-to-build-a-homelab/",
+        "datePublished": "2026-12-16",
+        "author": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" }
+      }
+    ],
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Peter Ishak", "item": "https://peterishak.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://peterishak.dev/blog/" }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#posts">Skip to posts</a>
+
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="pi-mark" viewBox="0 0 42 40" fill="none">
+      <path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/>
+      <rect x="34" y="15" width="6" height="21" fill="currentColor"/>
+      <rect x="34" y="4" width="6" height="6" fill="var(--mark-accent, #9A7A38)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 11 11 5M6 5h5v5"/>
+    </symbol>
+    <symbol id="i-rss" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3.5a9.5 9.5 0 0 1 9.5 9.5M3 7.5A5.5 5.5 0 0 1 8.5 13"/><circle cx="3.6" cy="12.4" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#about">About</a>
+        <a href="/blog/" class="is-active" aria-current="page">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span class="px">MENU</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#journey">Journey</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="surface-cream">
+    <section class="page-hero" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="section-rule reveal">
+          <span class="mono">Blog</span>
+          <span class="mono">Guides · Notes</span>
+        </div>
+
+        <div class="page-intro">
+          <h1 class="display reveal" id="blog-title">Notes from the bench, <span class="gold-text">written down.</span></h1>
+
+          <div class="page-intro-side reveal" style="--d:.06s">
+            <p>Practical guides on building software, home servers and electronics, written the way I wish they had been explained to me: plain language, real steps, and honest about the trade-offs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="picks-body" id="posts">
+      <div class="wrap">
+        <p class="picks-status mono">1 post</p>
+        <h2 class="visually-hidden">Posts</h2>
+
+        <article class="post-feature reveal">
+          <a class="post-feature-link" href="/blog/how-to-build-a-homelab/">
+            <div class="post-feature-art dotted-panel line-art" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M48 22v236M432 22v236M40 104h400M40 192h400M40 250h400"/>
+                <rect x="70" y="70" width="112" height="34" rx="6"/>
+                <path d="M84 70l-6-32M168 70l6-32"/>
+                <circle cx="78" cy="36" r="2.4"/><circle cx="174" cy="36" r="2.4"/>
+                <circle class="a-fill" cx="88" cy="87" r="2.4"/><circle cx="100" cy="87" r="2.4"/><circle cx="112" cy="87" r="2.4"/>
+                <path d="M130 87h38"/>
+                <rect x="204" y="78" width="208" height="26" rx="4"/>
+                <rect x="216" y="86" width="13" height="10" rx="1.5"/><rect x="238" y="86" width="13" height="10" rx="1.5"/><rect x="260" y="86" width="13" height="10" rx="1.5"/><rect x="282" y="86" width="13" height="10" rx="1.5"/><rect x="304" y="86" width="13" height="10" rx="1.5"/><rect x="326" y="86" width="13" height="10" rx="1.5"/><rect x="348" y="86" width="13" height="10" rx="1.5"/><rect x="370" y="86" width="13" height="10" rx="1.5"/>
+                <circle class="a-fill" cx="396" cy="91" r="2"/><circle cx="404" cy="91" r="2"/>
+                <rect x="70" y="128" width="122" height="64" rx="8"/>
+                <rect x="82" y="140" width="11" height="7" rx="1.5"/><rect x="98" y="140" width="11" height="7" rx="1.5"/>
+                <circle class="a-stroke" cx="176" cy="146" r="6"/>
+                <path d="M82 172h48M82 179h48" opacity=".55"/>
+                <rect x="212" y="146" width="80" height="46" rx="10"/>
+                <circle cx="252" cy="169" r="15"/>
+                <path d="M252 169l9-6M252 169l-9 6M252 169l6 9M252 169l-6-9" opacity=".6"/>
+                <circle class="a-fill" cx="252" cy="169" r="4"/>
+                <rect x="312" y="118" width="100" height="74" rx="7"/>
+                <rect x="322" y="128" width="80" height="22" rx="3"/><rect x="322" y="158" width="80" height="22" rx="3"/>
+                <path d="M332 139h40M332 169h40"/>
+                <circle class="a-fill" cx="392" cy="139" r="2.2"/><circle cx="392" cy="169" r="2.2"/>
+                <path class="a-stroke" d="M222.5 96c0 18-60 14-62 32M244.5 96c0 22 7 26 7 50M266.5 96c0 14 70 8 72 22"/>
+                <rect x="70" y="208" width="132" height="42" rx="5"/>
+                <rect class="d-fill" x="82" y="217" width="42" height="22" rx="2"/>
+                <text class="d-text" x="103" y="233" text-anchor="middle">99%</text>
+                <circle cx="186" cy="229" r="6"/>
+                <path d="M138 221h30M138 229h30M138 237h20" opacity=".55"/>
+                <path d="M202 243h26"/>
+                <rect x="228" y="236" width="170" height="14" rx="7"/>
+                <circle cx="248" cy="243" r="3"/><circle cx="272" cy="243" r="3"/><circle cx="296" cy="243" r="3"/><circle cx="320" cy="243" r="3"/><circle cx="344" cy="243" r="3"/>
+                <circle class="a-fill" cx="384" cy="243" r="2.4"/>
+              </svg>
+            </div>
+            <div class="post-feature-body">
+              <div class="post-feature-meta">
+                <span class="px pc-badge">New</span>
+                <span class="mono">Guide · <time datetime="2026-12-16">Dec 16, 2026</time> · 12 min read</span>
+              </div>
+              <h3>How to build a homelab</h3>
+              <p>A practical path from one small computer to a reliable home server: hardware, networking, your first services, backups and security, without a rack or a big bill.</p>
+              <span class="pc-cta">Read the guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <div class="page-outro" style="margin-top:clamp(56px, 9vh, 96px)">
+          <div>
+            <span class="mono">Next up</span>
+            <p>More guides are on the way. Follow along with RSS, or tell me what you&rsquo;d like explained next.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn-ghost rss-link" href="/blog/rss.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS feed</a>
+            <a class="email-direct" href="mailto:peterishak.dev@gmail.com?subject=A%20topic%20for%20your%20blog">
+              <svg class="social-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span>Suggest a topic</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+          <p>Software applications developer, digital product designer, and electrical engineer — building small, enduring products that do one job well.</p>
+          <a class="footer-email mono" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Work</h4>
+          <ul>
+            <li><a href="https://larklaunch.com" target="_blank" rel="noopener">LarkLaunch</a></li>
+            <li><a href="https://larkbeat.com" target="_blank" rel="noopener">LarkBeat</a></li>
+            <li><a href="https://larkveo.com" target="_blank" rel="noopener">LarkVeo</a></li>
+            <li><a href="https://roadmapit.xyz" target="_blank" rel="noopener">Roadmapit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Personal</h4>
+          <ul>
+            <li><a href="mailto:peterishak.dev@gmail.com">Email</a></li>
+            <li><a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">LarkLabs</h4>
+          <ul>
+            <li><a href="https://www.tiktok.com/@bylarklabs" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@bylarklabs" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">PETER ISHAK<i class="pixel-dot"></i></div>
+
+    <div class="wrap">
+      <div class="footer-base">
+        <span class="mono">© 2026 Peter Ishak</span>
+        <a class="mono top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
+  <script src="/script.js?v=11" defer></script>
+</body>
+</html>

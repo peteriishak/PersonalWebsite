@@ -32,7 +32,8 @@
   <link rel="preload" href="assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/art/peter-math-high.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/art/peter-hero-photo.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="alternate" type="application/rss+xml" title="Peter Ishak: Blog" href="/blog/rss.xml">
 
   <script>document.documentElement.classList.add("js");</script>
   <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
@@ -128,6 +129,9 @@
     <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
     </symbol>
+    <symbol id="i-rss" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3.5a9.5 9.5 0 0 1 9.5 9.5M3 7.5A5.5 5.5 0 0 1 8.5 13"/><circle cx="3.6" cy="12.4" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
     <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>
     </symbol>
@@ -142,10 +146,10 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#expertise" data-nav="expertise">Expertise</a>
         <a href="#work" data-nav="work">Work</a>
+        <a href="#journey" data-nav="journey">Journey</a>
         <a href="#about" data-nav="about">About</a>
-        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="/blog/">Blog</a>
         <a href="/picks/">Picks</a>
         <a href="#contact" data-nav="contact">Contact</a>
         <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
@@ -160,10 +164,10 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="wrap mobile-nav-inner">
         <ul class="mobile-links">
-          <li><a href="#expertise">Expertise</a></li>
           <li><a href="#work">Work</a></li>
+          <li><a href="#journey">Journey</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/picks/">Picks</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -355,8 +359,8 @@
           </header>
 
           <a class="plate plate-charcoal reveal" href="https://larklaunch.com" target="_blank" rel="noopener" aria-label="Visit LarkLaunch">
-            <div class="screen"><img src="assets/work/larklaunch.webp" width="2000" height="1250" alt="LarkLaunch home page showing this week's leaderboard" loading="lazy"></div>
-            <div class="phone"><img src="assets/work/larklaunch-phone.webp" width="780" height="1688" alt="LarkLaunch mobile interface" loading="lazy"></div>
+            <div class="screen"><img src="assets/work/larklaunch.webp?v=2" width="2000" height="1250" alt="LarkLaunch home page showing this week's leaderboard" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larklaunch-phone.webp?v=2" width="780" height="1688" alt="LarkLaunch mobile interface" loading="lazy"></div>
           </a>
 
           <div class="p-foot reveal">
@@ -382,8 +386,8 @@
           </header>
 
           <a class="plate plate-light reveal" href="https://larkbeat.com" target="_blank" rel="noopener" aria-label="Visit LarkBeat">
-            <div class="screen"><img src="assets/work/larkbeat.webp" width="2000" height="1250" alt="LarkBeat social scheduling home page" loading="lazy"></div>
-            <div class="phone"><img src="assets/work/larkbeat-phone.webp" width="780" height="1688" alt="LarkBeat mobile interface" loading="lazy"></div>
+            <div class="screen"><img src="assets/work/larkbeat.webp?v=2" width="2000" height="1250" alt="LarkBeat social scheduling home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larkbeat-phone.webp?v=2" width="780" height="1688" alt="LarkBeat mobile interface" loading="lazy"></div>
           </a>
 
           <div class="p-foot reveal">
@@ -409,8 +413,8 @@
           </header>
 
           <a class="plate plate-charcoal reveal" href="https://larkveo.com" target="_blank" rel="noopener" aria-label="Visit LarkVeo">
-            <div class="screen"><img src="assets/work/larkveo.webp" width="2000" height="1250" alt="LarkVeo AI video clipping home page" loading="lazy"></div>
-            <div class="phone"><img src="assets/work/larkveo-phone.webp" width="780" height="1688" alt="LarkVeo mobile interface" loading="lazy"></div>
+            <div class="screen"><img src="assets/work/larkveo.webp?v=2" width="2000" height="1250" alt="LarkVeo AI video clipping home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/larkveo-phone.webp?v=2" width="780" height="1688" alt="LarkVeo mobile interface" loading="lazy"></div>
           </a>
 
           <div class="p-foot reveal">
@@ -436,8 +440,8 @@
           </header>
 
           <a class="plate plate-light reveal" href="https://roadmapit.xyz" target="_blank" rel="noopener" aria-label="Visit Roadmapit">
-            <div class="screen"><img src="assets/work/roadmapit.webp" width="2000" height="1250" alt="Roadmapit AI learning roadmaps home page" loading="lazy"></div>
-            <div class="phone"><img src="assets/work/roadmapit-phone.webp" width="780" height="1688" alt="Roadmapit mobile interface" loading="lazy"></div>
+            <div class="screen"><img src="assets/work/roadmapit.webp?v=2" width="2000" height="1250" alt="Roadmapit AI learning roadmaps home page" loading="lazy"></div>
+            <div class="phone"><img src="assets/work/roadmapit-phone.webp?v=2" width="780" height="1688" alt="Roadmapit mobile interface" loading="lazy"></div>
           </a>
 
           <div class="p-foot reveal">
@@ -587,17 +591,187 @@
       </div>
     </section>
 
+    <!-- ==================== JOURNEY ==================== -->
+    <section class="section surface-white" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <div class="section-rule reveal">
+          <span class="mono">Journey</span>
+          <span class="mono">2026 · The Biggest Changes</span>
+        </div>
+
+        <div class="split-head reveal">
+          <h2 class="display" id="journey-title">A year of building, <span class="gold-text">in ten moves.</span></h2>
+          <p class="head-note">The biggest launches, rebuilds and redesigns across my products, taken from my commit history. Everything smaller is left out.</p>
+        </div>
+
+        <ol class="journey">
+          <li class="j-item reveal">
+            <time class="j-date mono" datetime="2026-02">Feb 2026</time>
+            <div class="j-body">
+              <h3>Roadmapit 1.0 ships</h3>
+              <p>Describe what you want to learn and get a phased roadmap with milestones and a PDF export. First commit to version 1.0 in two days.</p>
+            </div>
+            <span class="j-tag px">Roadmapit</span>
+          </li>
+          <li class="j-item reveal">
+            <time class="j-date mono" datetime="2026-08">Aug 2026</time>
+            <div class="j-body">
+              <h3>Roadmapit turns social</h3>
+              <p>Contributor profiles, stars and forks, so one learner&rsquo;s roadmap becomes another&rsquo;s starting point.</p>
+            </div>
+            <span class="j-tag px">Roadmapit</span>
+          </li>
+          <li class="j-item reveal">
+            <time class="j-date mono" datetime="2026-10">Oct 2026</time>
+            <div class="j-body">
+              <h3>Three products, one studio</h3>
+              <p>LarkLaunch, LarkBeat and LarkVeo come together under one name: LarkLabs.</p>
+            </div>
+            <span class="j-tag px">LarkLabs</span>
+          </li>
+          <li class="j-item reveal is-cont">
+            <time class="j-date mono" datetime="2026-10">Oct 2026</time>
+            <div class="j-body">
+              <h3>LarkLaunch 2.0 and Larky</h3>
+              <p>A rebuilt launch board, plus Larky: paste a link and an AI assistant drafts the listing for you.</p>
+            </div>
+            <span class="j-tag px">LarkLaunch</span>
+          </li>
+          <li class="j-item reveal">
+            <time class="j-date mono" datetime="2026-11">Nov 2026</time>
+            <div class="j-body">
+              <h3>Onto my own server</h3>
+              <p>LarkBeat leaves Supabase for Postgres and Better Auth, self-hosted on a Hetzner VPS with Coolify.</p>
+            </div>
+            <span class="j-tag px">Infrastructure</span>
+          </li>
+          <li class="j-item reveal is-cont">
+            <time class="j-date mono" datetime="2026-11">Nov 2026</time>
+            <div class="j-body">
+              <h3>Code in the open</h3>
+              <p>This website and three Linux desktop apps, Diskwise, PrintForge and LarkAura, get public repositories on <a href="https://github.com/peteriishak" target="_blank" rel="noopener me">GitHub</a>.</p>
+            </div>
+            <span class="j-tag px">Open source</span>
+          </li>
+          <li class="j-item reveal">
+            <time class="j-date mono" datetime="2026-12">Dec 2026</time>
+            <div class="j-body">
+              <h3>Roadmapit, redesigned</h3>
+              <p>A new identity, a chat-first dashboard, and roadmaps now written by Claude.</p>
+            </div>
+            <span class="j-tag px">Roadmapit</span>
+          </li>
+          <li class="j-item reveal is-cont">
+            <time class="j-date mono" datetime="2026-12">Dec 2026</time>
+            <div class="j-body">
+              <h3>SignalBee launches</h3>
+              <p>Finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week.</p>
+            </div>
+            <span class="j-tag px">SignalBee</span>
+          </li>
+          <li class="j-item reveal is-cont">
+            <time class="j-date mono" datetime="2026-12">Dec 2026</time>
+            <div class="j-body">
+              <h3>A new LarkLaunch brand</h3>
+              <p>A full brand redesign built on one set of design tokens, with new fonts and a split sign-in page.</p>
+            </div>
+            <span class="j-tag px">LarkLaunch</span>
+          </li>
+          <li class="j-item is-now reveal">
+            <time class="j-date px" datetime="2026-12-16">Now</time>
+            <div class="j-body">
+              <h3>Writing it down</h3>
+              <p>A blog on this site, starting with a practical guide: <a href="/blog/how-to-build-a-homelab/">how to build a homelab</a>.</p>
+            </div>
+            <span class="j-tag px">This site</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== WRITING ==================== -->
+    <section class="section surface-cream" id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <div class="section-rule reveal">
+          <span class="mono">Writing</span>
+          <span class="mono">Guides &amp; Notes</span>
+        </div>
+
+        <div class="split-head reveal">
+          <h2 class="display" id="writing-title">Notes from the bench, <span class="gold-text">written down.</span></h2>
+          <p class="head-note">Practical guides on building software, servers and circuits, written the way I wish they had been explained to me.</p>
+        </div>
+
+        <article class="post-feature reveal">
+          <a class="post-feature-link" href="/blog/how-to-build-a-homelab/">
+            <div class="post-feature-art dotted-panel line-art" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M48 22v236M432 22v236M40 104h400M40 192h400M40 250h400"/>
+                <rect x="70" y="70" width="112" height="34" rx="6"/>
+                <path d="M84 70l-6-32M168 70l6-32"/>
+                <circle cx="78" cy="36" r="2.4"/><circle cx="174" cy="36" r="2.4"/>
+                <circle class="a-fill" cx="88" cy="87" r="2.4"/><circle cx="100" cy="87" r="2.4"/><circle cx="112" cy="87" r="2.4"/>
+                <path d="M130 87h38"/>
+                <rect x="204" y="78" width="208" height="26" rx="4"/>
+                <rect x="216" y="86" width="13" height="10" rx="1.5"/><rect x="238" y="86" width="13" height="10" rx="1.5"/><rect x="260" y="86" width="13" height="10" rx="1.5"/><rect x="282" y="86" width="13" height="10" rx="1.5"/><rect x="304" y="86" width="13" height="10" rx="1.5"/><rect x="326" y="86" width="13" height="10" rx="1.5"/><rect x="348" y="86" width="13" height="10" rx="1.5"/><rect x="370" y="86" width="13" height="10" rx="1.5"/>
+                <circle class="a-fill" cx="396" cy="91" r="2"/><circle cx="404" cy="91" r="2"/>
+                <rect x="70" y="128" width="122" height="64" rx="8"/>
+                <rect x="82" y="140" width="11" height="7" rx="1.5"/><rect x="98" y="140" width="11" height="7" rx="1.5"/>
+                <circle class="a-stroke" cx="176" cy="146" r="6"/>
+                <path d="M82 172h48M82 179h48" opacity=".55"/>
+                <rect x="212" y="146" width="80" height="46" rx="10"/>
+                <circle cx="252" cy="169" r="15"/>
+                <path d="M252 169l9-6M252 169l-9 6M252 169l6 9M252 169l-6-9" opacity=".6"/>
+                <circle class="a-fill" cx="252" cy="169" r="4"/>
+                <rect x="312" y="118" width="100" height="74" rx="7"/>
+                <rect x="322" y="128" width="80" height="22" rx="3"/><rect x="322" y="158" width="80" height="22" rx="3"/>
+                <path d="M332 139h40M332 169h40"/>
+                <circle class="a-fill" cx="392" cy="139" r="2.2"/><circle cx="392" cy="169" r="2.2"/>
+                <path class="a-stroke" d="M222.5 96c0 18-60 14-62 32M244.5 96c0 22 7 26 7 50M266.5 96c0 14 70 8 72 22"/>
+                <rect x="70" y="208" width="132" height="42" rx="5"/>
+                <rect class="d-fill" x="82" y="217" width="42" height="22" rx="2"/>
+                <text class="d-text" x="103" y="233" text-anchor="middle">99%</text>
+                <circle cx="186" cy="229" r="6"/>
+                <path d="M138 221h30M138 229h30M138 237h20" opacity=".55"/>
+                <path d="M202 243h26"/>
+                <rect x="228" y="236" width="170" height="14" rx="7"/>
+                <circle cx="248" cy="243" r="3"/><circle cx="272" cy="243" r="3"/><circle cx="296" cy="243" r="3"/><circle cx="320" cy="243" r="3"/><circle cx="344" cy="243" r="3"/>
+                <circle class="a-fill" cx="384" cy="243" r="2.4"/>
+              </svg>
+            </div>
+            <div class="post-feature-body">
+              <div class="post-feature-meta">
+                <span class="px pc-badge">New</span>
+                <span class="mono">Guide · <time datetime="2026-12-16">Dec 16, 2026</time> · 12 min read</span>
+              </div>
+              <h3>How to build a homelab</h3>
+              <p>A practical path from one small computer to a reliable home server: hardware, networking, your first services, backups and security, without a rack or a big bill.</p>
+              <span class="pc-cta">Read the guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <div class="writing-foot reveal">
+          <p>New posts land on the blog first. Subscribe with any feed reader, or follow along on X.</p>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn-ghost rss-link" href="/blog/rss.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>RSS feed</a>
+            <a class="btn-primary dp-all" href="/blog/"><span>All posts</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TODAY'S PICKS ==================== -->
     <section class="section surface-white daily-picks" id="daily-picks" aria-labelledby="daily-picks-title">
       <div class="wrap">
         <div class="section-rule reveal">
           <span class="mono">Today's Picks</span>
-          <span class="mono" id="daily-picks-date">Rotates Daily · Software, Hardware &amp; Books</span>
+          <span class="mono" id="daily-picks-date">Software · Hardware · Books</span>
         </div>
 
         <div class="split-head reveal">
-          <h2 class="display" id="daily-picks-title">Tools, kits &amp; books, <span class="gold-text">rotated daily.</span></h2>
-          <p class="head-note">Three from my picks list — one software tool from my stack, one piece of hardware, and one book. A fresh trio every day.</p>
+          <h2 class="display" id="daily-picks-title">Tools, kits &amp; books, <span class="gold-text">handpicked for today.</span></h2>
+          <p class="head-note">Three from my picks list: one software tool from my stack, one piece of hardware and one book. Come back tomorrow for a new three.</p>
         </div>
 
         <ul class="dp-grid reveal" id="daily-picks-grid">
@@ -683,7 +857,7 @@
             <span>Some picks use affiliate links — as an Amazon Associate I earn from qualifying purchases.</span>
           </p>
           <a class="btn-primary dp-all" href="/picks/" id="daily-picks-all">
-            <span>Browse all 17 picks</span>
+            <span>Browse all 18 picks</span>
             <svg aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
@@ -823,6 +997,7 @@
             <li><a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X</a></li>
             <li><a href="https://www.linkedin.com/in/peteriishak" target="_blank" rel="noopener me">LinkedIn</a></li>
             <li><a href="https://github.com/peteriishak" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="/blog/">Blog</a></li>
             <li><a href="/picks/">Picks</a></li>
             <li><a href="https://ko-fi.com/peteriishak" target="_blank" rel="noopener me">Buy me a coffee</a></li>
           </ul>
@@ -850,6 +1025,6 @@
   </footer>
 
   <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=11" defer></script>
 </body>
 </html>

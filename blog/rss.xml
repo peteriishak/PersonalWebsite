@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Peter Ishak: Blog</title>
+    <link>https://peterishak.dev/blog/</link>
+    <atom:link href="https://peterishak.dev/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical guides on building software, home servers and electronics, in plain language.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to build a homelab: a practical guide for beginners</title>
+      <link>https://peterishak.dev/blog/how-to-build-a-homelab/</link>
+      <guid isPermaLink="true">https://peterishak.dev/blog/how-to-build-a-homelab/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A practical path from one small computer to a reliable home server: hardware, networking, your first services, backups and security, without a rack or a big bill.</description>
+    </item>
+  </channel>
+</rss>

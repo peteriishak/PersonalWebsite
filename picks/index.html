@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://peterishak.dev/picks/">
   <meta property="og:title" content="Picks: Software, Hardware &amp; Books | Peter Ishak">
   <meta property="og:description" content="The software I build and run my products with, plus electronics kits, bench tools and books worth a look.">
-  <meta property="og:image" content="https://peterishak.dev/assets/og/picks.png?v=960c4396">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/picks.png?v=1fd2f0ed">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,12 +24,12 @@
   <meta name="twitter:creator" content="@peteriishak">
   <meta name="twitter:title" content="Picks: Software, Hardware &amp; Books | Peter Ishak">
   <meta name="twitter:description" content="The software I build and run my products with, plus electronics kits, bench tools and books worth a look.">
-  <meta name="twitter:image" content="https://peterishak.dev/assets/og/picks.png?v=960c4396">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/picks.png?v=1fd2f0ed">
   <meta name="twitter:image:alt" content="Picks by Peter Ishak: software, hardware and books, sorted and easy to find">
 
   <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=9">
+  <link rel="stylesheet" href="/styles.css?v=10">
 
   <script>document.documentElement.classList.add("js");</script>
   <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
@@ -117,10 +117,10 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="/#expertise">Expertise</a>
         <a href="/#work">Work</a>
+        <a href="/#journey">Journey</a>
         <a href="/#about">About</a>
-        <a href="/#experience">Experience</a>
+        <a href="/blog/">Blog</a>
         <a href="/picks/" class="is-active" aria-current="page">Picks</a>
         <a href="/#contact">Contact</a>
         <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
@@ -135,10 +135,10 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="wrap mobile-nav-inner">
         <ul class="mobile-links">
-          <li><a href="/#expertise">Expertise</a></li>
           <li><a href="/#work">Work</a></li>
+          <li><a href="/#journey">Journey</a></li>
           <li><a href="/#about">About</a></li>
-          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/picks/" aria-current="page">Picks</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
@@ -188,9 +188,9 @@
     <div class="picks-toolbar">
       <div class="wrap picks-toolbar-inner">
         <div class="chips" role="group" aria-label="Filter picks by type">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="chip-count">17</span></button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="chip-count">18</span></button>
           <button class="chip" type="button" data-filter="software" aria-pressed="false">Software <span class="chip-count">10</span></button>
-          <button class="chip" type="button" data-filter="hardware" aria-pressed="false">Hardware <span class="chip-count">4</span></button>
+          <button class="chip" type="button" data-filter="hardware" aria-pressed="false">Hardware <span class="chip-count">5</span></button>
           <button class="chip" type="button" data-filter="books" aria-pressed="false">Books <span class="chip-count">3</span></button>
         </div>
 
@@ -216,7 +216,7 @@
     <!-- ==================== PICKS ==================== -->
     <div class="picks-body" id="picks">
       <div class="wrap">
-        <p class="picks-status mono" id="picks-status" aria-live="polite">17 picks</p>
+        <p class="picks-status mono" id="picks-status" aria-live="polite">18 picks</p>
 
         <!-- ---------- SOFTWARE ---------- -->
         <section class="pick-group" id="software" aria-labelledby="software-title">
@@ -356,11 +356,44 @@
           <header class="pick-group-head">
             <span class="px pick-index">02</span>
             <h2 id="hardware-title">Hardware &amp; tools</h2>
-            <span class="mono pick-group-count">4 picks</span>
+            <span class="mono pick-group-count">5 picks</span>
             <p>Kits and bench tools for learning electronics and building prototypes.</p>
           </header>
 
           <ul class="pick-grid pick-grid--hardware">
+            <li class="pick-card" id="oscilloscope" data-category="hardware" data-keywords="oscilloscope siglent sds1202x-e scope 200 mhz digital storage dso bench tool signal debugging serial decode i2c spi uart can">
+              <article class="pick-link has-visual">
+                <div class="pc-visual" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="24" y="26" width="192" height="108" rx="8"/>
+                    <path d="M40 134v6h20v-6M180 134v6h20v-6"/>
+                    <rect class="d-fill" x="36" y="38" width="104" height="70" rx="3"/>
+                    <path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
+                    <path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
+                    <path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+                    <rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
+                    <circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
+                    <circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/>
+                    <circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/>
+                    <circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
+                    <circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
+                    <circle class="a-stroke" cx="74" cy="121" r="6"/><circle class="a-fill" cx="74" cy="121" r="2.2"/>
+                    <rect x="116" y="117" width="14" height="8" rx="1.5"/>
+                    <rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
+                    <circle cx="202" cy="121" r="5"/><circle class="a-fill" cx="202" cy="121" r="1.8"/>
+                  </svg>
+                </div>
+                <div class="pc-body">
+                  <span class="mono pc-meta">Siglent SDS1202X-E · Bench tool</span>
+                  <h3><a class="pick-stretched" href="https://link.amazon/B0cBV3la6" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="oscilloscope">200 MHz Digital Oscilloscope</a></h3>
+                  <p>Two channels, a 7-inch screen and free serial decoding for I2C, SPI and UART. See what a signal is doing instead of guessing.</p>
+                  <div class="pc-foot">
+                    <span class="pc-cta" aria-hidden="true">View on Amazon <svg><use href="#i-arrow"/></svg></span>
+                    <a class="pick-share" href="/picks/oscilloscope/" data-share-pick="oscilloscope" data-ph-capture-attribute-pick-share="oscilloscope" aria-label="Copy share link for 200 MHz Digital Oscilloscope" title="Copy share link"><svg class="ic-share" aria-hidden="true"><use href="#i-share"/></svg><svg class="ic-check" aria-hidden="true"><use href="#i-check"/></svg></a>
+                  </div>
+                </div>
+              </article>
+            </li>
             <li class="pick-card" id="arduino-starter-kit" data-category="hardware" data-keywords="arduino uno microcontroller starter kit beginner electronics projects book">
               <article class="pick-link has-visual">
                 <div class="pc-visual" aria-hidden="true">
@@ -605,6 +638,7 @@
             <li><a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X</a></li>
             <li><a href="https://www.linkedin.com/in/peteriishak" target="_blank" rel="noopener me">LinkedIn</a></li>
             <li><a href="https://github.com/peteriishak" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="/blog/">Blog</a></li>
             <li><a href="/picks/">Picks</a></li>
             <li><a href="https://ko-fi.com/peteriishak" target="_blank" rel="noopener me">Buy me a coffee</a></li>
           </ul>
@@ -632,6 +666,6 @@
   </footer>
 
   <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
-  <script src="/script.js?v=10" defer></script>
+  <script src="/script.js?v=11" defer></script>
 </body>
 </html>

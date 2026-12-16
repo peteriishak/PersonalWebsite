@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Build a Homelab: A Practical Guide for Beginners | Peter Ishak</title>
+  <meta name="description" content="A practical, beginner-friendly guide to building a homelab: choosing hardware, setting up the network, running your first services, and getting backups and security right.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="canonical" href="https://peterishak.dev/blog/how-to-build-a-homelab/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/blog/how-to-build-a-homelab/">
+  <meta property="og:title" content="How to build a homelab: a practical guide for beginners">
+  <meta property="og:description" content="From one small computer to a reliable home server: hardware, networking, first services, backups and security.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/blog/how-to-build-a-homelab.png?v=dcb1cfb5">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to build a homelab, a guide by Peter Ishak, beside a line drawing of a small home server shelf">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:author" content="https://peterishak.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="How to build a homelab: a practical guide for beginners">
+  <meta name="twitter:description" content="From one small computer to a reliable home server: hardware, networking, first services, backups and security.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/blog/how-to-build-a-homelab.png?v=dcb1cfb5">
+  <meta name="twitter:image:alt" content="How to build a homelab, a guide by Peter Ishak, beside a line drawing of a small home server shelf">
+
+  <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="alternate" type="application/rss+xml" title="Peter Ishak: Blog" href="/blog/rss.xml">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
+       (proxied in vercel.json) so ad blockers don't drop them. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://peterishak.dev/blog/how-to-build-a-homelab/#article",
+        "headline": "How to build a homelab: a practical guide for beginners",
+        "description": "A practical, beginner-friendly guide to building a homelab: choosing hardware, setting up the network, running your first services, and getting backups and security right.",
+        "url": "https://peterishak.dev/blog/how-to-build-a-homelab/",
+        "mainEntityOfPage": "https://peterishak.dev/blog/how-to-build-a-homelab/",
+        "image": "https://peterishak.dev/assets/og/blog/how-to-build-a-homelab.png?v=dcb1cfb5",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "wordCount": 2721,
+        "inLanguage": "en",
+        "keywords": ["homelab", "home server", "self-hosting", "Raspberry Pi", "Docker", "Proxmox", "Tailscale", "backups"],
+        "author": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" },
+        "publisher": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Peter Ishak", "item": "https://peterishak.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://peterishak.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "How to build a homelab", "item": "https://peterishak.dev/blog/how-to-build-a-homelab/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#article">Skip to the article</a>
+
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="pi-mark" viewBox="0 0 42 40" fill="none">
+      <path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/>
+      <rect x="34" y="15" width="6" height="21" fill="currentColor"/>
+      <rect x="34" y="4" width="6" height="6" fill="var(--mark-accent, #9A7A38)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 11 11 5M6 5h5v5"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3.5 5.5 8l4.5 4.5"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.5 8.8a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#about">About</a>
+        <a href="/blog/" class="is-active">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span class="px">MENU</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#journey">Journey</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="surface-cream">
+    <article id="article">
+      <header class="post-head">
+        <div class="wrap">
+          <div class="section-rule reveal">
+            <span class="mono crumbs"><a href="/blog/">Blog</a> / Guide</span>
+            <span class="mono">12 min read</span>
+          </div>
+
+          <h1 class="post-title reveal">How to build a homelab</h1>
+          <p class="post-dek reveal" style="--d:.05s">A practical path from one small computer to a reliable home server: hardware, networking, your first services, backups and security, without a rack or a big bill.</p>
+
+          <div class="post-meta reveal" style="--d:.1s">
+            <a class="post-byline" href="/#about"><img src="/assets/peter-profile.webp" width="1200" height="1500" alt="" loading="lazy">Peter Ishak</a>
+            <span class="mono"><time datetime="2026-12-16">December 16, 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <figure class="post-art dotted-panel line-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M48 22v236M432 22v236M40 104h400M40 192h400M40 250h400"/>
+            <rect x="70" y="70" width="112" height="34" rx="6"/>
+            <path d="M84 70l-6-32M168 70l6-32"/>
+            <circle cx="78" cy="36" r="2.4"/><circle cx="174" cy="36" r="2.4"/>
+            <circle class="a-fill" cx="88" cy="87" r="2.4"/><circle cx="100" cy="87" r="2.4"/><circle cx="112" cy="87" r="2.4"/>
+            <path d="M130 87h38"/>
+            <rect x="204" y="78" width="208" height="26" rx="4"/>
+            <rect x="216" y="86" width="13" height="10" rx="1.5"/><rect x="238" y="86" width="13" height="10" rx="1.5"/><rect x="260" y="86" width="13" height="10" rx="1.5"/><rect x="282" y="86" width="13" height="10" rx="1.5"/><rect x="304" y="86" width="13" height="10" rx="1.5"/><rect x="326" y="86" width="13" height="10" rx="1.5"/><rect x="348" y="86" width="13" height="10" rx="1.5"/><rect x="370" y="86" width="13" height="10" rx="1.5"/>
+            <circle class="a-fill" cx="396" cy="91" r="2"/><circle cx="404" cy="91" r="2"/>
+            <rect x="70" y="128" width="122" height="64" rx="8"/>
+            <rect x="82" y="140" width="11" height="7" rx="1.5"/><rect x="98" y="140" width="11" height="7" rx="1.5"/>
+            <circle class="a-stroke" cx="176" cy="146" r="6"/>
+            <path d="M82 172h48M82 179h48" opacity=".55"/>
+            <rect x="212" y="146" width="80" height="46" rx="10"/>
+            <circle cx="252" cy="169" r="15"/>
+            <path d="M252 169l9-6M252 169l-9 6M252 169l6 9M252 169l-6-9" opacity=".6"/>
+            <circle class="a-fill" cx="252" cy="169" r="4"/>
+            <rect x="312" y="118" width="100" height="74" rx="7"/>
+            <rect x="322" y="128" width="80" height="22" rx="3"/><rect x="322" y="158" width="80" height="22" rx="3"/>
+            <path d="M332 139h40M332 169h40"/>
+            <circle class="a-fill" cx="392" cy="139" r="2.2"/><circle cx="392" cy="169" r="2.2"/>
+            <path class="a-stroke" d="M222.5 96c0 18-60 14-62 32M244.5 96c0 22 7 26 7 50M266.5 96c0 14 70 8 72 22"/>
+            <rect x="70" y="208" width="132" height="42" rx="5"/>
+            <rect class="d-fill" x="82" y="217" width="42" height="22" rx="2"/>
+            <text class="d-text" x="103" y="233" text-anchor="middle">99%</text>
+            <circle cx="186" cy="229" r="6"/>
+            <path d="M138 221h30M138 229h30M138 237h20" opacity=".55"/>
+            <path d="M202 243h26"/>
+            <rect x="228" y="236" width="170" height="14" rx="7"/>
+            <circle cx="248" cy="243" r="3"/><circle cx="272" cy="243" r="3"/><circle cx="296" cy="243" r="3"/><circle cx="320" cy="243" r="3"/><circle cx="344" cy="243" r="3"/>
+            <circle class="a-fill" cx="384" cy="243" r="2.4"/>
+          </svg>
+        </figure>
+
+        <div class="post-layout">
+          <nav class="post-toc" aria-label="On this page">
+            <span class="mono">On this page</span>
+            <ol>
+              <li><a href="#what-is-a-homelab">What a homelab is</a></li>
+              <li><a href="#start-with-a-goal">Start with a goal</a></li>
+              <li><a href="#hardware">Choose the hardware</a></li>
+              <li><a href="#operating-system">Pick the operating system</a></li>
+              <li><a href="#network">Set up the network</a></li>
+              <li><a href="#first-services">Run your first services</a></li>
+              <li><a href="#remote-access">Reach it from anywhere</a></li>
+              <li><a href="#backups">Back it up</a></li>
+              <li><a href="#security">Lock down the basics</a></li>
+              <li><a href="#maintenance">Keep it running</a></li>
+              <li><a href="#power">Power, heat and hardware</a></li>
+              <li><a href="#first-weekend">A first-weekend plan</a></li>
+              <li><a href="#faq">Common questions</a></li>
+            </ol>
+          </nav>
+
+          <div class="post-main">
+            <div class="prose">
+              <p>A homelab is a small set of computers at home that you run like real infrastructure. It can be one Raspberry Pi in a drawer or a shelf of machines, but the idea is the same: you host your own services, break things on purpose, and learn how servers actually behave.</p>
+              <p>I run my products on a Linux server I manage myself, and the habits that keep them up are the same ones a homelab teaches: know what&rsquo;s running, back it up, and keep the doors closed. This guide is the path I&rsquo;d recommend to anyone starting out. One machine, a handful of useful services, real backups, and nothing exposed to the internet that doesn&rsquo;t need to be.</p>
+
+              <aside class="disclosure" aria-label="Affiliate disclosure">
+                <svg aria-hidden="true"><use href="#i-info"/></svg>
+                <p><b>About the links.</b> Some links in this guide are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+              </aside>
+
+              <div class="summary-box">
+                <span class="mono">The short version</span>
+                <ol>
+                  <li>Pick one or two jobs for it first, like ad blocking or monitoring.</li>
+                  <li>Start with one quiet, low-power machine: a Raspberry Pi 5 or a small mini PC.</li>
+                  <li>Install Debian (or Raspberry Pi OS Lite) and Docker, and give every service its own Compose file.</li>
+                  <li>Give it a fixed IP address, keep it on a cable, and don&rsquo;t forward ports on your router.</li>
+                  <li>Use Tailscale to reach it from outside, and set up backups on day one.</li>
+                </ol>
+              </div>
+
+              <h2 id="what-is-a-homelab"><span class="h-num">01</span>What a homelab is, and why build one</h2>
+              <p>A homelab is any hardware at home that you use to host services and to learn. People build them for three reasons, usually in this order:</p>
+              <ul>
+                <li><strong>Learning.</strong> Linux, networking, DNS, containers and backups make far more sense once you&rsquo;ve had to fix them yourself. A homelab is the cheapest place to make those mistakes.</li>
+                <li><strong>Useful services.</strong> Network-wide ad blocking, a media server, a password manager, file sync, home automation: things you&rsquo;d otherwise pay a subscription for, or hand your data to.</li>
+                <li><strong>Control.</strong> Your files live on hardware you own, and nothing changes unless you change it.</li>
+              </ul>
+              <p>It&rsquo;s worth being honest about what a homelab isn&rsquo;t: free of work. Every service you run is a service you maintain. That&rsquo;s part of the point, and it&rsquo;s why this guide keeps pushing you to start small.</p>
+
+              <h2 id="start-with-a-goal"><span class="h-num">02</span>Start with what you want it to do</h2>
+              <p>The most common mistake is buying hardware first and finding a purpose later. Pick one or two jobs instead, and let them decide everything else. Good first projects:</p>
+              <ul>
+                <li><strong>Ad and tracker blocking for the whole network</strong> with AdGuard Home or Pi-hole. Tiny, useful from day one, and it teaches you DNS.</li>
+                <li><strong>Uptime monitoring</strong> with Uptime Kuma, which checks your services and websites and alerts your phone when one goes down.</li>
+                <li><strong>A media server</strong> with Jellyfin, for your own films and music.</li>
+                <li><strong>Home automation</strong> with Home Assistant, if you have smart devices from different brands.</li>
+                <li><strong>File sync and backups</strong> with Syncthing or Nextcloud.</li>
+              </ul>
+              <p>Ad blocking plus monitoring is the pair I&rsquo;d start with. Both are light, both are useful every day, and between them they cover DNS, containers and alerts.</p>
+
+              <h2 id="hardware"><span class="h-num">03</span>Choose the hardware</h2>
+              <p>For a first homelab you don&rsquo;t need a server. You need something quiet, low-power and reliable that can stay on all the time. There are three good options.</p>
+
+              <h3 id="raspberry-pi">Option 1: a Raspberry Pi 5</h3>
+              <p>A credit-card-sized computer that draws only a few watts at idle. It&rsquo;s silent, cheap to run and has a huge community, so almost any problem you hit has been solved before. It&rsquo;s a great fit for DNS, monitoring, Home Assistant and other light services.</p>
+              <p>The limits: it uses an ARM processor, so the odd container image won&rsquo;t run on it, and it isn&rsquo;t the machine for heavy video transcoding or lots of virtual machines. Boot it from an SSD (over USB or an M.2 HAT) rather than a microSD card if you can, because cards wear out under constant writes.</p>
+              <p>If you&rsquo;d rather not source parts, a kit like the <a href="https://link.amazon/B0dxSOGmA" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="raspberry-pi-5-kit">Raspberry Pi 5 Starter Kit PRO</a> comes with a cooled case, a power supply and a pre-loaded card, ready to boot.</p>
+
+              <h3 id="mini-pc">Option 2: a small mini PC</h3>
+              <p>Small x86 desktops are the sweet spot for most homelabs. A used business mini PC (Lenovo&rsquo;s ThinkCentre Tiny, Dell&rsquo;s OptiPlex Micro and HP&rsquo;s EliteDesk Mini lines are popular) or a new one with an Intel N100-class chip gives you far more power than a Pi while often idling under 10 watts. Every container image runs on it, it takes normal SSDs and RAM, and it can run Proxmox and a few virtual machines comfortably.</p>
+              <p>If you think you&rsquo;ll grow past two or three services, start here.</p>
+
+              <h3 id="reuse">Option 3: a computer you already own</h3>
+              <p>An old laptop or desktop costs nothing and is a perfectly good way to find out whether you enjoy this. A laptop even comes with a built-in battery backup. Just check what it draws at idle: an old tower can easily sit at 40 watts or more doing nothing, and that adds up over a year.</p>
+              <p><strong>What to skip for now: rack servers.</strong> Enterprise gear is cheap second-hand for a reason. It&rsquo;s loud, it often idles well over 100 watts, and it&rsquo;s built for a data center, not a living room.</p>
+
+              <h3 id="running-cost">What it costs to keep it on</h3>
+              <p>A homelab runs 24 hours a day, so idle power matters far more than peak power. The math is simple:</p>
+              <p class="formula">yearly cost = watts &times; 8,760 hours &divide; 1,000 &times; price per kWh</p>
+              <p>Here&rsquo;s what that looks like at $0.15 per kWh. Swap in the rate from your own bill.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Idle draw</th><th scope="col">Typical machine</th><th scope="col">Energy a year</th><th scope="col">Cost a year</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>5 W</td><td>Raspberry Pi 5 with an SSD</td><td class="num">44 kWh</td><td class="num">about $7</td></tr>
+                    <tr><td>10 W</td><td>Mini PC</td><td class="num">88 kWh</td><td class="num">about $13</td></tr>
+                    <tr><td>50 W</td><td>Old desktop tower</td><td class="num">438 kWh</td><td class="num">about $66</td></tr>
+                    <tr><td>150 W</td><td>Second-hand rack server</td><td class="num">1,314 kWh</td><td class="num">about $197</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The quickest way to know your real number is a plug-in power meter. Measure it rather than trusting a spec sheet.</p>
+
+              <h3 id="storage">Storage</h3>
+              <p>Put the operating system on an SSD. For the data you care about, ask two separate questions: what happens when a drive dies, and what happens when you delete the wrong folder? Mirroring two drives (RAID 1 or a ZFS mirror) answers the first. Only backups answer the second. RAID is not a backup, and there&rsquo;s more on that below.</p>
+
+              <h2 id="operating-system"><span class="h-num">04</span>Pick the operating system</h2>
+              <p>There are three sensible choices:</p>
+              <ul>
+                <li><strong>Debian or Ubuntu Server.</strong> Install it, add Docker, and run everything in containers. It&rsquo;s simple, well documented, and what I&rsquo;d recommend for a first box. Debian is the more conservative of the two.</li>
+                <li><strong>Raspberry Pi OS Lite (64-bit)</strong> on a Pi. It&rsquo;s Debian underneath, without a desktop.</li>
+                <li><strong>Proxmox VE.</strong> A free, Debian-based hypervisor that runs virtual machines and lightweight containers, with snapshots and a web dashboard. It&rsquo;s brilliant once you want to experiment without risking your working setup, but it&rsquo;s one more layer to learn. Many people move to it on their second machine.</li>
+              </ul>
+              <p>Whichever you choose, install it without a desktop environment. A server doesn&rsquo;t need one, and you&rsquo;ll manage it over SSH anyway.</p>
+
+              <h2 id="network"><span class="h-num">05</span>Set up the network</h2>
+              <p>You don&rsquo;t need special networking gear to start. You need four things:</p>
+              <ol>
+                <li><strong>A cable.</strong> Plug the server into your router or a switch with Ethernet. Wi-Fi works, but a server should be the most boring device on your network.</li>
+                <li><strong>A fixed address.</strong> In your router&rsquo;s settings, create a DHCP reservation so the server always gets the same IP, for example <code>192.168.1.10</code>. Everything else will point at it.</li>
+                <li><strong>Names instead of numbers.</strong> Once your ad-blocking DNS is running, add local records like <code>kuma.home.arpa</code> so you don&rsquo;t have to remember ports. The <code>home.arpa</code> domain is reserved for exactly this.</li>
+                <li><strong>No port forwarding.</strong> Don&rsquo;t open ports on your router to reach services from outside. There&rsquo;s a better way, covered below.</li>
+              </ol>
+              <figure class="fig">
+                <div class="fig-frame line-art">
+                  <svg class="diagram" viewBox="0 0 640 284" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="net-title net-desc">
+                    <title id="net-title">How a typical homelab connects</title>
+                    <desc id="net-desc">The internet reaches your router, which connects to a switch. The switch connects a mini PC running apps, a Raspberry Pi running DNS and ad blocking, and a storage box for files and backups. Your phone reaches the homelab from anywhere through Tailscale, and encrypted backups go to an offsite copy.</desc>
+                    <rect x="16" y="20" width="112" height="52" rx="10" stroke-dasharray="4 5"/>
+                    <text class="t" x="72" y="43" text-anchor="middle">Offsite copy</text>
+                    <text class="s" x="72" y="59" text-anchor="middle">ENCRYPTED</text>
+                    <rect x="16" y="116" width="112" height="52" rx="26" stroke-dasharray="4 5"/>
+                    <text class="t" x="72" y="146" text-anchor="middle">Internet</text>
+                    <rect x="16" y="212" width="112" height="52" rx="10"/>
+                    <text class="t" x="72" y="235" text-anchor="middle">Your phone</text>
+                    <text class="s" x="72" y="251" text-anchor="middle">ANYWHERE</text>
+                    <path class="a-stroke" d="M72 116V72M72 212v-44" stroke-dasharray="3 5"/>
+                    <text class="s" x="82" y="98">BACKUPS</text>
+                    <text class="s" x="82" y="194">TAILSCALE</text>
+                    <path d="M128 142h48"/>
+                    <rect x="176" y="116" width="112" height="52" rx="10"/>
+                    <text class="t" x="232" y="139" text-anchor="middle">Router</text>
+                    <text class="s" x="232" y="155" text-anchor="middle">DHCP · FIXED IPS</text>
+                    <path d="M288 142h42"/>
+                    <rect x="330" y="116" width="100" height="52" rx="10"/>
+                    <text class="t" x="380" y="139" text-anchor="middle">Switch</text>
+                    <text class="s" x="380" y="155" text-anchor="middle">WIRED</text>
+                    <path d="M430 142h22M452 46v192M452 46h24M452 142h24M452 238h24"/>
+                    <circle class="a-fill" cx="452" cy="142" r="3"/>
+                    <rect x="476" y="20" width="148" height="52" rx="10"/>
+                    <text class="t" x="550" y="43" text-anchor="middle">Mini PC</text>
+                    <text class="s" x="550" y="59" text-anchor="middle">DOCKER · APPS</text>
+                    <rect x="476" y="116" width="148" height="52" rx="10"/>
+                    <text class="t" x="550" y="139" text-anchor="middle">Raspberry Pi</text>
+                    <text class="s" x="550" y="155" text-anchor="middle">DNS · AD BLOCKING</text>
+                    <rect x="476" y="212" width="148" height="52" rx="10"/>
+                    <text class="t" x="550" y="235" text-anchor="middle">Storage</text>
+                    <text class="s" x="550" y="251" text-anchor="middle">FILES · BACKUPS</text>
+                  </svg>
+                </div>
+                <figcaption>Where many homelabs end up. Yours can start as one box doing all three jobs on the right.<span class="fig-hint"> Scroll sideways to see the whole diagram.</span></figcaption>
+              </figure>
+              <p>Later on, a managed switch lets you put smart-home gadgets on their own VLAN, away from your laptops. It&rsquo;s nice to have, not day-one work.</p>
+
+              <h2 id="first-services"><span class="h-num">06</span>Run your first services</h2>
+              <p>Containers keep each service in its own box with its own settings, so you can add, update or remove one without touching the rest. Install Docker with its official script. Reading a script before you run it is a good habit, and this one is short:</p>
+              <figure class="code">
+                <figcaption>Install Docker</figcaption>
+                <pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER   <span class="c"># then log out and back in</span></code></pre>
+              </figure>
+              <p>Give each service its own folder with a <code>compose.yaml</code> file. That folder <em>is</em> the service: its settings, its data and its notes, all in one place.</p>
+              <figure class="code">
+                <figcaption>A tidy layout</figcaption>
+                <pre><code>~/homelab/
+├── uptime-kuma/
+│   ├── compose.yaml
+│   └── data/
+└── adguard/
+    ├── compose.yaml
+    ├── conf/
+    └── work/</code></pre>
+              </figure>
+              <p>Here&rsquo;s a complete Compose file for Uptime Kuma:</p>
+              <figure class="code">
+                <figcaption>~/homelab/uptime-kuma/compose.yaml</figcaption>
+                <pre><code><span class="k">services:</span>
+  <span class="k">uptime-kuma:</span>
+    <span class="k">image:</span> louislam/uptime-kuma:1
+    <span class="k">container_name:</span> uptime-kuma
+    <span class="k">restart:</span> unless-stopped
+    <span class="k">ports:</span>
+      - "3001:3001"
+    <span class="k">volumes:</span>
+      - ./data:/app/data</code></pre>
+              </figure>
+              <p>Start it with <code>docker compose up -d</code> from that folder, then open <code>http://192.168.1.10:3001</code> (with your server&rsquo;s address). Add a check for each service and for your router, and connect a notification channel so alerts reach your phone.</p>
+              <p>Pin images to a major version, as above, rather than always pulling <code>latest</code>. Then updates happen when you choose, with <code>docker compose pull &amp;&amp; docker compose up -d</code>, and you can read the release notes first.</p>
+              <div class="callout">
+                <b>A gotcha worth knowing</b>
+                Ports published by Docker skip the rules of <code>ufw</code>, the usual firewall on Ubuntu. Docker writes its own firewall rules, so a service you thought was blocked can still be reachable from your whole network. If a service only needs to be reached from the server itself or a reverse proxy, publish it on localhost only: <code>"127.0.0.1:3001:3001"</code>.
+              </div>
+              <p>As the list grows, a reverse proxy such as Caddy, Traefik or Nginx Proxy Manager gives every service a proper name and HTTPS instead of a port number.</p>
+
+              <h2 id="remote-access"><span class="h-num">07</span>Reach it from anywhere, safely</h2>
+              <p>The safest way to use your homelab away from home is to not put it on the internet at all. A private network does that for you:</p>
+              <ul>
+                <li><strong>Tailscale</strong>, built on WireGuard, puts your phone, laptop and server on a private network that works anywhere, with no ports opened on your router. Install it on the server and on your devices, sign in, and you&rsquo;re done. Its free personal plan covers most homelabs.</li>
+                <li><strong>WireGuard</strong> on its own does the same job if you&rsquo;d rather run every piece yourself, with more setup.</li>
+                <li><strong>Cloudflare Tunnel</strong> is the right tool for the rare service that has to be public, like a small website. It connects outward from your server, so you still don&rsquo;t open any ports.</li>
+              </ul>
+              <p>A good rule: if only you use it, keep it behind the VPN. Admin dashboards should never be public.</p>
+
+              <h2 id="backups"><span class="h-num">08</span>Back it up before you need to</h2>
+              <p>Set up backups on the first day, before there&rsquo;s anything you&rsquo;d miss. The classic rule is <strong>3-2-1</strong>: three copies of your data, on two different kinds of storage, with one copy somewhere else. For a homelab that usually means:</p>
+              <ul>
+                <li>The live data on the server.</li>
+                <li>A second copy on another disk or another machine at home.</li>
+                <li>An encrypted copy off-site, in a cloud storage bucket or at a friend&rsquo;s house.</li>
+              </ul>
+              <p>Tools like <strong>restic</strong> or <strong>BorgBackup</strong> make this easy: they encrypt your data, store each piece only once, and send only what changed. Run them every night on a timer, and back up the folders that matter: your service folders (settings and data) and your own files.</p>
+              <p>Then do the part almost everyone skips: <strong>restore something.</strong> Pick a file, delete it and bring it back. A backup you&rsquo;ve never restored is a hope, not a backup.</p>
+              <p>And once more: RAID is not a backup. A mirror copies your mistakes, ransomware and corrupted files to both drives instantly.</p>
+
+              <h2 id="security"><span class="h-num">09</span>Lock down the basics</h2>
+              <ul>
+                <li><strong>SSH keys only.</strong> Copy your key across with <code>ssh-copy-id</code>, then set <code>PasswordAuthentication no</code> in the SSH server config and restart it.</li>
+                <li><strong>Automatic security updates.</strong> On Debian and Ubuntu, install <code>unattended-upgrades</code> and it applies security patches by itself.</li>
+                <li><strong>Strong, unique passwords.</strong> Use a password manager, and change every default password a service ships with.</li>
+                <li><strong>Nothing public by default.</strong> Everything sits behind the VPN unless it has a real reason not to.</li>
+                <li><strong>Container updates on a schedule.</strong> Read the release notes before any major version jump.</li>
+              </ul>
+
+              <h2 id="maintenance"><span class="h-num">10</span>Keep it running</h2>
+              <p>A homelab that only works while you&rsquo;re watching it isn&rsquo;t finished. A few habits keep it boring, in the best way:</p>
+              <ul>
+                <li><strong>Watch it.</strong> Let Uptime Kuma tell you when something goes down, so you don&rsquo;t hear it from the people you live with.</li>
+                <li><strong>Check your disks.</strong> <code>sudo smartctl -a /dev/sda</code>, from the <code>smartmontools</code> package, shows a drive&rsquo;s health before it fails.</li>
+                <li><strong>Write things down.</strong> Keep a short note for each service: what it does, where its data lives, and how to restore it. Plain Markdown is enough. I keep my plans and specs in <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a>, and it works just as well for this.</li>
+                <li><strong>Spend ten minutes a month on it.</strong> Apply updates, check that last night&rsquo;s backup ran, and glance at disk space.</li>
+              </ul>
+
+              <h2 id="power"><span class="h-num">11</span>Power, heat and the hardware side</h2>
+              <p>As an electrical engineer, this is the part I think about first:</p>
+              <ul>
+                <li><strong>Measure real power.</strong> A plug-in power meter shows your actual idle draw, the number that drives your electricity bill.</li>
+                <li><strong>Add a small UPS.</strong> A line-interactive UPS rides through short outages and gives the server time to shut down cleanly instead of losing power mid-write. Connect it over USB and let <strong>NUT</strong> (Network UPS Tools) trigger the shutdown.</li>
+                <li><strong>Mind the heat.</strong> Small machines in closed cabinets cook. Leave room for air to move, and check temperatures under load.</li>
+                <li><strong>Label everything.</strong> Label cables at both ends. You&rsquo;ll be glad during the next outage.</li>
+              </ul>
+              <p>If your homelab grows into home automation, building your own sensors is the fun part. A <a href="https://link.amazon/B04d2GTnS" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="sensor-kit">37-in-1 sensor kit</a> and the <a href="https://link.amazon/B0j59pVx5" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="arduino-starter-kit">official Arduino Starter Kit</a> are good places to start. An <a href="https://link.amazon/B0iIIShFU" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="bench-power-supply">adjustable bench power supply</a> lets you power a circuit with a current limit set, and when something misbehaves, a <a href="https://link.amazon/B0cBV3la6" target="_blank" rel="sponsored noopener" data-ph-capture-attribute-pick="oscilloscope">digital oscilloscope</a> shows you what the signal is actually doing instead of leaving you to guess.</p>
+
+              <h2 id="first-weekend"><span class="h-num">12</span>A first-weekend plan</h2>
+              <ol>
+                <li>Install Debian or Raspberry Pi OS Lite on an SSD, boot it, and set up SSH with keys.</li>
+                <li>Reserve a fixed IP address for the server in your router.</li>
+                <li>Install Docker and Tailscale.</li>
+                <li>Run AdGuard Home and point your router&rsquo;s DNS setting at the server.</li>
+                <li>Run Uptime Kuma, add a check for each service, and connect phone alerts.</li>
+                <li>Set up nightly restic backups, then restore one file to prove they work.</li>
+                <li>Write a one-page note on what you built and how to rebuild it.</li>
+              </ol>
+              <p>That&rsquo;s a real, useful homelab. Everything after it is a new service on the same foundations.</p>
+
+              <h2 id="faq"><span class="h-num">13</span>Common questions</h2>
+              <div class="faq">
+                <h3>How much does a homelab cost?</h3>
+                <p>Nothing up front if you reuse an old computer. A Raspberry Pi kit or a used mini PC is a one-time cost, and a 10-watt machine costs around $13 a year in electricity at $0.15 per kWh.</p>
+                <h3>Should I get a Raspberry Pi or a mini PC?</h3>
+                <p>A Pi for one or two light services and the lowest power draw. A mini PC if you want more services, virtual machines or media transcoding.</p>
+                <h3>Do I need Proxmox?</h3>
+                <p>No. Start with Debian and Docker. Move to Proxmox when you want several isolated systems, or snapshots before risky changes.</p>
+                <h3>Is it safe to run services at home?</h3>
+                <p>Yes, if you keep them off the public internet. Use a VPN like Tailscale for remote access, keep the system updated and use SSH keys. Most homelab trouble starts with a port that never needed to be open.</p>
+                <h3>Can a homelab replace my cloud subscriptions?</h3>
+                <p>Some of them. Password managers, photo backup, file sync and media are common swaps. Just remember that you&rsquo;re now the one responsible for the backups and the uptime.</p>
+              </div>
+
+              <h2 id="start-small">Start small</h2>
+              <p>The best homelab is the one you actually finish. One quiet machine, two useful services, backups you&rsquo;ve tested and nothing exposed that doesn&rsquo;t need to be: that&rsquo;s a foundation you can build on for years.</p>
+              <p>When yours is running, I&rsquo;d like to hear what you built. <a href="mailto:peterishak.dev@gmail.com?subject=My%20homelab">Email me</a> or find me on <a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X</a>.</p>
+            </div>
+
+            <footer class="post-end">
+              <div class="post-share">
+                <span class="mono">Share</span>
+                <a class="share-btn" href="https://x.com/intent/post?text=How%20to%20build%20a%20homelab%2C%20a%20practical%20guide%20by%20%40peteriishak&amp;url=https%3A%2F%2Fpeterishak.dev%2Fblog%2Fhow-to-build-a-homelab%2F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-x"/></svg><span>Post on X</span></a>
+                <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpeterishak.dev%2Fblog%2Fhow-to-build-a-homelab%2F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
+                <button class="share-btn" type="button" data-copy-link="https://peterishak.dev/blog/how-to-build-a-homelab/"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button>
+              </div>
+
+              <div class="post-author">
+                <img src="/assets/peter-profile.webp" width="1200" height="1500" alt="Portrait of Peter Ishak" loading="lazy">
+                <div>
+                  <h2>Written by Peter Ishak</h2>
+                  <p>Software developer and electrical engineer. I design and build LarkLaunch, LarkBeat, LarkVeo and Roadmapit, and run most of them on a Linux server I manage myself.</p>
+                  <div class="links">
+                    <a class="link" href="/#journey">My building journey</a>
+                    <a class="link" href="/picks/">Tools I recommend</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="post-next">
+                <a class="btn-ghost" href="/blog/">All posts</a>
+                <a class="btn-primary dp-all" href="/picks/#hardware"><span>Hardware picks</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+          <p>Software applications developer, digital product designer, and electrical engineer — building small, enduring products that do one job well.</p>
+          <a class="footer-email mono" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Work</h4>
+          <ul>
+            <li><a href="https://larklaunch.com" target="_blank" rel="noopener">LarkLaunch</a></li>
+            <li><a href="https://larkbeat.com" target="_blank" rel="noopener">LarkBeat</a></li>
+            <li><a href="https://larkveo.com" target="_blank" rel="noopener">LarkVeo</a></li>
+            <li><a href="https://roadmapit.xyz" target="_blank" rel="noopener">Roadmapit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Personal</h4>
+          <ul>
+            <li><a href="mailto:peterishak.dev@gmail.com">Email</a></li>
+            <li><a href="https://x.com/peteriishak" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">LarkLabs</h4>
+          <ul>
+            <li><a href="https://www.tiktok.com/@bylarklabs" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@bylarklabs" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">PETER ISHAK<i class="pixel-dot"></i></div>
+
+    <div class="wrap">
+      <div class="footer-base">
+        <span class="mono">© 2026 Peter Ishak</span>
+        <a class="mono top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
+  <script src="/script.js?v=11" defer></script>
+</body>
+</html>

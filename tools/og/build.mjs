@@ -3,13 +3,18 @@
 //
 //   npm run og
 //
-// Reads picks/index.html (the single source of truth for picks) and writes:
+// Reads picks/index.html (the single source of truth for picks) and blog/<slug>/index.html,
+// and writes:
 //   assets/og/home.png, assets/og/picks.png      cards for / and /picks/
 //   assets/og/picks/<slug>.png                   one card per pick and per category
 //   picks/<slug>/index.html                      share pages: real URLs that carry each
 //                                                pick's own og:/twitter: tags, then send
 //                                                visitors on to /picks/#<slug>
-// and bumps the ?v= cache-buster on the og:image tags in index.html and picks/index.html.
+//   assets/og/blog.png, assets/og/blog/<slug>.png  cards for /blog/ and each post (title from
+//                                                the post's <h1>, text from og:description, art
+//                                                from the SVG in figure.post-art)
+// and bumps the ?v= cache-buster on the og:image tags in index.html, picks/index.html and the
+// blog pages.
 //
 // Cards are plain HTML rendered to 1200x630 PNG by a headless Chromium. Set OG_CHROME to
 // a Chrome/Chromium binary to choose one; otherwise Playwright's cached headless shell is
@@ -117,6 +122,27 @@ for (const m of picksHtml.matchAll(/<section class="pick-group" id="(\w+)"[\s\S]
 if (!picks.length || !groups.length) throw new Error("No picks found in picks/index.html");
 for (const p of picks) {
   if (!p.title) throw new Error(`Pick "${p.slug}" has no title`);
+}
+
+/* --------------------------------------------------------------- read blog */
+
+const posts = [];
+if (fs.existsSync(rel("blog"))) {
+  for (const d of fs.readdirSync(rel("blog"), { withFileTypes: true })) {
+    const f = rel("blog", d.name, "index.html");
+    if (!d.isDirectory() || !fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, "utf8");
+    const post = {
+      slug: d.name,
+      title: decode(match(/<h1[^>]*>([\s\S]*?)<\/h1>/, html)),
+      dek: decode(match(/<meta property="og:description" content="([^"]*)"/, html) || match(/<p class="post-dek[^"]*"[^>]*>([\s\S]*?)<\/p>/, html)),
+      kicker: decode(match(/<span class="mono crumbs">[\s\S]*?<\/a>\s*\/\s*([^<]*)<\/span>/, html)) || "Post",
+      read: decode(match(/<span class="mono crumbs">[\s\S]*?<\/span>\s*<span class="mono">([\s\S]*?)<\/span>/, html)),
+      art: match(/<figure class="post-art[^"]*"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/, html),
+    };
+    if (!post.title) throw new Error(`Post "${d.name}" has no <h1>`);
+    posts.push(post);
+  }
 }
 
 const inGroup = (g) => picks.filter((p) => p.category === g);
@@ -360,6 +386,40 @@ const homeCard = () =>
      </div>`
   );
 
+const postArt = (p, width) =>
+  p.art ? `<div class="art" style="width:${width}px">${p.art.replace("<svg ", '<svg width="100%" ')}</div>` : "";
+
+const postCard = (p) =>
+  page(
+    "",
+    `<div class="panel">${postArt(p, 440)}</div>
+     <div class="copy">
+       <div class="top">
+         <span class="mono">Blog · ${esc(p.kicker)}</span>
+         ${p.read ? `<span class="px badge">${esc(p.read)}</span>` : ""}
+       </div>
+       <div class="mid">
+         <h1 style="font-size:${titleSize(p.title)}px">${esc(p.title)}<span class="pixel-dot"></span></h1>
+         <p class="desc">${esc(p.dek)}</p>
+       </div>
+       ${footer("/blog")}
+     </div>`
+  );
+
+const blogCard = () =>
+  page(
+    "",
+    `<div class="panel">${posts[0] ? postArt(posts[0], 440) : ""}</div>
+     <div class="copy">
+       <div class="top"><span class="mono">Blog · ${posts.length} ${posts.length === 1 ? "post" : "posts"}</span></div>
+       <div class="mid">
+         <h1 style="font-size:70px">Notes from the bench, <span class="gold" style="font-weight:300">written down.</span></h1>
+         <p class="desc">Practical guides on building software, home servers and electronics, in plain language.</p>
+       </div>
+       ${footer("/blog")}
+     </div>`
+  );
+
 /* ------------------------------------------------------------------ render */
 
 const chrome = findChrome();
@@ -395,6 +455,10 @@ versions.home = render(homeCard(), "assets/og/home.png");
 versions.picks = render(picksCard(), "assets/og/picks.png");
 groups.forEach((g, i) => { versions[g.slug] = render(groupCard(g, i), `assets/og/picks/${g.slug}.png`); });
 picks.forEach((p) => { versions[p.slug] = render(pickCard(p), `assets/og/picks/${p.slug}.png`); });
+if (posts.length) {
+  versions.blog = render(blogCard(), "assets/og/blog.png");
+  posts.forEach((p) => { versions[`blog/${p.slug}`] = render(postCard(p), `assets/og/blog/${p.slug}.png`); });
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 
 /* ------------------------------------------------------------ share pages */
@@ -485,5 +549,9 @@ const bump = (file, name) => {
 };
 bump("index.html", "home");
 bump("picks/index.html", "picks");
+if (posts.length) {
+  bump("blog/index.html", "blog");
+  posts.forEach((p) => bump(`blog/${p.slug}/index.html`, `blog/${p.slug}`));
+}
 
-console.log(`og: ${Object.keys(versions).length} cards, ${shares.length} share pages (${chrome})`);
+console.log(`og: ${Object.keys(versions).length} cards, ${shares.length} share pages, ${posts.length} posts (${chrome})`);

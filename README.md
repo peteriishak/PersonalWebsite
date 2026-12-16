@@ -12,7 +12,9 @@ the browser gets.
 
 | Page | File | What it is |
 | :--- | :--- | :--- |
-| Home | `index.html` | Expertise, selected work, about, experience, three daily picks and contact |
+| Home | `index.html` | Expertise, selected work, about, experience, the journey timeline, latest writing, three picks for today and contact |
+| Blog | `blog/index.html` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
+| Blog posts | `blog/<slug>/index.html` | One page per post |
 | Picks | `picks/index.html` | Software, hardware and books I use or recommend, with category filters and search |
 | Pick share pages | `picks/<slug>/index.html` | One small page per pick so each can be shared with its own preview card (generated) |
 
@@ -22,7 +24,8 @@ the browser gets.
 .
 ├── index.html            Home page
 ├── styles.css            All styles
-├── script.js             Navigation, picks filter and search, daily picks rotation, share links
+├── script.js             Navigation, picks filter and search, today's picks, share links, blog helpers
+├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
 ├── picks/                Picks page, plus generated share pages (picks/<slug>/)
 ├── assets/
 │   ├── art/              Artwork and hero images
@@ -63,6 +66,22 @@ Chromium binary, or it falls back to Playwright's cached headless shell, then `c
 Why share pages exist: a link like `/picks/#arduino-starter-kit` can't have its own preview card, because crawlers
 never see the part after `#`. `/picks/arduino-starter-kit/` is a real URL with that pick's card, and it forwards
 visitors to the right spot on the Picks page.
+
+## Writing a blog post
+
+1. Copy `blog/how-to-build-a-homelab/` to `blog/<new-slug>/` and replace the content. Keep the
+   `<h1>`, the `og:description` meta tag and the SVG in `figure.post-art`: the preview-card generator
+   reads them.
+2. Add the post to `blog/index.html` (newest first), to `blog/rss.xml`, and to `pages-sitemap.xml`.
+3. Point the Writing card on the home page at the newest post.
+4. Run `npm run og` to render the post's preview card, and commit the output.
+
+## Journey timeline
+
+The Journey section on the home page lists only the biggest launches, rebuilds and redesigns, taken
+from the commit history of each product. Add an entry when something big ships; leave small fixes
+out. An entry in the same month as the one before it gets the `is-cont` class, which hides the
+repeated date, and the newest entry is the one marked `is-now`.
 
 ## SEO files
 
