@@ -16,6 +16,7 @@ the browser gets.
 | Blog | `blog/index.html` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
 | Blog posts | `blog/<slug>/index.html` | One page per post |
 | Picks | `picks/index.html` | Software, hardware and books I use or recommend, with category filters and search |
+| Me | `me/index.html` | Every link in one place, for social bios: products, open source, writing and profiles |
 | Pick share pages | `picks/<slug>/index.html` | One small page per pick so each can be shared with its own preview card (generated) |
 
 ## Project structure
@@ -27,9 +28,11 @@ the browser gets.
 ├── script.js             Navigation, picks filter and search, today's picks, share links, blog helpers
 ├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
 ├── picks/                Picks page, plus generated share pages (picks/<slug>/)
+├── me/                   Links page and its styles (me.css)
 ├── assets/
 │   ├── art/              Artwork and hero images
 │   ├── fonts/            Self-hosted web fonts (woff2)
+│   ├── me/               Photo and product icons for the links page
 │   ├── og/               Generated link-preview cards (1200 x 630 PNG)
 │   └── work/             Project screenshots
 ├── tools/og/build.mjs    Generator for the preview cards and share pages

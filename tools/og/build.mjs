@@ -6,6 +6,7 @@
 // Reads picks/index.html (the single source of truth for picks) and blog/<slug>/index.html,
 // and writes:
 //   assets/og/home.png, assets/og/picks.png      cards for / and /picks/
+//   assets/og/me.png                             card for /me/
 //   assets/og/picks/<slug>.png                   one card per pick and per category
 //   picks/<slug>/index.html                      share pages: real URLs that carry each
 //                                                pick's own og:/twitter: tags, then send
@@ -13,8 +14,8 @@
 //   assets/og/blog.png, assets/og/blog/<slug>.png  cards for /blog/ and each post (title from
 //                                                the post's <h1>, text from og:description, art
 //                                                from the SVG in figure.post-art)
-// and bumps the ?v= cache-buster on the og:image tags in index.html, picks/index.html and the
-// blog pages.
+// and bumps the ?v= cache-buster on the og:image tags in index.html, picks/index.html,
+// me/index.html and the blog pages.
 //
 // Cards are plain HTML rendered to 1200x630 PNG by a headless Chromium. Set OG_CHROME to
 // a Chrome/Chromium binary to choose one; otherwise Playwright's cached headless shell is
@@ -386,6 +387,25 @@ const homeCard = () =>
      </div>`
   );
 
+const meCard = () =>
+  page(
+    `.me-wave { position: absolute; right: -30px; bottom: -34px; width: 900px; height: auto; }
+     .me-top { position: absolute; left: 72px; top: 64px; right: 72px; display: flex; align-items: center; gap: 40px; }
+     .me-top img { width: 190px; height: 190px; border-radius: 40px; }
+     .me-top h1 { font-size: 104px; line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+     .me-top p { margin-top: 16px; font-size: 28px; letter-spacing: -.012em; color: #4b4842; }
+     .me-url { position: absolute; left: 72px; bottom: 60px; }`,
+    `<img class="me-wave" src="${fileUrl("assets/art/wave-crane.webp")}" alt="">
+     <div class="me-top">
+       <img src="${fileUrl("assets/me/avatar.webp")}" alt="">
+       <div>
+         <h1>Peter Ishak<i class="pixel-dot"></i></h1>
+         <p>All my links in one place.</p>
+       </div>
+     </div>
+     <span class="url me-url">peterishak.dev/me</span>`
+  );
+
 const postArt = (p, width) =>
   p.art ? `<div class="art" style="width:${width}px">${p.art.replace("<svg ", '<svg width="100%" ')}</div>` : "";
 
@@ -452,6 +472,7 @@ const render = (html, outRel) => {
 
 const versions = {};
 versions.home = render(homeCard(), "assets/og/home.png");
+versions.me = render(meCard(), "assets/og/me.png");
 versions.picks = render(picksCard(), "assets/og/picks.png");
 groups.forEach((g, i) => { versions[g.slug] = render(groupCard(g, i), `assets/og/picks/${g.slug}.png`); });
 picks.forEach((p) => { versions[p.slug] = render(pickCard(p), `assets/og/picks/${p.slug}.png`); });
@@ -548,6 +569,7 @@ const bump = (file, name) => {
   if (after !== before) fs.writeFileSync(f, after);
 };
 bump("index.html", "home");
+bump("me/index.html", "me");
 bump("picks/index.html", "picks");
 if (posts.length) {
   bump("blog/index.html", "blog");
