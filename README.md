@@ -29,13 +29,14 @@ in `api/` count link clicks and serve the private analytics page.
 ├── script.js             Navigation, picks filter and search, today's picks, share links, blog helpers
 ├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
 ├── picks/                Picks page, plus generated share pages (picks/<slug>/)
-├── me/                   Links page and its styles (me.css)
+├── me/                   Links page, its styles (me.css) and the animated banner dragon (dragon.js)
 ├── analytics/            Private click dashboard
 ├── track.js              Click tracking, loaded on every page
 ├── api/                  Vercel functions: go (redirects), click, analytics
 ├── server/               Code the functions share: link list, PostHog events, sign-in
 ├── assets/
 │   ├── art/              Artwork and hero images
+│   ├── blog/             Photos used in posts, one folder per post
 │   ├── fonts/            Self-hosted web fonts (woff2)
 │   ├── me/               Photo and product icons for the links page
 │   ├── og/               Generated link-preview cards (1200 x 630 PNG)

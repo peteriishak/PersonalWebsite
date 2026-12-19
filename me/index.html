@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://peterishak.dev/me/">
   <meta property="og:title" content="Peter Ishak | All my links">
   <meta property="og:description" content="My products, open-source apps, writing and social profiles, all in one place.">
-  <meta property="og:image" content="https://peterishak.dev/assets/og/me.png?v=28401d57">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/me.png?v=b8bdbe16">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,13 +24,13 @@
   <meta name="twitter:creator" content="@peteriishak">
   <meta name="twitter:title" content="Peter Ishak | All my links">
   <meta name="twitter:description" content="My products, open-source apps, writing and social profiles, all in one place.">
-  <meta name="twitter:image" content="https://peterishak.dev/assets/og/me.png?v=28401d57">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/me.png?v=b8bdbe16">
   <meta name="twitter:image:alt" content="Peter Ishak: all my links in one place">
 
   <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/me/me.css?v=1">
+  <link rel="stylesheet" href="/me/me.css?v=2">
 
   <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
        (proxied in vercel.json) so ad blockers don't drop them. Only the live site reports. -->
@@ -55,7 +55,7 @@
       "@type": "Person",
       "name": "Peter Ishak",
       "url": "https://peterishak.dev/",
-      "image": "https://peterishak.dev/assets/me/avatar.webp",
+      "image": "https://peterishak.dev/assets/me/avatar.webp?v=2",
       "jobTitle": "Software Applications Developer & Electrical Engineer",
       "sameAs": [
         "https://x.com/peteriishak",
@@ -103,12 +103,15 @@
 
   <main class="me">
     <div class="me-cover" aria-hidden="true">
-      <img src="/assets/art/wave-crane.webp" width="1040" height="362" alt="">
+      <i class="me-sun"></i>
+      <i class="me-pearl"></i>
+      <img class="me-dragon" src="/assets/art/dragon.svg" width="932" height="456" alt="">
     </div>
 
     <div class="me-body">
       <header>
-        <img class="me-avatar" src="/assets/me/avatar.webp" width="320" height="320" alt="Portrait of Peter Ishak">
+        <img class="me-avatar" src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak">
+        <a class="me-coffee" href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee"><svg aria-hidden="true"><use href="#icon-kofi"/></svg></a>
         <h1 class="me-name">Peter Ishak<i class="pixel-dot" aria-hidden="true"></i></h1>
         <p class="me-role">Software Developer &amp; Electrical Engineer <span>· LarkLabs</span></p>
         <p class="me-bio">I design and build small, useful software products on my own, and share the work in public. Here is everything I make and where to find me.</p>
@@ -247,16 +250,6 @@
               <svg class="me-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </li>
-          <li>
-            <a class="me-card" href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener">
-              <span class="me-tile"><svg aria-hidden="true"><use href="#icon-kofi"/></svg></span>
-              <div>
-                <h3>Buy me a coffee</h3>
-                <p>Support what I build on Ko-fi.</p>
-              </div>
-              <svg class="me-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
         </ul>
       </section>
 
@@ -266,6 +259,7 @@
       </footer>
     </div>
   </main>
+  <script src="/me/dragon.js?v=1" defer></script>
   <script src="/track.js?v=1" defer></script>
 </body>
 </html>

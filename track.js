@@ -10,6 +10,7 @@
     [".site-header", "header"],
     [".site-footer, .me-foot", "footer"],
     [".me-social", "social"],
+    [".me-coffee", "banner"],
     [".me-feature", "featured"],
     [".share-row, .share-btn", "share"],
   ];

@@ -34,6 +34,11 @@ export const LINKS = {
   posthog: { name: "PostHog", url: "https://posthog.com" },
   obsidian: { name: "Obsidian", url: "https://obsidian.md" },
   ahrefs: { name: "Ahrefs", url: "https://ahrefs.com" },
+
+  arduino: { name: "Arduino IDE", url: "https://www.arduino.cc/en/software" },
+  kicad: { name: "KiCad", url: "https://www.kicad.org/" },
+  platformio: { name: "PlatformIO", url: "https://platformio.org/" },
+  pulseview: { name: "PulseView", url: "https://sigrok.org/wiki/PulseView" },
 };
 
 export const getLink = (slug) => (Object.hasOwn(LINKS, slug) ? LINKS[slug] : null);

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Build an Electronics Homelab From Scratch | Peter Ishak</title>
+  <meta name="description" content="How to build an electronics homelab from scratch: setting up the desk, choosing a Raspberry Pi or Arduino, when to buy an oscilloscope and bench supply, and first projects.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="canonical" href="https://peterishak.dev/blog/electronics-homelab/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/blog/electronics-homelab/">
+  <meta property="og:title" content="How I’d build an electronics homelab from scratch">
+  <meta property="og:description" content="What to buy first, what can wait, and the projects I’d start with.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=4497f898">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How I’d build an electronics homelab from scratch, by Peter Ishak, beside a line drawing of an oscilloscope, bench supply, Raspberry Pi and breadboard">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:author" content="https://peterishak.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="How I’d build an electronics homelab from scratch">
+  <meta name="twitter:description" content="What to buy first, what can wait, and the projects I’d start with.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=4497f898">
+  <meta name="twitter:image:alt" content="How I’d build an electronics homelab from scratch, by Peter Ishak, beside a line drawing of an oscilloscope, bench supply, Raspberry Pi and breadboard">
+
+  <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="alternate" type="application/rss+xml" title="Peter Ishak: Blog" href="/blog/rss.xml">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507). Events go through /ingest on this domain
+       (proxied in vercel.json) so ad blockers don't drop them. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://peterishak.dev/blog/electronics-homelab/#article",
+        "headline": "How I’d build an electronics homelab from scratch",
+        "description": "How to build an electronics homelab from scratch: setting up the desk, choosing a Raspberry Pi or Arduino, when to buy an oscilloscope and bench supply, and first projects.",
+        "url": "https://peterishak.dev/blog/electronics-homelab/",
+        "mainEntityOfPage": "https://peterishak.dev/blog/electronics-homelab/",
+        "image": "https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=4497f898",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "wordCount": 980,
+        "inLanguage": "en",
+        "keywords": ["electronics homelab", "electronics workbench", "Raspberry Pi 5", "Arduino", "oscilloscope", "bench power supply", "KiCad"],
+        "author": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" },
+        "publisher": { "@type": "Person", "name": "Peter Ishak", "url": "https://peterishak.dev/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Peter Ishak", "item": "https://peterishak.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://peterishak.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Electronics homelab", "item": "https://peterishak.dev/blog/electronics-homelab/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#article">Skip to the article</a>
+
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="pi-mark" viewBox="0 0 42 40" fill="none">
+      <path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/>
+      <rect x="34" y="15" width="6" height="21" fill="currentColor"/>
+      <rect x="34" y="4" width="6" height="6" fill="var(--mark-accent, #9A7A38)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 11 11 5M6 5h5v5"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3.5 5.5 8l4.5 4.5"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.5 8.8a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#about">About</a>
+        <a href="/blog/" class="is-active">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span class="px">MENU</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#journey">Journey</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="surface-cream">
+    <article id="article">
+      <header class="post-head">
+        <div class="wrap">
+          <div class="section-rule reveal">
+            <span class="mono crumbs"><a href="/blog/">Blog</a> / Guide</span>
+            <span class="mono">4 min read</span>
+          </div>
+
+          <h1 class="post-title post-title-long reveal">How I’d build an electronics homelab from scratch</h1>
+          <p class="post-dek reveal" style="--d:.05s">What to buy first, what can wait, and what to build once the desk is ready.</p>
+
+          <div class="post-meta reveal" style="--d:.1s">
+            <a class="post-byline" href="/#about"><img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="" loading="lazy">Peter Ishak</a>
+            <span class="mono"><time datetime="2026-12-19">December 19, 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <figure class="post-art dotted-panel line-art reveal" aria-hidden="true">
+          <svg class="kit-art " viewBox="0 0 820 560" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 20v530M790 20v530M20 276h780M20 500h780"/><g transform="translate(56 66) scale(1.32)" stroke-width="1.94">
+<rect x="24" y="26" width="192" height="108" rx="8"/><path d="M40 134v6h20v-6M180 134v6h20v-6"/>
+<rect x="36" y="38" width="104" height="70" rx="3" fill="#17171b" stroke="none"/>
+<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
+<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
+<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+<rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
+<circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
+<circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/><circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/><circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
+<circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
+<circle cx="74" cy="121" r="6" stroke="#9a7a38"/><circle cx="74" cy="121" r="2.2" fill="#9a7a38" stroke="none"/>
+<rect x="116" y="117" width="14" height="8" rx="1.5"/><rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
+<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9a7a38" stroke="none"/></g><g>
+<rect x="440" y="110" width="300" height="150" rx="10"/>
+<path d="M464 260v8h26v-8M690 260v8h26v-8"/>
+<rect x="460" y="130" width="104" height="46" rx="4" fill="#17171b" stroke="none"/>
+<rect x="580" y="130" width="104" height="46" rx="4" fill="#17171b" stroke="none"/>
+<text class="m" x="512.0" y="162" text-anchor="middle" fill="#c6a664" stroke="none" font-size="24">12.00</text>
+<text class="m" x="632.0" y="162" text-anchor="middle" fill="#c6a664" stroke="none" font-size="24">0.250</text>
+<text class="m" x="570" y="150" fill="#8e877c" stroke="none" font-size="11">V</text>
+<text class="m" x="690" y="150" fill="#8e877c" stroke="none" font-size="11">A</text>
+<circle cx="492" cy="214" r="17"/><path d="M492 214l7-12"/>
+<circle cx="552" cy="214" r="17"/><path d="M552 214l-8-11"/>
+<circle cx="630" cy="222" r="9"/><circle cx="630" cy="222" r="3"/>
+<circle cx="670" cy="222" r="9" stroke="#9a7a38"/><circle cx="670" cy="222" r="3" fill="#9a7a38" stroke="none"/>
+<rect x="702" y="210" width="20" height="12" rx="2"/></g><g>
+<rect x="66" y="320" width="240" height="156" rx="9"/>
+<circle cx="76" cy="330" r="3.5"/><circle cx="296" cy="330" r="3.5"/><circle cx="76" cy="466" r="3.5"/>
+<rect x="88.0" y="330" width="6" height="6" rx="1"/><rect x="88.0" y="339" width="6" height="6" rx="1"/><rect x="97.6" y="330" width="6" height="6" rx="1"/><rect x="97.6" y="339" width="6" height="6" rx="1"/><rect x="107.2" y="330" width="6" height="6" rx="1"/><rect x="107.2" y="339" width="6" height="6" rx="1"/><rect x="116.8" y="330" width="6" height="6" rx="1"/><rect x="116.8" y="339" width="6" height="6" rx="1"/><rect x="126.4" y="330" width="6" height="6" rx="1"/><rect x="126.4" y="339" width="6" height="6" rx="1"/><rect x="136.0" y="330" width="6" height="6" rx="1"/><rect x="136.0" y="339" width="6" height="6" rx="1"/><rect x="145.6" y="330" width="6" height="6" rx="1"/><rect x="145.6" y="339" width="6" height="6" rx="1"/><rect x="155.2" y="330" width="6" height="6" rx="1"/><rect x="155.2" y="339" width="6" height="6" rx="1"/><rect x="164.8" y="330" width="6" height="6" rx="1"/><rect x="164.8" y="339" width="6" height="6" rx="1"/><rect x="174.4" y="330" width="6" height="6" rx="1"/><rect x="174.4" y="339" width="6" height="6" rx="1"/><rect x="184.0" y="330" width="6" height="6" rx="1"/><rect x="184.0" y="339" width="6" height="6" rx="1"/><rect x="193.6" y="330" width="6" height="6" rx="1"/><rect x="193.6" y="339" width="6" height="6" rx="1"/><rect x="203.2" y="330" width="6" height="6" rx="1"/><rect x="203.2" y="339" width="6" height="6" rx="1"/><rect x="212.8" y="330" width="6" height="6" rx="1"/><rect x="212.8" y="339" width="6" height="6" rx="1"/><rect x="222.4" y="330" width="6" height="6" rx="1"/><rect x="222.4" y="339" width="6" height="6" rx="1"/><rect x="232.0" y="330" width="6" height="6" rx="1"/><rect x="232.0" y="339" width="6" height="6" rx="1"/>
+<rect x="100" y="364" width="80" height="80" rx="6"/>
+<circle cx="140" cy="404" r="28"/><circle cx="140" cy="404" r="6" fill="#9a7a38" stroke="none"/>
+<path d="M140 404l18-14M140 404l-18 14M140 404l14 18M140 404l-14-18" opacity=".55"/>
+<rect x="196" y="378" width="34" height="26" rx="3"/><rect x="196" y="414" width="34" height="18" rx="3"/>
+<rect x="270" y="360" width="44" height="30" rx="3"/><rect x="270" y="400" width="44" height="30" rx="3"/>
+<rect x="276" y="438" width="38" height="28" rx="3"/>
+<path d="M106 476v8M136 476v8M166 476v8" opacity=".6"/></g><g><rect x="400" y="352" width="360" height="140" rx="7"/>
+<path d="M412 440h336" opacity=".35"/><circle cx="422" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="472" r="1.6" fill="#8e877c" stroke="none"/><path d="M516 406v34M524 406v40" stroke-width="1.5"/>
+<path d="M511 406v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M568 406v34M576 406v40" stroke-width="1.5"/>
+<path d="M563 406v-14a9 9 0 0 1 18 0v14z" fill="none" /><path d="M620 406v34M628 406v40" stroke-width="1.5"/>
+<path d="M615 406v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M460 418h14M498 418h14" stroke-width="1.5"/>
+<rect x="474" y="412" width="24" height="12" rx="5"/>
+<path d="M480 412v12M490 412v12" stroke="#9a7a38" stroke-width="1.5"/></g>
+<path d="M630 222c0 70 -40 80 -40 140M670 222c0 70 40 70 40 132" stroke="#9a7a38" stroke-width="2.2"/>
+<path d="M130 330c10 -40 160 -40 200 10s70 30 92 40" stroke="#9a7a38" stroke-width="2.2"/>
+<path d="M160 330c0 -24 130 -30 170 10" stroke="#8e877c" stroke-width="2"/></svg>
+        </figure>
+
+        <div class="post-layout">
+          <nav class="post-toc" aria-label="On this page">
+            <span class="mono">On this page</span>
+            <ol>
+              <li><a href="#desk">Set up the desk</a></li>
+              <li><a href="#raspberry-pi">Raspberry Pi 5</a></li>
+              <li><a href="#arduino">Arduino Starter Kit</a></li>
+              <li><a href="#oscilloscope">Oscilloscope</a></li>
+              <li><a href="#bench-supply">Bench power supply</a></li>
+              <li><a href="#sensors">Sensors and small stuff</a></li>
+              <li><a href="#software">Software</a></li>
+              <li><a href="#first-projects">Put it together</a></li>
+              <li><a href="#safety">Safety</a></li>
+              <li><a href="#stages">How I’d start</a></li>
+            </ol>
+          </nav>
+
+          <div class="post-main">
+            <div class="prose">
+              <p>You don’t need a lab to get into electronics. You need a desk where you can leave a half-finished circuit overnight.</p>
+              <p>That’s the real difference a homelab makes. When everything is already plugged in, “ten minutes after dinner” actually turns into progress.</p>
+              <p>Here’s how I’d set one up today: what to buy first, what can wait, and what to build once it’s ready.</p>
+
+              <aside class="disclosure" aria-label="Affiliate disclosure">
+                <svg aria-hidden="true"><use href="#i-info"/></svg>
+                <p><b>About the links.</b> The product links go to my <a href="/picks/#hardware">picks page</a>, where some are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+              </aside>
+
+              <h2 id="desk"><span class="h-num">01</span>Set up the desk first</h2>
+              <p>Before buying anything, split the desk into four zones: development (laptop, boards), prototyping (breadboards, parts), measurement (meter, scope, supply) and storage.</p>
+              <p>Storage sounds boring until you’ve spent 20 minutes hunting for a resistor you <em>know</em> you own. Label the drawers.</p>
+              <figure class="fig">
+                <div class="kit-zones">
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 248 164" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1)">
+<rect x="20" y="0" width="200" height="128" rx="8"/><rect x="32" y="12" width="176" height="104" rx="3" fill="#17171b" stroke="none"/>
+<path d="M44 34h40M52 48h70M52 62h54M44 76h20M52 90h80" stroke="#c6a664" stroke-width="3"/>
+<path d="M0 140h240l-12 14H12z"/></g></svg></div>
+                    <p><b>Development</b>Laptop, dev boards, cables. Write code, design circuits.</p>
+                  </div>
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 290 144" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-14 -18) scale(0.82)" stroke-width="3.12">
+<rect x="24" y="26" width="192" height="108" rx="8"/><path d="M40 134v6h20v-6M180 134v6h20v-6"/>
+<rect x="36" y="38" width="104" height="70" rx="3" fill="#17171b" stroke="none"/>
+<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
+<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
+<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+<rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
+<circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
+<circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/><circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/><circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
+<circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
+<circle cx="74" cy="121" r="6" stroke="#9a7a38"/><circle cx="74" cy="121" r="2.2" fill="#9a7a38" stroke="none"/>
+<rect x="116" y="117" width="14" height="8" rx="1.5"/><rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
+<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9a7a38" stroke="none"/></g><g transform="translate(196 0) scale(.36)"><g transform="translate(0 0) scale(1.0)">
+<rect x="0" y="0" width="230" height="380" rx="26"/>
+<rect x="22" y="24" width="186" height="96" rx="8" fill="#17171b" stroke="none"/>
+<text class="m" x="192" y="84" text-anchor="end" fill="#c6a664" stroke="none" font-size="54">2.50</text>
+<text class="m" x="192" y="108" text-anchor="end" fill="#8e877c" stroke="none" font-size="13">V DC</text>
+<circle cx="115" cy="222" r="62"/><circle cx="115" cy="222" r="40"/>
+<path d="M115 222l26-26" stroke-width="5" stroke-linecap="round"/>
+<path d="M115 152v-8M168 170l6-6M185 222h8M62 170l-6-6M45 222h-8M168 274l6 6M62 274l-6 6" />
+<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#17171b" stroke="none"/>
+<circle cx="166" cy="336" r="15" stroke="#9a7a38"/><circle cx="166" cy="336" r="6" fill="#9a7a38" stroke="none"/>
+<text class="m" x="64" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">COM</text>
+<text class="m" x="166" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">VΩ</text></g></g></svg></div>
+                    <p><b>Measurement</b>Multimeter, scope, supply. See what’s really happening.</p>
+                  </div>
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 338 136" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><rect x="0" y="0" width="330" height="128" rx="7"/>
+<path d="M12 88h306" opacity=".35"/><circle cx="22" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="120" r="1.6" fill="#8e877c" stroke="none"/><path d="M116 54v34M124 54v40" stroke-width="1.5"/>
+<path d="M111 54v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M168 54v34M176 54v40" stroke-width="1.5"/>
+<path d="M163 54v-14a9 9 0 0 1 18 0v14z" fill="none" /><path d="M220 54v34M228 54v40" stroke-width="1.5"/>
+<path d="M215 54v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M60 66h14M98 66h14" stroke-width="1.5"/>
+<rect x="74" y="60" width="24" height="12" rx="5"/>
+<path d="M80 60v12M90 60v12" stroke="#9a7a38" stroke-width="1.5"/></g></svg></div>
+                    <p><b>Prototyping</b>Breadboards, jumpers, parts. Ideas become circuits.</p>
+                  </div>
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 242 192" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="0" y="0" width="234" height="184" rx="8"/><rect x="12" y="12" width="46" height="32" rx="3"/><path d="M28 34h14"/><rect x="66" y="12" width="46" height="32" rx="3"/><path d="M82 34h14"/><rect x="120" y="12" width="46" height="32" rx="3"/><path d="M136 34h14"/><rect x="174" y="12" width="46" height="32" rx="3"/><path d="M190 34h14"/><rect x="12" y="52" width="46" height="32" rx="3"/><path d="M28 74h14"/><rect x="66" y="52" width="46" height="32" rx="3"/><path d="M82 74h14"/><rect x="120" y="52" width="46" height="32" rx="3"/><path d="M136 74h14"/><rect x="174" y="52" width="46" height="32" rx="3"/><path d="M190 74h14"/><rect x="12" y="92" width="46" height="32" rx="3"/><path d="M28 114h14"/><rect x="66" y="92" width="46" height="32" rx="3"/><path d="M82 114h14"/><rect x="120" y="92" width="46" height="32" rx="3"/><path d="M136 114h14"/><rect x="174" y="92" width="46" height="32" rx="3"/><path d="M190 114h14"/><rect x="12" y="132" width="46" height="32" rx="3"/><path d="M28 154h14"/><rect x="66" y="132" width="46" height="32" rx="3"/><path d="M82 154h14"/><rect x="120" y="132" width="46" height="32" rx="3"/><path d="M136 154h14"/><rect x="174" y="132" width="46" height="32" rx="3"/><path d="M190 154h14"/><rect x="12" y="12" width="46" height="32" rx="3" fill="#9a7a38" fill-opacity=".14" stroke="#9a7a38"/><path d="M28 34h14" stroke="#9a7a38"/></g></svg></div>
+                    <p><b>Storage</b>Labeled drawers for parts, cables, adapters, screws.</p>
+                  </div>
+                </div>
+                <figcaption>One desk, four zones. Each one keeps its own tools within reach.</figcaption>
+              </figure>
+
+              <h2 id="raspberry-pi"><span class="h-num">02</span>Raspberry Pi 5</h2>
+              <p>A full Linux computer the size of a credit card. Great for Python hardware projects, small servers, automation and anything that collects data on your network.</p>
+              <p>Use a proper 27 W USB-C supply. On a weaker one the Pi limits power to its USB ports, and you’ll chase problems that aren’t in your code.</p>
+              <figure class="fig fig-photo">
+                <img src="/assets/blog/electronics-homelab/raspberry-pi-5.webp" width="1440" height="960" alt="Raspberry Pi 5 board seen from above, with an active cooler on the processor" loading="lazy">
+                <figcaption>Raspberry Pi 5 with the active cooler fitted. Photo: SimonWaldherr, CC BY 4.0.</figcaption>
+              </figure>
+              <a class="pick-line" href="/picks/#raspberry-pi-5-kit"><span><b>Raspberry Pi 5 Starter Kit PRO</b>The kit I’d get</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+              <h2 id="arduino"><span class="h-num">03</span>Arduino Starter Kit</h2>
+              <p>The easiest way into microcontrollers. The official kit comes with an Uno, a box of parts and a project book.</p>
+              <p>Write code, upload, watch what happens, change one thing. That short loop is how hardware finally clicks.</p>
+              <figure class="fig fig-photo">
+                <img src="/assets/blog/electronics-homelab/arduino-uno.webp" width="1440" height="1080" alt="Close-up of a blue Arduino Uno board on a wooden table" loading="lazy">
+                <figcaption>The Arduino Uno. Photo: Ville Säävuori, CC BY-SA 2.0.</figcaption>
+              </figure>
+              <a class="pick-line" href="/picks/#arduino-starter-kit"><span><b>Official Arduino Starter Kit</b>Uno, parts and the project book in one box</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+              <h2 id="oscilloscope"><span class="h-num">04</span>Oscilloscope</h2>
+              <p>A multimeter gives you one number. A scope shows you how a signal changes over time, and that’s usually where the bug is.</p>
+              <p>Put a 50% PWM signal on a meter and it reads 2.5 V. The pin is never actually at 2.5 V. It’s switching between 0 and 5 V about 490 times a second.</p>
+              <figure class="fig">
+                <div class="kit-compare">
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 238 388" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1.0)">
+<rect x="0" y="0" width="230" height="380" rx="26"/>
+<rect x="22" y="24" width="186" height="96" rx="8" fill="#17171b" stroke="none"/>
+<text class="m" x="192" y="84" text-anchor="end" fill="#c6a664" stroke="none" font-size="54">2.50</text>
+<text class="m" x="192" y="108" text-anchor="end" fill="#8e877c" stroke="none" font-size="13">V DC</text>
+<circle cx="115" cy="222" r="62"/><circle cx="115" cy="222" r="40"/>
+<path d="M115 222l26-26" stroke-width="5" stroke-linecap="round"/>
+<path d="M115 152v-8M168 170l6-6M185 222h8M62 170l-6-6M45 222h-8M168 274l6 6M62 274l-6 6" />
+<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#17171b" stroke="none"/>
+<circle cx="166" cy="336" r="15" stroke="#9a7a38"/><circle cx="166" cy="336" r="6" fill="#9a7a38" stroke="none"/>
+<text class="m" x="64" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">COM</text>
+<text class="m" x="166" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">VΩ</text></g></svg></div>
+                    <p><b>Multimeter</b>2.50 V. Looks fine.</p>
+                  </div>
+                  <div class="kit-cell">
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-64 -6 712 352" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="560" height="340" rx="10" fill="#17171b" stroke="none"/>
+<g stroke="#f3eee4" stroke-width="1" opacity=".13"><path d="M56 0v340"/><path d="M112 0v340"/><path d="M168 0v340"/><path d="M224 0v340"/><path d="M280 0v340"/><path d="M336 0v340"/><path d="M392 0v340"/><path d="M448 0v340"/><path d="M504 0v340"/><path d="M0 42.5h560"/><path d="M0 85.0h560"/><path d="M0 127.5h560"/><path d="M0 170.0h560"/><path d="M0 212.5h560"/><path d="M0 255.0h560"/><path d="M0 297.5h560"/></g>
+<path d="M20 64H85.0V276H150.0V64H215.0V276H280.0V64H345.0V276H410.0V64H475.0V276H540.0" stroke="#c6a664" stroke-width="4"/>
+<path d="M10 170H550" stroke="#f3eee4" stroke-dasharray="9 9" opacity=".55"/>
+<g stroke="none" font-size="22"><text class="m" x="-12" y="72" text-anchor="end" fill="#4b4842">5 V</text>
+<text class="m" x="-12" y="284" text-anchor="end" fill="#4b4842">0 V</text>
+<text class="m" x="572" y="166" fill="#9a7a38">avg</text><text class="m" x="572" y="192" fill="#9a7a38">2.5 V</text></g></svg></div>
+                    <p><b>Oscilloscope</b>Never at 2.5 V. It flips between 0 and 5 V.</p>
+                  </div>
+                </div>
+                <figcaption>Same pin, two answers: an Arduino Uno running <code>analogWrite(9, 128)</code>.</figcaption>
+              </figure>
+              <p>My pick is the Siglent SDS1202X-E: 200 MHz, two channels, and on-screen decoding for I2C, SPI and UART. You won’t need it on day one. You’ll know when you do.</p>
+              <a class="pick-line" href="/picks/#oscilloscope"><span><b>Siglent SDS1202X-E</b>200 MHz digital oscilloscope</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+              <h2 id="bench-supply"><span class="h-num">05</span>Bench power supply</h2>
+              <p>A bench supply lets you set the voltage and, more importantly, a current limit. Set it low before powering a new circuit, so a wiring mistake hits the limit instead of cooking your parts. It reduces damage, it doesn’t make a bad connection safe.</p>
+              <figure class="fig fig-photo">
+                <img src="/assets/blog/electronics-homelab/bench-power-supply.webp" width="1440" height="960" alt="Bench power supply with red digits reading 0.00 amps and 11.9 volts, and test leads plugged in" loading="lazy">
+                <figcaption>Current on the left, voltage on the right. Photo: Derrick Parker, CC0.</figcaption>
+              </figure>
+              <a class="pick-line" href="/picks/#bench-power-supply"><span><b>Jesverty SPS-3010</b>0 to 30 V, 0 to 10 A, the one on my list</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+              <h2 id="sensors"><span class="h-num">06</span>Sensors and the small stuff</h2>
+              <p>The KEYESTUDIO 37-in-1 sensor kit covers temperature, humidity, light, sound, motion and distance for not much money.</p>
+              <p>Then the basics: breadboards, jumper wires, resistors, capacitors, LEDs, transistors, a multimeter, flush cutters and small screwdrivers. Boring, and used constantly. Buy more jumper wires than you think you need.</p>
+              <a class="pick-line" href="/picks/#sensor-kit"><span><b>KEYESTUDIO 37-in-1 Sensor Kit</b>Temperature, humidity, light, sound, motion and distance</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+              <h2 id="software"><span class="h-num">07</span>Software</h2>
+              <ul>
+                <li><strong><a href="https://www.arduino.cc/en/software" data-go="arduino" target="_blank" rel="noopener">Arduino IDE</a></strong> for writing and uploading code.</li>
+                <li><strong><a href="https://www.kicad.org/" data-go="kicad" target="_blank" rel="noopener">KiCad</a></strong> for schematics and PCB design.</li>
+                <li><strong>VS Code + <a href="https://platformio.org/" data-go="platformio" target="_blank" rel="noopener">PlatformIO</a></strong> for when the Arduino IDE starts to feel small.</li>
+                <li><strong><a href="https://sigrok.org/wiki/PulseView" data-go="pulseview" target="_blank" rel="noopener">PulseView</a></strong> for decoding signals from a cheap logic analyzer.</li>
+              </ul>
+
+              <h2 id="first-projects"><span class="h-num">08</span>Put it together</h2>
+              <p>A good first system: a sensor read by an Arduino, sent over USB to a Pi, stored, and shown on a small web dashboard. When the numbers look wrong, a scope or logic analyzer on the bus tells you whether it’s the wiring, the timing or your code.</p>
+              <figure class="fig">
+                <ol class="kit-flow">
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="20" width="60" height="44" rx="5"/><circle cx="60" cy="42" r="12" stroke="#9a7a38"/><path d="M42 64v18M54 64v18M66 64v18M78 64v18"/></svg><p><b>Temp sensor</b>Measures the room</p><span class="kit-link">I2C</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="112" height="72" rx="6"/><rect x="40" y="38" width="44" height="22" rx="2"/><path d="M14 22h60M14 78h44" stroke-dasharray="2 5"/><rect x="0" y="30" width="18" height="16" rx="2" fill="#9a7a38" fill-opacity=".2" stroke="#9a7a38"/></svg><p><b>Arduino Uno</b>Reads and sends</p><span class="kit-link">USB serial</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><circle cx="44" cy="52" r="18"/><circle cx="44" cy="52" r="4" fill="#9a7a38" stroke="none"/><path d="M14 20h70" stroke-dasharray="2 4"/><rect x="88" y="34" width="28" height="18" rx="2"/><rect x="88" y="58" width="28" height="18" rx="2"/></svg><p><b>Raspberry Pi 5</b>Stores the readings</p><span class="kit-link">Local network</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><path d="M4 28h112"/><path d="M18 74l18-16 16 8 22-24 18 10 12-10" stroke="#9a7a38" stroke-width="2.6"/></svg><p><b>Dashboard</b>History in a browser</p></li>
+                </ol>
+                <figcaption>A temperature monitor, end to end. The scope or logic analyzer goes on the I2C link.</figcaption>
+              </figure>
+              <p>Other good first projects:</p>
+              <ul>
+                <li><strong>An automatic night light</strong> with a light sensor and an LED.</li>
+                <li><strong>PWM on a scope.</strong> Change the duty cycle and watch the waveform follow.</li>
+                <li><strong>A multi-sensor dashboard</strong> you’ll end up checking every morning.</li>
+              </ul>
+              <figure class="fig">
+                <div class="fig-frame"><svg class="kit-art " viewBox="-2 0 658 326" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Three square waves at 25, 50 and 75 percent duty cycle, with average voltages of 1.25, 2.5 and 3.75 volts"><g stroke="none"><text x="0" y="52" font-size="32" fill="#17171b" letter-spacing="-1">25%</text>
+<text class="m" x="0" y="76" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(64)</text>
+<text class="m" x="140" y="19" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="92" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
+<text class="m" x="578" y="74.5" font-size="14" fill="#9a7a38">≈ 1.25 V</text></g>
+<path d="M150 88H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 14H176.0V88H254.0V14H280.0V88H358.0V14H384.0V88H462.0V14H488.0V88H566.0" stroke="#17171b" stroke-width="2"/>
+<path d="M150 69.5H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="164" font-size="32" fill="#17171b" letter-spacing="-1">50%</text>
+<text class="m" x="0" y="188" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(128)</text>
+<text class="m" x="140" y="131" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="204" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
+<text class="m" x="578" y="168.0" font-size="14" fill="#9a7a38">≈ 2.50 V</text></g>
+<path d="M150 200H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 126H202.0V200H254.0V126H306.0V200H358.0V126H410.0V200H462.0V126H514.0V200H566.0" stroke="#17171b" stroke-width="2"/>
+<path d="M150 163.0H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="276" font-size="32" fill="#17171b" letter-spacing="-1">75%</text>
+<text class="m" x="0" y="300" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(191)</text>
+<text class="m" x="140" y="243" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="316" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
+<text class="m" x="578" y="261.5" font-size="14" fill="#9a7a38">≈ 3.75 V</text></g>
+<path d="M150 312H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 238H228.0V312H254.0V238H332.0V312H358.0V238H436.0V312H462.0V238H540.0V312H566.0" stroke="#17171b" stroke-width="2"/>
+<path d="M150 256.5H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
+                <figcaption>Duty cycle sets the average voltage: 5 V times the share of time the pin is high.<span class="fig-hint"> Scroll sideways to see it all.</span></figcaption>
+              </figure>
+
+              <h2 id="safety"><span class="h-num">09</span>Safety</h2>
+              <ul>
+                <li>Check polarity and voltage ratings before powering anything.</li>
+                <li>Set a current limit, and disconnect power before rewiring.</li>
+                <li>Ventilate when soldering.</li>
+                <li>Leave mains voltage alone unless you’re trained for it.</li>
+              </ul>
+              <div class="callout"><b>Know where your scope’s ground clip goes.</b>On most bench scopes it’s tied to earth, so clipping it to the wrong point makes a short circuit through the scope.</div>
+
+              <h2 id="stages"><span class="h-num">10</span>How I’d start</h2>
+              <p>Upgrade when a project actually needs it, not before.</p>
+              <figure class="fig">
+                <ol class="kit-stages">
+                  <li>
+                    <span class="px">Stage 1</span>
+                    <b>Get started</b>
+                    <ul><li>Raspberry Pi or Arduino</li><li>Breadboard and jumper wires</li><li>Basic sensor kit</li><li>Multimeter</li></ul>
+                    <p>Learn how circuits and microcontrollers behave.</p>
+                  </li>
+                  <li>
+                    <span class="px">Stage 2</span>
+                    <b>Measure properly</b>
+                    <ul><li>Bench power supply</li><li>Digital oscilloscope</li><li>Proper part storage</li><li>More sensors and boards</li></ul>
+                    <p>See signals and power instead of guessing.</p>
+                  </li>
+                  <li>
+                    <span class="px">Stage 3</span>
+                    <b>Expand</b>
+                    <ul><li>Logic analyzer</li><li>Soldering station</li><li>Your own PCBs</li><li>Other microcontrollers</li></ul>
+                    <p>Take on bigger, more ambitious builds.</p>
+                  </li>
+                </ol>
+              </figure>
+              <p>You don’t need a perfect lab. You need somewhere to build. Everything I mentioned is on my <a href="/picks/#hardware">picks page</a>.</p>
+
+              <p class="post-credits">Photos via Wikimedia Commons, resized, some cropped: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_with_active_cooler.jpg" target="_blank" rel="noopener">Raspberry Pi 5</a> by SimonWaldherr (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Hello_Arduino.jpg" target="_blank" rel="noopener">Arduino</a> by Ville Säävuori (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg" target="_blank" rel="noopener">bench supply</a> by Derrick Parker (CC0).</p>
+            </div>
+
+            <footer class="post-end">
+              <div class="post-share">
+                <span class="mono">Share</span>
+                <a class="share-btn" href="https://x.com/intent/post?text=How%20I%E2%80%99d%20build%20an%20electronics%20homelab%20from%20scratch%2C%20by%20%40peteriishak&amp;url=https%3A%2F%2Fpeterishak.dev%2Fblog%2Felectronics-homelab%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dpost-share" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-x"/></svg><span>Post on X</span></a>
+                <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpeterishak.dev%2Fblog%2Felectronics-homelab%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dpost-share" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
+                <button class="share-btn" type="button" data-copy-link="https://peterishak.dev/blog/electronics-homelab/"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button>
+              </div>
+
+              <div class="post-author">
+                <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
+                <div>
+                  <h2>Written by Peter Ishak</h2>
+                  <p>Software developer and electrical engineer. I design and build LarkLaunch, LarkBeat, LarkVeo and Roadmapit, and run most of them on a Linux server I manage myself.</p>
+                  <div class="links">
+                    <a class="link" href="/#journey">My building journey</a>
+                    <a class="link" href="/picks/">Tools I recommend</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="post-next">
+                <a class="btn-ghost" href="/blog/how-to-build-a-homelab/">Read next: the home server guide</a>
+                <a class="btn-primary dp-all" href="/picks/#hardware"><span>Hardware picks</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+          <p>Software applications developer, digital product designer, and electrical engineer — building small, enduring products that do one job well.</p>
+          <a class="footer-email mono" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Work</h4>
+          <ul>
+            <li><a href="https://larklaunch.com" data-go="larklaunch" target="_blank" rel="noopener">LarkLaunch</a></li>
+            <li><a href="https://larkbeat.com" data-go="larkbeat" target="_blank" rel="noopener">LarkBeat</a></li>
+            <li><a href="https://larkveo.com" data-go="larkveo" target="_blank" rel="noopener">LarkVeo</a></li>
+            <li><a href="https://roadmapit.xyz" data-go="roadmapit" target="_blank" rel="noopener">Roadmapit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">Personal</h4>
+          <ul>
+            <li><a href="mailto:peterishak.dev@gmail.com">Email</a></li>
+            <li><a href="https://x.com/peteriishak" data-go="x" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" data-go="linkedin" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" data-go="github" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">LarkLabs</h4>
+          <ul>
+            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@bylarklabs" data-go="youtube" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">PETER ISHAK<i class="pixel-dot"></i></div>
+
+    <div class="wrap">
+      <div class="footer-base">
+        <span class="mono">© 2026 Peter Ishak</span>
+        <a class="mono top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
+  <script src="/script.js?v=11" defer></script>
+  <script src="/track.js?v=1" defer></script>
+</body>
+</html>

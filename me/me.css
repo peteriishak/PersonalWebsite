@@ -23,18 +23,63 @@
 
 .me-cover {
   position: relative;
-  height: 220px;
+  height: 250px;
   overflow: hidden;
   background: var(--cream-deep);
-  border-bottom: 1px solid var(--rule-light-strong);
 }
 
-.me-cover img {
+.me-dragon,
+.me-sun,
+.me-pearl {
   position: absolute;
-  right: -14px;
-  bottom: -18px;
-  width: 620px;
-  max-width: none;
+}
+
+.me-dragon {
+  top: 17px;
+  right: 30px;
+  width: 442px;
+  height: auto;
+}
+
+/* dragon.js draws the same dragon here, in motion */
+.me-dragon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.me-cover.is-live .me-dragon {
+  visibility: hidden;
+}
+
+.me-sun {
+  top: 34px;
+  right: 176px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  opacity: 0.34;
+}
+
+.me-pearl {
+  top: 74px;
+  right: 500px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: me-pearl 5.5s ease-in-out infinite;
+}
+
+@keyframes me-pearl {
+  0%, 100% { transform: translate(0, 5px); }
+  50% { transform: translate(-7px, -9px); }
+}
+
+.me-body > header {
+  position: relative;
 }
 
 .me-avatar {
@@ -43,8 +88,32 @@
   height: 116px;
   margin-top: -72px;
   border: 4px solid var(--white);
-  border-radius: 24px;
+  border-radius: 50%;
   background: var(--cream-deep);
+}
+
+/* Just under the banner, across from the photo (which overlaps it by 72px) */
+.me-coffee {
+  position: absolute;
+  top: 82px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--accent);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.me-coffee svg {
+  width: 23px;
+  height: 23px;
+}
+
+.me-coffee:hover {
+  background: var(--accent-tint);
+  color: var(--ink);
 }
 
 .me-name {
@@ -127,42 +196,48 @@
   background: var(--accent);
 }
 
+/* One quiet panel per group, rows split by hairlines */
 .me-links {
-  display: grid;
-  gap: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.me-links li + li {
+  border-top: 1px solid var(--border);
 }
 
 .me-card {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 16px;
+  grid-template-columns: 44px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 16px;
-  padding: 15px 18px 15px 15px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: #fff;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  padding: 14px 18px 14px 16px;
+  transition: background-color 0.2s var(--ease);
 }
 
 .me-card:hover {
-  border-color: var(--ink);
-  box-shadow: 0 16px 30px -24px rgba(23, 23, 27, 0.45);
+  background: var(--white);
+}
+
+.me-card:focus-visible {
+  outline-offset: -3px;
 }
 
 .me-tile {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   overflow: hidden;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--white);
 }
 
 .me-tile img {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -261,7 +336,6 @@
   }
 
   .me-cover {
-    border: 1px solid var(--border);
     border-radius: 24px;
   }
 }
@@ -272,18 +346,37 @@
   }
 
   .me-cover {
-    height: 168px;
+    height: 186px;
   }
 
-  .me-cover img {
-    right: -24px;
-    width: 470px;
+  .me-dragon {
+    top: 14px;
+    right: 14px;
+    width: min(70vw, 300px);
+  }
+
+  .me-sun {
+    top: 24px;
+    right: calc(14px + min(70vw, 300px) * 0.32);
+    width: min(19vw, 80px);
+    height: min(19vw, 80px);
+  }
+
+  .me-pearl {
+    top: 50px;
+    right: calc(30px + min(70vw, 300px));
+    width: 11px;
+    height: 11px;
   }
 
   .me-avatar {
     width: 104px;
     height: 104px;
     margin-top: -64px;
+  }
+
+  .me-coffee {
+    top: 72px;
   }
 
   /* Seven circles on one row down to 320px */
@@ -312,7 +405,12 @@
 @media (prefers-reduced-motion: reduce) {
   .me-arrow,
   .me-card,
+  .me-coffee,
   .me-social a {
     transition: none;
+  }
+
+  .me-pearl {
+    animation: none;
   }
 }
