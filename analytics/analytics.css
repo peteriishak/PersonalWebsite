@@ -1,0 +1,528 @@
+/* ANALYTICS (/analytics/): private dashboard. Loaded after styles.css. */
+
+.an-page {
+  min-height: 100vh;
+  background: var(--white);
+  font-size: 15px;
+  --mark: #a27a1e;
+}
+
+.an-page [hidden] {
+  display: none !important;
+}
+
+/* ---------- Sign in ---------- */
+
+.an-login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.an-login-card {
+  display: grid;
+  width: 100%;
+  max-width: 340px;
+}
+
+.an-mark {
+  width: 38px;
+  height: 36px;
+}
+
+.an-login-card h1 {
+  margin: 20px 0 24px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.an-login-card label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.an-login-card input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+.an-login-card button {
+  height: 48px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.an-login-card button:hover {
+  background: #2c2c33;
+}
+
+.an-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.an-error {
+  color: #a3311f;
+  font-weight: 500;
+}
+
+.an-login .an-error {
+  min-height: 1.7em;
+  margin-top: 12px;
+}
+
+.an-error:empty {
+  margin: 0;
+}
+
+/* ---------- Frame ---------- */
+
+.an {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+.an-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.an-top h1 {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.an-top-links {
+  display: flex;
+  gap: 20px;
+  color: var(--ink-soft);
+}
+
+.an-top-links :hover {
+  color: var(--accent);
+}
+
+.an-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 20px;
+}
+
+.an-range {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.an-range button {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.an-range button:hover {
+  color: var(--ink);
+}
+
+.an-range button[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.an-select select,
+.an-refresh {
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.an-select select:hover,
+.an-refresh:hover {
+  border-color: var(--border-strong);
+}
+
+.an-refresh {
+  margin-left: auto;
+}
+
+#report {
+  transition: opacity 0.15s;
+}
+
+#report.is-loading {
+  opacity: 0.45;
+}
+
+/* ---------- Numbers ---------- */
+
+.an-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.an-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.an-stats > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.an-stats dt {
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.an-stats dd {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Cards ---------- */
+
+.an-card {
+  min-width: 0;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.an-card h2 {
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.an-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.an-grid .an-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.an-empty {
+  color: var(--ink-muted);
+}
+
+/* ---------- Columns chart ---------- */
+
+.an-chart {
+  position: relative;
+  height: 220px;
+  padding: 8px 0 26px 36px;
+}
+
+.an-plot {
+  position: relative;
+  height: 100%;
+}
+
+.an-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.an-gridline span {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -0.8em;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.an-cols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.an-col {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 1px;
+}
+
+.an-col i {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--mark);
+}
+
+.an-cols:hover .an-col:not(:hover) i {
+  opacity: 0.5;
+}
+
+.an-col span {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--ink-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.an-col:first-child span {
+  left: 0;
+}
+
+.an-col:last-child span {
+  right: 0;
+}
+
+.an-table-view {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.an-table-view summary {
+  width: max-content;
+  cursor: pointer;
+}
+
+.an-table-view > div {
+  max-height: 300px;
+  margin-top: 10px;
+  overflow: auto;
+}
+
+.an-tip {
+  position: fixed;
+  z-index: 50;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--charcoal);
+  color: var(--ink-light-2);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 10px));
+  white-space: nowrap;
+}
+
+.an-tip b {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Tables ---------- */
+
+.an-scroll {
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+}
+
+.an-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.an-table th {
+  padding: 0 14px 8px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.an-table td {
+  padding: 10px 14px 10px 0;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.an-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.an-table th:last-child,
+.an-table td:last-child {
+  padding-right: 0;
+}
+
+.an-link {
+  width: 46%;
+}
+
+.an-link b {
+  font-weight: 500;
+}
+
+.an-link span {
+  margin-left: 8px;
+  color: var(--ink-muted);
+}
+
+.an-bar {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 0 4px 4px 0;
+  background: var(--mark);
+}
+
+.an-zero td {
+  color: var(--ink-muted);
+}
+
+.an-copy {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.an-copy:hover {
+  color: var(--accent);
+}
+
+#links td:last-child {
+  text-align: right;
+}
+
+.an-more {
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.an-more:hover {
+  color: var(--accent);
+}
+
+/* ---------- Ranked lists ---------- */
+
+.an-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 16px;
+  padding: 7px 0;
+}
+
+.an-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-list b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.an-list i {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 0 4px 4px 0;
+  background: var(--mark);
+}
+
+.an-note {
+  max-width: 46rem;
+  margin-top: 24px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .an {
+    padding: 24px 16px 56px;
+  }
+
+  .an-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .an-stats > div {
+    padding: 15px 16px;
+  }
+
+  .an-stats > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .an-stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .an-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .an-range {
+    width: 100%;
+  }
+
+  .an-range button {
+    flex: 1;
+    padding: 0 6px;
+  }
+
+  .an-refresh {
+    margin-left: 0;
+  }
+
+  .an-select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .an-select select {
+    width: 100%;
+  }
+}

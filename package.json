@@ -3,7 +3,7 @@
   "description": "Source of peterishak.dev, a static personal website (HTML, CSS, JavaScript).",
   "private": true,
   "scripts": {
-    "dev": "python3 -m http.server 5173",
+    "dev": "node tools/dev.mjs",
     "og": "node tools/og/build.mjs"
   }
 }

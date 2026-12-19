@@ -5,8 +5,8 @@ developer, digital product designer and electrical engineer, building
 [LarkLaunch](https://larklaunch.com), [LarkBeat](https://larkbeat.com), [LarkVeo](https://larkveo.com) and
 [Roadmapit](https://roadmapit.xyz).
 
-The site is plain HTML, CSS and JavaScript. There is no framework and no build step: what is in the repository is what
-the browser gets.
+The pages are plain HTML, CSS and JavaScript, with no framework and no build step. Three small serverless functions
+in `api/` count link clicks and serve the private analytics page.
 
 ## Pages
 
@@ -17,6 +17,7 @@ the browser gets.
 | Blog posts | `blog/<slug>/index.html` | One page per post |
 | Picks | `picks/index.html` | Software, hardware and books I use or recommend, with category filters and search |
 | Me | `me/index.html` | Every link in one place, for social bios: products, open source, writing and profiles |
+| Analytics | `analytics/index.html` | Private dashboard of link clicks, behind a password |
 | Pick share pages | `picks/<slug>/index.html` | One small page per pick so each can be shared with its own preview card (generated) |
 
 ## Project structure
@@ -29,6 +30,10 @@ the browser gets.
 ├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
 ├── picks/                Picks page, plus generated share pages (picks/<slug>/)
 ├── me/                   Links page and its styles (me.css)
+├── analytics/            Private click dashboard
+├── track.js              Click tracking, loaded on every page
+├── api/                  Vercel functions: go (redirects), click, analytics
+├── server/               Code the functions share: link list, PostHog events, sign-in
 ├── assets/
 │   ├── art/              Artwork and hero images
 │   ├── fonts/            Self-hosted web fonts (woff2)
@@ -36,6 +41,7 @@ the browser gets.
 │   ├── og/               Generated link-preview cards (1200 x 630 PNG)
 │   └── work/             Project screenshots
 ├── tools/og/build.mjs    Generator for the preview cards and share pages
+├── tools/dev.mjs         Local server
 ├── robots.txt            Crawl rules
 ├── sitemap.xml           Sitemap index
 ├── pages-sitemap.xml     Page sitemap
@@ -46,12 +52,35 @@ the browser gets.
 
 ## Running locally
 
-Any static file server works. With Python 3:
+Needs Node 22 or newer, and nothing to install:
 
 ```bash
 npm run dev
-# serves the folder at http://localhost:5173
+# http://localhost:5173, with the functions in api/ running too
 ```
+
+## Link tracking
+
+`server/links.mjs` lists every outbound link. In the HTML a link keeps its real address and carries `data-go="<slug>"`.
+When it is clicked, `track.js` switches it to `/go/<slug>`, which records a `link_click` event in PostHog, adds the UTM
+tags and redirects:
+
+| Tag | Value |
+| :--- | :--- |
+| `utm_source` | `peterishak.dev` |
+| `utm_medium` | `referral` |
+| `utm_campaign` | The page the click came from, such as `me` or `home` |
+| `utm_content` | The spot on that page, such as `featured` or `footer` |
+
+To post a tracked link somewhere else, name the place with `from`: `https://peterishak.dev/go/larklaunch?from=x-bio`.
+
+To add a link, add it to `server/links.mjs` and put its `data-go` on the `<a>`. Links without one still open and are
+still counted, but get no UTM tags. That is deliberate for Amazon affiliate links, which must stay unchanged.
+
+`/analytics/` shows the results. It needs two environment variables in Vercel (or in `.env.local` when running locally):
+
+- `ANALYTICS_PASSWORD`: the password for the page.
+- `POSTHOG_API_KEY`: a PostHog personal API key with Query Read access to the PersonalWebsite project.
 
 ## Editing picks
 
