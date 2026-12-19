@@ -437,7 +437,7 @@ const blogCard = () =>
        <div class="top"><span class="mono">Blog · ${posts.length} ${posts.length === 1 ? "post" : "posts"}</span></div>
        <div class="mid">
          <h1 style="font-size:70px">Notes from the bench, <span class="gold" style="font-weight:300">written down.</span></h1>
-         <p class="desc">Practical guides on building software, home servers and electronics, in plain language.</p>
+         <p class="desc">Practical guides on building software and electronics, in plain language.</p>
        </div>
        ${footer("/blog")}
      </div>`

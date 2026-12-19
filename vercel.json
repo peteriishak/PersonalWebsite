@@ -6,6 +6,16 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/blog/how-to-build-a-homelab",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-build-a-homelab/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/:name(sitemap_index|sitemap-index|sitemap-main|sitemap1).xml",
       "destination": "/sitemap.xml",
       "permanent": true

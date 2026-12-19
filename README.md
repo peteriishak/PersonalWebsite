@@ -102,7 +102,7 @@ visitors to the right spot on the Picks page.
 
 ## Writing a blog post
 
-1. Copy `blog/how-to-build-a-homelab/` to `blog/<new-slug>/` and replace the content. Keep the
+1. Copy `blog/electronics-homelab/` to `blog/<new-slug>/` and replace the content. Keep the
    `<h1>`, the `og:description` meta tag and the SVG in `figure.post-art`: the preview-card generator
    reads them.
 2. Add the post to `blog/index.html` (newest first), to `blog/rss.xml`, and to `pages-sitemap.xml`.
