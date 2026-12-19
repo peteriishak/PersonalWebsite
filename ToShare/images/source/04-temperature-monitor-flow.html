@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Geist"; src: url("file:///mnt/alpha/02%20Projects/Personal/WebApps/PersonalWebsite/assets/fonts/geist.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Plex"; src: url("file:///mnt/alpha/02%20Projects/Personal/WebApps/PersonalWebsite/assets/fonts/plex-mono.woff2") format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body { position: relative; background: #f4efe6; color: #17171b; font-family: "Geist", sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.mono { font-family: "Plex", monospace; letter-spacing: .14em; text-transform: uppercase; color: #767066; }
+.gold { color: #9a7a38; }
+h1, h2 { font-weight: 400; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+.dot { display: inline-block; width: .13em; height: .13em; margin-left: .05em; background: #9a7a38; }
+.panel { border: 2px solid rgba(23,23,27,.11); border-radius: 30px; background-color: #faf8f4;
+  background-image: radial-gradient(circle, rgba(23,23,27,.12) 1.6px, transparent 2px);
+  background-size: 30px 30px; background-position: 15px 15px; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.brand svg { width: 34px; height: 33px; }
+.url { font-family: "Plex", monospace; font-size: 20px; color: #4b4842; }
+svg text { font-family: "Geist", sans-serif; }
+svg .m { font-family: "Plex", monospace; letter-spacing: .08em; }
+
+html, body { width: 1800px; height: 760px; }</style></head><body>
+<div class="mono" style="position:absolute;left:80px;top:62px;font-size:20px">How it fits together</div>
+<h2 style="position:absolute;left:80px;top:100px;font-size:60px">A temperature monitor, end to end<span class="dot"></span></h2>
+<div class="panel" style="position:absolute;left:80px;top:230px;width:350px;height:300px;padding:34px">
+<svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#4b4842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="60" height="44" rx="5"/><circle cx="60" cy="42" r="12" stroke="#9a7a38"/><path d="M42 64v18M54 64v18M66 64v18M78 64v18"/></svg>
+<div style="margin-top:26px;font-size:38px;letter-spacing:-.03em">Temp sensor</div>
+<div class="mono" style="margin-top:10px;font-size:17px">measures the room</div></div><div class="panel" style="position:absolute;left:500px;top:230px;width:350px;height:300px;padding:34px">
+<svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#4b4842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="112" height="72" rx="6"/><rect x="40" y="38" width="44" height="22" rx="2"/><path d="M14 22h60M14 78h44" stroke-dasharray="2 5"/><rect x="0" y="30" width="18" height="16" rx="2" fill="#9a7a38" fill-opacity=".2" stroke="#9a7a38"/></svg>
+<div style="margin-top:26px;font-size:38px;letter-spacing:-.03em">Arduino Uno</div>
+<div class="mono" style="margin-top:10px;font-size:17px">reads + sends</div></div><div class="panel" style="position:absolute;left:920px;top:230px;width:350px;height:300px;padding:34px">
+<svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#4b4842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="112" height="76" rx="6"/><circle cx="44" cy="52" r="18"/><circle cx="44" cy="52" r="4" fill="#9a7a38" stroke="none"/><path d="M14 20h70" stroke-dasharray="2 4"/><rect x="88" y="34" width="28" height="18" rx="2"/><rect x="88" y="58" width="28" height="18" rx="2"/></svg>
+<div style="margin-top:26px;font-size:38px;letter-spacing:-.03em">Raspberry Pi 5</div>
+<div class="mono" style="margin-top:10px;font-size:17px">stores the readings</div></div><div class="panel" style="position:absolute;left:1340px;top:230px;width:350px;height:300px;padding:34px">
+<svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#4b4842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="112" height="76" rx="6"/><path d="M4 28h112"/><path d="M18 74l18-16 16 8 22-24 18 10 12-10" stroke="#9a7a38" stroke-width="2.6"/></svg>
+<div style="margin-top:26px;font-size:38px;letter-spacing:-.03em">Dashboard</div>
+<div class="mono" style="margin-top:10px;font-size:17px">history in a browser</div></div><div class="mono gold" style="position:absolute;left:325px;width:280px;text-align:center;top:196px;font-size:16px">I2C</div><div class="mono gold" style="position:absolute;left:745px;width:280px;text-align:center;top:196px;font-size:16px">USB serial</div><div class="mono gold" style="position:absolute;left:1165px;width:280px;text-align:center;top:196px;font-size:16px">local network</div>
+<svg style="position:absolute;left:0;top:0" width="1800" height="760" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M440 380H488" stroke="#9a7a38" stroke-width="3"/><path d="M480 371l9 9-9 9" stroke="#9a7a38" stroke-width="3"/><path d="M860 380H908" stroke="#9a7a38" stroke-width="3"/><path d="M900 371l9 9-9 9" stroke="#9a7a38" stroke-width="3"/><path d="M1280 380H1328" stroke="#9a7a38" stroke-width="3"/><path d="M1320 371l9 9-9 9" stroke="#9a7a38" stroke-width="3"/><path d="M462 386V650H500" stroke="#4b4842" stroke-width="2.4" stroke-dasharray="8 8"/>
+<circle cx="462" cy="380" r="8" fill="#9a7a38"/></svg>
+<div style="position:absolute;left:510px;top:600px;display:flex;align-items:center;gap:24px">
+  <svg width="150" height="100" viewBox="20 20 200 125" fill="none" stroke="#4b4842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0) scale(1)" stroke-width="2.56">
+<rect x="24" y="26" width="192" height="108" rx="8"/><path d="M40 134v6h20v-6M180 134v6h20v-6"/>
+<rect x="36" y="38" width="104" height="70" rx="3" fill="#17171b" stroke="none"/>
+<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
+<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
+<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+<rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
+<circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
+<circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/><circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/><circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
+<circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
+<circle cx="74" cy="121" r="6" stroke="#9a7a38"/><circle cx="74" cy="121" r="2.2" fill="#9a7a38" stroke="none"/>
+<rect x="116" y="117" width="14" height="8" rx="1.5"/><rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
+<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9a7a38" stroke="none"/></g></svg>
+  <div><div style="font-size:28px;letter-spacing:-.02em">Scope or logic analyzer on the bus</div>
+  <div style="margin-top:6px;font-size:21px;color:#4b4842">for when the numbers look wrong: wiring, timing or code?</div></div>
+</div>
+</body></html>

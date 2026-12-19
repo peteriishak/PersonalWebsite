@@ -1,0 +1,18 @@
+Posts to share the article. Pick one. Attach images/02-multimeter-vs-scope.png or images/00-cover.png.
+
+--- Option 1 ---
+You don't need a lab to get into electronics. You need a desk where you can leave a half-finished circuit overnight.
+
+Wrote up how I'd build an electronics homelab from scratch: what to buy first, what can wait, and the projects I'd start with.
+
+--- Option 2 (with the meter vs scope image) ---
+Put a 50% PWM signal on a multimeter and it reads 2.5 V.
+
+The pin is never at 2.5 V. It's flipping between 0 and 5 V about 490 times a second.
+
+That's why a scope is the second thing I'd buy for an electronics homelab. Full guide below.
+
+--- Option 3 (short) ---
+How I'd build an electronics homelab today, in three stages. Pi or Arduino first, scope and bench supply later, PCBs last.
+
+Tools I use: peterishak.dev/picks

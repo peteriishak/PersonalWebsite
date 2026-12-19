@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Geist"; src: url("file:///mnt/alpha/02%20Projects/Personal/WebApps/PersonalWebsite/assets/fonts/geist.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Plex"; src: url("file:///mnt/alpha/02%20Projects/Personal/WebApps/PersonalWebsite/assets/fonts/plex-mono.woff2") format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body { position: relative; background: #f4efe6; color: #17171b; font-family: "Geist", sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.mono { font-family: "Plex", monospace; letter-spacing: .14em; text-transform: uppercase; color: #767066; }
+.gold { color: #9a7a38; }
+h1, h2 { font-weight: 400; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+.dot { display: inline-block; width: .13em; height: .13em; margin-left: .05em; background: #9a7a38; }
+.panel { border: 2px solid rgba(23,23,27,.11); border-radius: 30px; background-color: #faf8f4;
+  background-image: radial-gradient(circle, rgba(23,23,27,.12) 1.6px, transparent 2px);
+  background-size: 30px 30px; background-position: 15px 15px; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.brand svg { width: 34px; height: 33px; }
+.url { font-family: "Plex", monospace; font-size: 20px; color: #4b4842; }
+svg text { font-family: "Geist", sans-serif; }
+svg .m { font-family: "Plex", monospace; letter-spacing: .08em; }
+
+html, body { width: 1600px; height: 950px; }</style></head><body>
+<div class="mono" style="position:absolute;left:80px;top:62px;font-size:20px">Project 4 <span class="gold">·</span> PWM on a scope</div>
+<h2 style="position:absolute;left:80px;top:100px;font-size:60px">Duty cycle sets the average voltage<span class="dot"></span></h2>
+<div class="panel" style="position:absolute;left:80px;right:80px;top:210px;bottom:82px"></div>
+<svg style="position:absolute;left:130px;top:220px" width="1400" height="660" viewBox="0 0 1400 660" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<text x="0" y="132" font-size="64" fill="#17171b" letter-spacing="-2">25%</text>
+<text class="m" x="2" y="168" font-size="17" fill="#767066">analogWrite(64)</text>
+<path d="M220 190H1184" stroke="#17171b" stroke-opacity=".18" stroke-width="2"/>
+<path d="M220 70H1184" stroke="#17171b" stroke-opacity=".10" stroke-width="2" stroke-dasharray="3 8"/>
+<text class="m" x="208" y="76" text-anchor="end" font-size="16" fill="#767066">5 V</text>
+<text class="m" x="208" y="196" text-anchor="end" font-size="16" fill="#767066">0 V</text>
+<path d="M230 70H289.0V190H466.0V70H525.0V190H702.0V70H761.0V190H938.0V70H997.0V190H1174.0" stroke="#17171b" stroke-width="3.2"/>
+<path d="M230 160.0H1174" stroke="#9a7a38" stroke-width="3" stroke-dasharray="12 9"/>
+<text class="m" x="1208" y="167.0" font-size="22" fill="#9a7a38">≈ 1.25 V</text>
+<text class="m" x="1208" y="193.0" font-size="14" fill="#767066">average</text>
+<text x="0" y="347" font-size="64" fill="#17171b" letter-spacing="-2">50%</text>
+<text class="m" x="2" y="383" font-size="17" fill="#767066">analogWrite(128)</text>
+<path d="M220 405H1184" stroke="#17171b" stroke-opacity=".18" stroke-width="2"/>
+<path d="M220 285H1184" stroke="#17171b" stroke-opacity=".10" stroke-width="2" stroke-dasharray="3 8"/>
+<text class="m" x="208" y="291" text-anchor="end" font-size="16" fill="#767066">5 V</text>
+<text class="m" x="208" y="411" text-anchor="end" font-size="16" fill="#767066">0 V</text>
+<path d="M230 285H348.0V405H466.0V285H584.0V405H702.0V285H820.0V405H938.0V285H1056.0V405H1174.0" stroke="#17171b" stroke-width="3.2"/>
+<path d="M230 345.0H1174" stroke="#9a7a38" stroke-width="3" stroke-dasharray="12 9"/>
+<text class="m" x="1208" y="352.0" font-size="22" fill="#9a7a38">≈ 2.50 V</text>
+<text class="m" x="1208" y="378.0" font-size="14" fill="#767066">average</text>
+<text x="0" y="562" font-size="64" fill="#17171b" letter-spacing="-2">75%</text>
+<text class="m" x="2" y="598" font-size="17" fill="#767066">analogWrite(191)</text>
+<path d="M220 620H1184" stroke="#17171b" stroke-opacity=".18" stroke-width="2"/>
+<path d="M220 500H1184" stroke="#17171b" stroke-opacity=".10" stroke-width="2" stroke-dasharray="3 8"/>
+<text class="m" x="208" y="506" text-anchor="end" font-size="16" fill="#767066">5 V</text>
+<text class="m" x="208" y="626" text-anchor="end" font-size="16" fill="#767066">0 V</text>
+<path d="M230 500H407.0V620H466.0V500H643.0V620H702.0V500H879.0V620H938.0V500H1115.0V620H1174.0" stroke="#17171b" stroke-width="3.2"/>
+<path d="M230 530.0H1174" stroke="#9a7a38" stroke-width="3" stroke-dasharray="12 9"/>
+<text class="m" x="1208" y="537.0" font-size="22" fill="#9a7a38">≈ 3.75 V</text>
+<text class="m" x="1208" y="563.0" font-size="14" fill="#767066">average</text></svg>
+<div style="position:absolute;left:80px;bottom:36px;font-size:20px;color:#4b4842">5 V Arduino Uno, pin 9 (≈490 Hz, one period ≈ 2 ms). Average = 5 V × duty cycle.</div>
+</body></html>
