@@ -29,7 +29,7 @@ in `api/` count link clicks and serve the private analytics page.
 ├── script.js             Navigation, picks filter and search, today's picks, share links, blog helpers
 ├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
 ├── picks/                Picks page, plus generated share pages (picks/<slug>/)
-├── me/                   Links page, its styles (me.css) and the animated banner dragon (dragon.js)
+├── me/                   Links page and its styles (me.css)
 ├── analytics/            Private click dashboard
 ├── track.js              Click tracking, loaded on every page
 ├── api/                  Vercel functions: go (redirects), click, analytics

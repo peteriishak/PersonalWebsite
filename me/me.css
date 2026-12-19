@@ -41,18 +41,6 @@
   height: auto;
 }
 
-/* dragon.js draws the same dragon here, in motion */
-.me-dragon-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.me-cover.is-live .me-dragon {
-  visibility: hidden;
-}
-
 .me-sun {
   top: 34px;
   right: 176px;
@@ -70,12 +58,6 @@
   height: 15px;
   border-radius: 50%;
   background: var(--accent);
-  animation: me-pearl 5.5s ease-in-out infinite;
-}
-
-@keyframes me-pearl {
-  0%, 100% { transform: translate(0, 5px); }
-  50% { transform: translate(-7px, -9px); }
 }
 
 .me-body > header {
@@ -408,9 +390,5 @@
   .me-coffee,
   .me-social a {
     transition: none;
-  }
-
-  .me-pearl {
-    animation: none;
   }
 }
