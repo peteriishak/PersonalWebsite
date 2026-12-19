@@ -31,7 +31,7 @@ const readBody = async (req) => {
 http
   .createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
-    const go = /^\/go\/([^/]+)$/.exec(url.pathname);
+    const go = /^\/go\/([^/]+)\/?$/.exec(url.pathname);
     const api = go ? "go" : /^\/api\/([a-z]+)$/.exec(url.pathname)?.[1];
     try {
       if (api && fs.existsSync(path.join(ROOT, "api", `${api}.mjs`))) {
