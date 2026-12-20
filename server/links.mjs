@@ -19,6 +19,7 @@ export const LINKS = {
   x: { name: "X", url: "https://x.com/peteriishak" },
   linkedin: { name: "LinkedIn", url: "https://www.linkedin.com/in/peteriishak" },
   github: { name: "GitHub", url: "https://github.com/peteriishak" },
+  medium: { name: "Medium", url: "https://medium.com/@peteriishak" },
   youtube: { name: "YouTube", url: "https://www.youtube.com/@bylarklabs" },
   instagram: { name: "Instagram", url: "https://www.instagram.com/bylarklabs" },
   tiktok: { name: "TikTok", url: "https://www.tiktok.com/@bylarklabs" },
