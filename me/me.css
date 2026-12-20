@@ -28,36 +28,12 @@
   background: var(--cream-deep);
 }
 
-.me-dragon,
-.me-sun,
-.me-pearl {
-  position: absolute;
-}
-
 .me-dragon {
+  position: absolute;
   top: 17px;
-  right: 30px;
+  right: 66px;
   width: 442px;
   height: auto;
-}
-
-.me-sun {
-  top: 34px;
-  right: 176px;
-  width: 116px;
-  height: 116px;
-  border-radius: 50%;
-  background: var(--gold-dark);
-  opacity: 0.34;
-}
-
-.me-pearl {
-  top: 74px;
-  right: 500px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .me-body > header {
@@ -333,22 +309,8 @@
 
   .me-dragon {
     top: 14px;
-    right: 14px;
+    right: 30px;
     width: min(70vw, 300px);
-  }
-
-  .me-sun {
-    top: 24px;
-    right: calc(14px + min(70vw, 300px) * 0.32);
-    width: min(19vw, 80px);
-    height: min(19vw, 80px);
-  }
-
-  .me-pearl {
-    top: 50px;
-    right: calc(30px + min(70vw, 300px));
-    width: 11px;
-    height: 11px;
   }
 
   .me-avatar {

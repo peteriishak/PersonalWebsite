@@ -387,26 +387,25 @@ const homeCard = () =>
      </div>`
   );
 
+// X prints the page title over the bottom-left corner of the image, so nothing goes there.
 const meCard = () =>
   page(
     `body { background: #ece6d9; }
-     .me-sun { position: absolute; right: 268px; bottom: 118px; width: 190px; height: 190px; border-radius: 50%; background: #c6a664; opacity: .34; }
-     .me-dragon { position: absolute; right: 56px; bottom: 22px; width: 700px; height: auto; }
-     .me-top { position: absolute; left: 72px; top: 52px; right: 72px; display: flex; align-items: center; gap: 40px; }
-     .me-top img { width: 176px; height: 176px; border-radius: 50%; border: 5px solid #faf8f4; }
-     .me-top h1 { font-size: 104px; line-height: 1; letter-spacing: -.05em; font-weight: 500; }
-     .me-top p { margin-top: 16px; font-size: 28px; letter-spacing: -.012em; color: #4b4842; }
-     .me-url { position: absolute; left: 72px; bottom: 60px; }`,
-    `<i class="me-sun"></i>
-     <img class="me-dragon" src="${fileUrl("assets/art/dragon.svg")}" alt="">
+     .me-dragon { position: absolute; right: 52px; bottom: 34px; width: 780px; height: auto; }
+     .me-top { position: absolute; left: 64px; top: 44px; right: 64px; display: flex; align-items: center; gap: 34px; }
+     .me-top img { width: 160px; height: 160px; border-radius: 50%; border: 5px solid #faf8f4; }
+     .me-top h1 { font-size: 96px; line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+     .me-top p { margin-top: 12px; font-size: 30px; letter-spacing: -.012em; color: #4b4842; }
+     .me-top .url { align-self: flex-start; margin: 16px 0 0 auto; font-size: 20px; }`,
+    `<img class="me-dragon" src="${fileUrl("assets/art/dragon.svg")}" alt="">
      <div class="me-top">
        <img src="${fileUrl("assets/me/avatar.webp")}" alt="">
        <div>
          <h1>Peter Ishak<i class="pixel-dot"></i></h1>
          <p>All my links in one place.</p>
        </div>
-     </div>
-     <span class="url me-url">peterishak.dev/me</span>`
+       <span class="url">peterishak.dev<b>/me</b></span>
+     </div>`
   );
 
 const postArt = (p, width) =>
