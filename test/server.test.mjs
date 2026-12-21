@@ -8,6 +8,7 @@ import { after, before, test } from "node:test";
 
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
+import { onSale, pricing } from "../server/sale.mjs";
 
 const PORT = 5391;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -45,7 +46,7 @@ before(async () => {
 after(() => { server.kill("SIGKILL"); resend.close(); });
 
 test("pages load and private files don't", async () => {
-  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
+  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
   for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/partials/footer.html", "/%00", "/%zz"]) {
     const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: p }, done));
     assert.equal(res.statusCode, 404, p);
@@ -104,6 +105,48 @@ test("admin needs a password and locks out guessing", async () => {
   const tries = await Promise.all(Array.from({ length: 8 }, () => call("/api/admin/session", "POST", { password: "no" }, from("8.8.4.4"))));
   assert.ok(tries.every((r) => r.status === 401));
   assert.equal((await call("/api/admin/session", "POST", { password: "test password" }, from("8.8.4.4"))).status, 429);
+});
+
+test("pages show one price, never both", async () => {
+  const both = "a <!--sale-->$4.99<!--/sale--><!--regular-->$15<!--/regular--> b <!--sale-->x<!--/sale-->";
+  assert.equal(pricing(both, true), "a $4.99 b x");
+  assert.equal(pricing(both, false), "a $15 b ");
+  for (const p of ["/", "/me/", "/playbook/", "/blog/electronics-homelab/"]) {
+    const html = await (await call(p)).text();
+    assert.ok(!/<!--\/?(sale|regular)-->/.test(html), p);
+    assert.equal(html.includes("$4.99"), onSale(), p);
+    for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(ld);
+  }
+  assert.equal(new URL((await call("/go/playbook?at=hero")).headers.get("location")).host, "whop.com");
+});
+
+test("reviews wait for approval", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
+  const send = (body, ip) => call("/api/reviews", "POST", { name: "Sam", rating: "4", body: "Built the night light. <b>Great</b>", ...body }, from(ip));
+  for (const [i, bad] of [{ rating: 6 }, { rating: 4.5 }, { rating: "" }, { name: " " }, { name: "x".repeat(61) }, { body: "short" }, { body: "x".repeat(1501) }].entries()) assert.equal((await send(bad, `2.0.0.${i}`)).status, 400, JSON.stringify(bad));
+  assert.equal((await call("/api/reviews", "POST", { name: "A", rating: 5, body: "from another site" }, { "sec-fetch-site": "cross-site" })).status, 403);
+  assert.equal((await send({ website: "spam" }, "2.0.1.1")).status, 200);
+  assert.equal((await send({}, "2.0.1.2")).status, 200);
+  assert.equal((await send({ name: "Lee", rating: 1 }, "2.0.1.3")).status, 200);
+  const flood = [];
+  for (let i = 0; i < 6; i += 1) flood.push((await send({ name: "Flood" }, "2.0.1.4")).status);
+  assert.deepEqual(flood, [200, 200, 200, 200, 429, 429]);
+  assert.deepEqual(await (await call("/api/reviews")).json(), { count: 0, average: null, reviews: [] });
+
+  assert.equal((await call("/api/admin/reviews")).status, 401);
+  const login = await call("/api/admin/session", "POST", { password: "test password" }, from("2.0.1.9"));
+  const h = { ...from("2.0.1.9"), cookie: login.headers.get("set-cookie").split(";")[0] };
+  const { reviews } = await (await call("/api/admin/reviews", "GET", null, h)).json();
+  assert.equal(reviews.length, 6);
+  const of = (name) => reviews.find((r) => r.name === name).id;
+  assert.equal((await call(`/api/admin/reviews/${of("Sam")}`, "PUT", { status: "public" }, h)).status, 200);
+  assert.equal((await call(`/api/admin/reviews/${of("Lee")}`, "PUT", { status: "public" }, h)).status, 200);
+  assert.equal((await call(`/api/admin/reviews/${of("Lee")}`, "PUT", { status: "new" }, h)).status, 400);
+  const shown = await (await call("/api/reviews")).json();
+  assert.deepEqual([shown.count, shown.average], [2, 2.5]);
+  assert.ok(!("id" in shown.reviews[0]) && !("status" in shown.reviews[0]));
+  assert.equal((await call(`/api/admin/reviews/${of("Lee")}`, "PUT", { status: "hidden" }, h)).status, 200);
+  assert.equal((await call(`/api/admin/reviews/${of("Sam")}`, "DELETE", null, h)).status, 200);
+  assert.equal((await (await call("/api/reviews")).json()).count, 0);
 });
 
 test("newsletter from sign-up to unsubscribe", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {

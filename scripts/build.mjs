@@ -3,7 +3,7 @@
 //   npm run build
 //
 //   header, newsletter, footer   from partials/, into every page between its @ markers
-//   /work/ and /tools/...        whole pages, from site-data.mjs and partials/tools/
+//   /work/, /tools/..., /playbook/ and /build-log/   whole pages, from site-data.mjs and partials/
 //   ?v= on CSS and JS            set from each file's content, so browsers never keep an old one
 //   sitemap                      one entry per page
 //
@@ -15,7 +15,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
-import { BUILD_LOG, NAV, PROJECTS, TOOLS } from "./site-data.mjs";
+import { getLink } from "../server/links.mjs";
+import { BUILD_LOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...p) => path.join(ROOT, ...p);
@@ -37,11 +38,7 @@ const header = (active) => {
   });
 };
 const month = (d) => new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}-01T00:00:00Z`));
-const entry = ([date, title, text]) => `<li><time datetime="${date}">${month(date)}</time><h3>${esc(title)}</h3><p>${text}</p></li>`;
-const footer = fill(read("partials/footer.html"), {
-  latest: BUILD_LOG.slice(0, 4).map(entry).join("\n          "),
-  older: BUILD_LOG.slice(4).map(entry).join("\n            "),
-});
+const footer = read("partials/footer.html");
 const newsletter = (source) => fill(read("partials/newsletter.html"), { source });
 const analytics = /<!-- PostHog[\s\S]*?<\/script>/.exec(read("index.html"))[0].replace(/<!-- PostHog[\s\S]*?-->/,
   "<!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->");
@@ -243,13 +240,76 @@ ${newsletter(`tools-${t.slug}`).trimEnd()}
   }));
 }
 
+/* -------------------------------------------------------------- playbook */
+
+// Both prices are written into the page. server/sale.mjs sends the one that is true on the day.
+const sale = (during, after) => `<!--sale-->${during}<!--/sale--><!--regular-->${after}<!--/regular-->`;
+const clock = `<div class="pb-clock" data-until="${PLAYBOOK.until}" role="timer" aria-label="Time left at the holiday price" hidden>
+              ${[["d", "days"], ["h", "hours"], ["m", "minutes"], ["s", "seconds"]].map(([u, n]) => `<span><b data-u="${u}">0</b>${n}</span>`).join("")}
+            </div>`;
+const bookTitle = "Electronics Homelab Playbook: Build Your First Lab";
+const bookText = `A ${PLAYBOOK.pages} page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.`;
+const bookFiles = {
+  styles: `  <link rel="stylesheet" href="/assets/playbook/playbook.css">\n`,
+  scripts: `  <script type="module" src="/assets/playbook/playbook.js"></script>\n`,
+  og: keepVersion("playbook/index.html", "playbook.png"), ogAlt: `${PLAYBOOK.name} by Peter Ishak`,
+};
+write("playbook/index.html", page({
+  url: "/playbook/", active: "/playbook/", title: bookTitle, description: bookText, ...bookFiles,
+  ld: {
+    "@context": "https://schema.org", "@type": ["Product", "Book"], name: PLAYBOOK.name, url: "https://peterishak.dev/playbook/", description: bookText,
+    image: "https://peterishak.dev/assets/playbook/cover.webp", author: person, brand: { "@type": "Brand", name: "Peter Ishak" },
+    bookFormat: "https://schema.org/EBook", numberOfPages: PLAYBOOK.pages, inLanguage: "en",
+    offers: { "@type": "Offer", price: "@@price", priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://peterishak.dev/playbook/" },
+    breadcrumb: crumbs(["Playbook", "/playbook/"]),
+  },
+  main: fill(read("partials/playbook.html"), {
+    price: sale(`<p class="pb-price"><b>$${PLAYBOOK.sale}</b> <span>holiday price until January 7, then $${PLAYBOOK.price}</span></p>
+            ${clock}`, `<p class="pb-price"><b>$${PLAYBOOK.price}</b></p>`),
+    buy: getLink("playbook").url, pages: String(PLAYBOOK.pages), newsletter: newsletter("playbook").trimEnd(),
+    previews: PLAYBOOK.previews.map(([img, text]) => `          <li><a href="/assets/playbook/${img}.webp" target="_blank"><img src="/assets/playbook/${img}.webp" width="900" height="1274" alt="Page from the book: ${esc(text)}" loading="lazy"><span>${esc(text)}</span></a></li>`).join("\n"),
+    faq: PLAYBOOK.faq.map(([q, a]) => `          <details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("\n"),
+  }),
+}).replace('"@@price"', sale(`"${PLAYBOOK.sale}", "priceValidUntil": "2027-01-07"`, `"${PLAYBOOK.price}"`)));
+
+write("playbook/review/index.html", page({
+  url: "/playbook/review/", active: "/playbook/", title: "Review the Homelab Playbook",
+  description: "Read The Electronics Homelab Playbook? Tell me what helped, where you got stuck and what to fix.", ...bookFiles,
+  ld: { "@context": "https://schema.org", "@type": "WebPage", name: "Review the Homelab Playbook", url: "https://peterishak.dev/playbook/review/", breadcrumb: crumbs(["Playbook", "/playbook/"], ["Review", "/playbook/review/"]) },
+  main: fill(read("partials/playbook-review.html"), {
+    stars: [1, 2, 3, 4, 5].map((n) => `            <label><input type="radio" name="rating" value="${n}" aria-label="${n} ${n === 1 ? "star" : "stars"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z"/></svg></label>`).join("\n"),
+  }),
+}));
+
+/* ------------------------------------------------------------- build log */
+
+const moments = BUILD_LOG.map(([date, title, text, tag]) => `        <li><time datetime="${date}">${month(date)}</time><div class="log-text"><h2>${esc(title)}</h2><p>${text}</p></div><span class="log-tag">${esc(tag)}</span></li>`);
+write("build-log/index.html", page({
+  url: "/build-log/", active: "/build-log/", title: "Build Log: What I Launched and When",
+  description: "The big launches, rebuilds and redesigns by Peter Ishak, newest first: LarkLaunch, SignalBee, LarkBeat, Roadmapit and the Homelab Playbook.",
+  og: keepVersion("build-log/index.html", "build-log.png"), ogAlt: "Build log by Peter Ishak",
+  ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Build log", url: "https://peterishak.dev/build-log/", author: person, breadcrumb: crumbs(["Build log", "/build-log/"]) },
+  main: `  <main id="main" class="surface-cream">
+    <div class="wrap page-top" id="top">
+      <h1 class="display">Build log</h1>
+      <p class="page-lede">The big launches, rebuilds and redesigns, newest first. Everything smaller is left out.</p>
+    </div>
+    <div class="wrap log-wrap">
+      <ol class="log">
+${moments.join("\n")}
+      </ol>
+    </div>
+${newsletter("build-log").trimEnd()}
+  </main>`,
+}));
+
 /* ------------------------------------------- the hand-written pages too */
 
 const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((d) => {
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log"].flatMap(walk)];
 
 {
   let home = read("index.html");
@@ -274,7 +334,7 @@ for (const f of pages) {
 const old = new Map([...read("pages-sitemap.xml").matchAll(/<loc>https:\/\/peterishak\.dev(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const today = process.env.LASTMOD || new Date().toISOString().slice(0, 10);
 const touched = new Set((process.env.TOUCHED || "").split(",").filter(Boolean));
-const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/blog/", "/blog/electronics-homelab/", "/picks/", "/me/"];
+const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/playbook/", "/blog/", "/blog/electronics-homelab/", "/picks/", "/build-log/", "/me/"];
 const dated = urls.map((u) => [u, touched.has(u) || !old.has(u) ? today : old.get(u)]);
 write("pages-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -113,3 +113,8 @@ button.panel-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow
   .panel-tile { padding: 13px 14px; } .panel-tile b { font-size: 1.6rem; }
   .panel-seg { width: 100%; } .panel-seg button { flex: 1; padding: 4px; }
 }
+.panel-words { min-width: 260px; max-width: 560px; }
+.panel-words p { margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.panel-row-actions { white-space: nowrap; }
+.panel-row-actions button + button { margin-left: 14px; }
+#view-reviews > .panel-sub { margin-bottom: 18px; }

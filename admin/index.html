@@ -9,8 +9,8 @@
   <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
-  <link rel="stylesheet" href="/site.css?v=aba767e0">
-  <link rel="stylesheet" href="/admin/admin.css?v=73eac7dd">
+  <link rel="stylesheet" href="/site.css?v=a46cbebd">
+  <link rel="stylesheet" href="/admin/admin.css?v=e40c3abe">
 </head>
 <body class="panel-page">
   <main class="panel-login" id="login" hidden>
@@ -32,6 +32,7 @@
           <a href="#analytics">Analytics</a>
           <a href="#subscribers">Subscribers</a>
           <a href="#issues">Newsletter</a>
+          <a href="#reviews">Reviews</a>
         </nav>
         <button type="button" class="panel-out" id="sign-out">Sign out</button>
       </div>
@@ -107,6 +108,16 @@
         </section>
       </section>
 
+      <!-- Reviews -->
+      <section id="view-reviews" hidden>
+        <div class="panel-head"><h1>Reviews</h1></div>
+        <p class="panel-error" id="re-error" role="alert"></p>
+        <p class="panel-sub">Reviews of the playbook. Nothing is public until you publish it. Hide spam and abuse, and leave honest criticism up.</p>
+        <section class="panel-card">
+          <div class="panel-scroll"><table class="panel-table panel-reviews"><thead><tr><th>Stars</th><th>Review</th><th>Status</th><th>Sent</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="re-rows"></tbody></table></div>
+        </section>
+      </section>
+
       <!-- Issues -->
       <section id="view-issues" hidden>
         <div class="panel-head">
@@ -147,6 +158,6 @@
   <noscript><p class="panel-note">This page needs JavaScript.</p></noscript>
   <div class="panel-tip" id="tip" hidden></div>
   <span class="visually-hidden" id="live" role="status" aria-live="polite"></span>
-  <script type="module" src="/admin/admin.js?v=68760964"></script>
+  <script type="module" src="/admin/admin.js?v=2b8bda8b"></script>
 </body>
 </html>

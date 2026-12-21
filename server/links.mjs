@@ -11,6 +11,7 @@ export const LINKS = {
   larkbeat: { name: "LarkBeat", url: "https://larkbeat.com" },
   larkveo: { name: "LarkVeo", url: "https://larkveo.com" },
   roadmapit: { name: "Roadmapit", url: "https://roadmapit.xyz" },
+  playbook: { name: "Playbook checkout", url: "https://whop.com/checkout/plan_0kAviAB55hA6X" },
 
   larkaura: { name: "LarkAura", url: "https://github.com/peteriishak/LarkAura" },
   diskwise: { name: "Diskwise", url: "https://github.com/peteriishak/Diskwise" },

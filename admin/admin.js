@@ -310,6 +310,37 @@ const loadPeople = guard("su-error", async () => {
 });
 $("s-search").addEventListener("input", drawPeople);
 
+/* --------------------------------------------------------------- reviews */
+
+const loadReviews = guard("re-error", async () => {
+  const { reviews } = await api("reviews");
+  $("re-rows").replaceChildren(...(reviews.length ? reviews.map((r) => {
+    const act = (label, run) => {
+      const b = el("button", { type: "button", textContent: label });
+      b.setAttribute("aria-label", `${label} the review by ${r.name}`);
+      b.addEventListener("click", guard("re-error", () => run(b)));
+      return b;
+    };
+    const set = (status) => async () => { await api(`reviews/${r.id}`, "PUT", { status }); await loadReviews(); };
+    const actions = el("td", { className: "panel-row-actions" });
+    if (r.status !== "public") actions.append(act("Publish", set("public")));
+    if (r.status !== "hidden") actions.append(act("Hide", set("hidden")));
+    actions.append(act("Delete", async (b) => {
+      if (!b.dataset.sure) {
+        b.dataset.sure = "1";
+        b.textContent = "Really delete?";
+        setTimeout(() => { delete b.dataset.sure; b.textContent = "Delete"; }, 4000);
+        return;
+      }
+      await api(`reviews/${r.id}`, "DELETE");
+      await loadReviews();
+    }));
+    const label = { new: "Waiting for you", public: "Public", hidden: "Hidden" }[r.status];
+    return el("tr", {}, el("td", { textContent: `${r.rating} of 5` }), el("td", { className: "panel-words" }, el("b", { textContent: r.name }), el("p", { textContent: r.body })),
+      el("td", {}, el("span", { className: `panel-pill${r.status === "public" ? " good" : ""}`, textContent: label })), el("td", { textContent: date(r.created_at) }), actions);
+  }) : [el("tr", {}, el("td", { className: "none", colSpan: 5, textContent: "No reviews yet. New ones wait here until you publish them." }))]));
+});
+
 /* ---------------------------------------------------------------- issues */
 
 let issues = [];
@@ -393,7 +424,7 @@ addEventListener("beforeunload", (e) => { if (!$("editor").hidden && text() !== 
 
 /* ------------------------------------------------------ sign-in and tabs */
 
-const VIEWS = { analytics: loadAnalytics, subscribers: loadPeople, issues: loadIssues };
+const VIEWS = { analytics: loadAnalytics, subscribers: loadPeople, issues: loadIssues, reviews: loadReviews };
 const route = () => {
   const view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "analytics";
   for (const v of Object.keys(VIEWS)) $(`view-${v}`).hidden = v !== view;

@@ -13,6 +13,8 @@ COPY me/ me/
 COPY work/ work/
 COPY tools/ tools/
 COPY newsletter/ newsletter/
+COPY playbook/ playbook/
+COPY build-log/ build-log/
 COPY admin/ admin/
 USER node
 EXPOSE 3000

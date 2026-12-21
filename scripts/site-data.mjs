@@ -1,22 +1,41 @@
 // Content that shows up in more than one place. `npm run build` writes it into the pages.
 
 export const NAV = [
-  ["Work", "/work/"], ["Tools", "/tools/"], ["Blog", "/blog/"], ["Picks", "/picks/"], ["About", "/#about"], ["Contact", "/#contact"],
+  ["Work", "/work/"], ["Tools", "/tools/"], ["Playbook", "/playbook/"], ["Blog", "/blog/"], ["Picks", "/picks/"], ["About", "/#about"], ["Contact", "/#contact"],
 ];
 
-// The build log in the footer, newest first. Only launches, rebuilds and redesigns belong here.
+// The PDF sold on Whop. When the price changes, change it in Whop too: that is what people pay.
+export const PLAYBOOK = {
+  name: "The Electronics Homelab Playbook", pages: 57, price: 15, sale: 4.99, until: "2027-01-08T00:00:00Z",
+  previews: [
+    ["lab-sizes", "Choose the lab that fits your home"], ["weekend", "Set it up in one weekend"], ["parts", "Switch a motor without burning a pin"],
+    ["function-generator", "Meet the function generator"], ["mini-grinder", "Cut a clean hole in a box"], ["project", "Project 1: make a light blink"],
+  ],
+  faq: [
+    ["What do I get?", "A 57 page PDF you can read on any device or print on A4, and a zip file with the code for every project."],
+    ["What do I need to buy for the projects?", "An Arduino Uno starter kit covers five of the six. The last one also uses a Raspberry Pi. You need a computer too. The book tells you what to look for, and none of it is included in the price."],
+    ["Do I need to know any math or code?", "You need to multiply and divide. The code for every project is complete and explained, so you can start by copying it and change it from there."],
+    ["Do I need an oscilloscope or a function generator?", "No. All six projects work without them. They're in the book so you know what they do and when they're worth the money."],
+    ["How do I get the file?", "You pay on Whop, a checkout for digital products. The seller there is called Larklaunch, which is one of my products. After you pay, you can read the PDF on Whop or download it."],
+    ["When does the price change?", "<!--sale-->It's $4.99 until the end of January 7, 2027 (midnight UTC). From January 8 it's $15.<!--/sale--><!--regular-->The holiday price ended on January 7, 2027. The playbook now costs $15.<!--/regular-->"],
+    ["Something is wrong with my copy. What now?", `Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> and I'll sort it out.`],
+  ],
+};
+
+// The /build-log/ page, newest first. Only launches, rebuilds and redesigns belong here.
 export const BUILD_LOG = [
-  ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server."],
-  ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`],
-  ["2026-12", "A new look for LarkLaunch", "New brand, new fonts and a calmer sign-in page."],
-  ["2026-12", "SignalBee launches", "It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week."],
-  ["2026-12", "Roadmapit, redesigned", "A new identity, a dashboard that starts with a chat, and roadmaps written by Claude."],
-  ["2026-11", "Code in the open", "Diskwise, PrintForge, LarkAura and this website get public repositories."],
-  ["2026-11", "Onto my own server", "LarkBeat moves to Postgres on a server I run myself."],
-  ["2026-10", "LarkLaunch 2.0", "A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you."],
-  ["2026-10", "Three products, one studio", "LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs."],
-  ["2026-08", "Roadmapit turns social", "Profiles, stars and forks, so one person's roadmap can start another's."],
-  ["2026-02", "Roadmapit 1.0", "Describe what you want to learn and get a plan. First commit to 1.0 in two days."],
+  ["2026-12", "The Electronics Homelab Playbook", `57 pages that take you <a href="/playbook/">from an empty desk to six finished projects</a>.`, "Writing"],
+  ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server.", "This site"],
+  ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`, "Writing"],
+  ["2026-12", "A new look for LarkLaunch", "New brand, new fonts and a calmer sign-in page.", "LarkLaunch"],
+  ["2026-12", "SignalBee launches", "It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week.", "SignalBee"],
+  ["2026-12", "Roadmapit, redesigned", "A new identity, a dashboard that starts with a chat, and roadmaps written by Claude.", "Roadmapit"],
+  ["2026-11", "Code in the open", "Diskwise, PrintForge, LarkAura and this website get public repositories.", "Open source"],
+  ["2026-11", "Onto my own server", "LarkBeat moves to Postgres on a server I run myself.", "LarkBeat"],
+  ["2026-10", "LarkLaunch 2.0", "A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you.", "LarkLaunch"],
+  ["2026-10", "Three products, one studio", "LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs.", "LarkLabs"],
+  ["2026-08", "Roadmapit turns social", "Profiles, stars and forks, so one person's roadmap can start another's.", "Roadmapit"],
+  ["2026-02", "Roadmapit 1.0", "Describe what you want to learn and get a plan. First commit to 1.0 in two days.", "Roadmapit"],
 ];
 
 export const PROJECTS = [

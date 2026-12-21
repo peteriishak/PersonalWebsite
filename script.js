@@ -666,6 +666,6 @@
     });
   });
 
-  // Old links to the journey section open the build log in the footer
-  if (location.hash === "#journey") document.getElementById("build-log")?.scrollIntoView();
+  // The build log used to be a section of the homepage
+  if (["#journey", "#build-log"].includes(location.hash)) location.replace("/build-log/");
 })();

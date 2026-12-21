@@ -30,7 +30,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 
 import { ICONS } from "../icons.mjs";
-import { PROJECTS, TOOLS } from "../site-data.mjs";
+import { BUILD_LOG, PLAYBOOK, PROJECTS, TOOLS } from "../site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SITE = "https://peterishak.dev";
@@ -476,6 +476,24 @@ const workCard = () => {
      </div>`);
 };
 
+const playbookCard = () =>
+  page("",
+    `<div class="panel" style="background-color:#e6d8c3"><img src="${fileUrl("assets/playbook/cover.webp")}" alt="" style="width:310px;border-radius:5px;transform:rotate(-3deg);box-shadow:0 34px 50px -26px rgba(50,39,31,.6)"></div>
+     <div class="copy">
+       <div class="top"><span class="mono">${PLAYBOOK.pages} page PDF, with code</span></div>
+       <div class="mid"><h1 style="font-size:66px">The Electronics <span class="gold">Homelab Playbook</span></h1><p class="desc">Set up your own lab in a weekend and finish six real projects. Starting from zero.</p></div>
+       ${footer("/playbook")}
+     </div>`);
+
+const logCard = () =>
+  page(".l { width: 380px; } .l div { position: relative; padding: 0 0 26px 34px; font-size: 25px; font-weight: 500; letter-spacing: -.02em; } .l div::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: -14px; width: 1.5px; background: #b9a78f; } .l div:last-child::before { display: none; } .l div::after { content: ''; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; background: #f8f1e6; border: 1.5px solid #735f4e; } .l div:first-child::after { background: #9c4f26; border-color: #9c4f26; }",
+    `<div class="panel"><div class="l">${BUILD_LOG.slice(0, 6).map(([, t]) => `<div>${esc(t)}</div>`).join("")}</div></div>
+     <div class="copy">
+       <div class="top"><span class="mono">Newest first</span></div>
+       <div class="mid"><h1 style="font-size:84px">Build <span class="gold">log</span></h1><p class="desc">The big launches, rebuilds and redesigns, and when they happened.</p></div>
+       ${footer("/build-log")}
+     </div>`);
+
 /* ------------------------------------------------------------------ render */
 
 const chrome = findChrome();
@@ -499,7 +517,7 @@ const render = async (html, outRel) => {
 };
 
 const jobs = [
-  ["home", homeCard], ["me", meCard], ["picks", picksCard], ["work", workCard], ["tools", toolsCard],
+  ["home", homeCard], ["me", meCard], ["picks", picksCard], ["work", workCard], ["tools", toolsCard], ["playbook", playbookCard], ["build-log", logCard],
   ...TOOLS.map((t) => [`tools/${t.slug}`, () => toolCard(t)]),
   ...groups.map((g, i) => [g.slug, () => groupCard(g, i), `picks/${g.slug}`]),
   ...picks.map((p) => [p.slug, () => pickCard(p), `picks/${p.slug}`]),
@@ -603,6 +621,9 @@ bump("me/index.html", "me");
 bump("picks/index.html", "picks");
 bump("work/index.html", "work");
 bump("tools/index.html", "tools");
+bump("playbook/index.html", "playbook");
+bump("playbook/review/index.html", "playbook");
+bump("build-log/index.html", "build-log");
 TOOLS.forEach((t) => bump(`tools/${t.slug}/index.html`, `tools/${t.slug}`));
 if (posts.length) {
   bump("blog/index.html", "blog");

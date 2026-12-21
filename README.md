@@ -26,13 +26,13 @@ Its only dependency is `pg`.
 ```text
 .
 ├── index.html, blog/, picks/, me/, newsletter/, 404.html    Pages written by hand
-├── work/, tools/, picks/<slug>/    Generated pages: don't edit these
+├── work/, tools/, playbook/, build-log/, picks/<slug>/    Generated pages: don't edit these
 ├── styles.css, site.css            Styles
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
 ├── partials/                       Header, footer, newsletter box, and each tool's form
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
-├── scripts/site-data.mjs           Projects, tools and the build log
+├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
 ├── scripts/og/build.mjs            Preview cards (1200 x 630) and pick share pages
 ├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
 ├── assets/tools/                   One script per tool, plus shared styles and helpers
@@ -52,12 +52,12 @@ npm run dev
 npm test
 ```
 
-Without a database everything works except newsletter sign-ups and the subscriber pages. Settings go in `.env.local`
+Without a database everything works except newsletter sign-ups, the subscriber pages and reviews. Settings go in `.env.local`
 (never committed) or, on the server, in Coolify:
 
 | Variable | What it does |
 | :--- | :--- |
-| `DATABASE_URL` | Postgres for the newsletter |
+| `DATABASE_URL` | Postgres for the newsletter and the reviews |
 | `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
 | `ADMIN_PASSWORD` | Password for `/admin/` |
 | `POSTHOG_API_KEY` | Personal API key with Query Read access, for the analytics tab |
@@ -74,7 +74,14 @@ result. It also updates the `?v=` on every file so browsers fetch the new one. T
 entry, add it to `scripts/site-data.mjs`. A new tool also needs `partials/tools/<slug>.html`, `assets/tools/<slug>.js`
 and a drawing in `scripts/icons.mjs`. Then run `npm run og` and `npm run build`.
 
-The build log in the footer lists only the biggest launches and redesigns, newest first.
+The build log page lists only the biggest launches and redesigns, newest first.
+
+## The playbook
+
+`/playbook/` sells a PDF through Whop. The PDF itself is not in this repository. Its price, text and preview pages are in
+`PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`. Pages hold the holiday price and the normal price
+between `<!--sale-->` and `<!--regular-->` marks, and `server/sale.mjs` sends the right one, so it changes on time
+without a deploy. Set `SALE_ENDS` to a past date to see the other one. Reviews wait in `/admin/` until they are published.
 
 ## Link tracking
 

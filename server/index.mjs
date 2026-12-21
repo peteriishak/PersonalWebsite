@@ -17,6 +17,7 @@ const { default: go } = await import("./routes/go.mjs");
 const { default: click } = await import("./routes/click.mjs");
 const { default: linkPreview } = await import("./routes/link-preview.mjs");
 const newsletter = await import("./routes/newsletter.mjs");
+const { default: reviews } = await import("./routes/reviews.mjs");
 const { default: admin } = await import("./routes/admin.mjs");
 
 const { resumeSending } = await import("./mail.mjs");
@@ -57,6 +58,7 @@ const handle = async (req, res) => {
     if (pathname === "/api/click") return click(req, res);
     if (pathname === "/api/link-preview") return linkPreview(req, res);
     if (pathname === "/api/newsletter") return newsletter.subscribe(req, res);
+    if (pathname === "/api/reviews") return reviews(req, res);
     if (pathname === "/api/unsubscribe") return newsletter.unsubscribe(req, res);
     if (pathname.startsWith("/api/admin/")) return admin(req, res, pathname.slice("/api/admin/".length));
     return json(res, 404, { error: "Not found." });

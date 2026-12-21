@@ -6,9 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
+import { onSale, pricing } from "./sale.mjs";
+
 const PUBLIC = new Set([
   "index.html", "404.html", "styles.css", "site.css", "script.js", "track.js", "robots.txt", "sitemap.xml",
   "pages-sitemap.xml", "assets", "picks", "blog", "me", "work", "tools", "admin", "newsletter",
+  "playbook", "build-log",
 ]);
 
 const TYPES = {
@@ -24,10 +27,13 @@ const cache = new Map();
 const load = (file) => {
   const stat = fs.statSync(file);
   const hit = cache.get(file);
-  if (hit && hit.mtime === stat.mtimeMs) return hit;
-  const body = fs.readFileSync(file);
+  const sale = onSale();
+  if (hit && hit.mtime === stat.mtimeMs && hit.sale === sale) return hit;
+  let body = fs.readFileSync(file);
+  if (file.endsWith(".html")) body = Buffer.from(pricing(body.toString("utf8"), sale));
   const entry = {
     mtime: stat.mtimeMs,
+    sale,
     body,
     type: TYPES[path.extname(file)] || "application/octet-stream",
     tag: createHash("sha256").update(body).digest("base64url").slice(0, 20),

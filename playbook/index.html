@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics Homelab Playbook: Build Your First Lab | Peter Ishak</title>
+  <meta name="description" content="A 57 page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F1E7D8">
+  <link rel="canonical" href="https://peterishak.dev/playbook/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/playbook/">
+  <meta property="og:title" content="Electronics Homelab Playbook: Build Your First Lab">
+  <meta property="og:description" content="A 57 page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/playbook.png?v=42473cc7">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Electronics Homelab Playbook by Peter Ishak">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="Electronics Homelab Playbook: Build Your First Lab">
+  <meta name="twitter:description" content="A 57 page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/playbook.png?v=42473cc7">
+  <meta name="twitter:image:alt" content="The Electronics Homelab Playbook by Peter Ishak">
+
+  <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
+  <link rel="stylesheet" href="/site.css?v=a46cbebd">
+  <link rel="stylesheet" href="/assets/playbook/playbook.css?v=1e724dab">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Product",
+      "Book"
+    ],
+    "name": "The Electronics Homelab Playbook",
+    "url": "https://peterishak.dev/playbook/",
+    "description": "A 57 page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.",
+    "image": "https://peterishak.dev/assets/playbook/cover.webp",
+    "author": {
+      "@type": "Person",
+      "name": "Peter Ishak",
+      "url": "https://peterishak.dev/"
+    },
+    "brand": {
+      "@type": "Brand",
+      "name": "Peter Ishak"
+    },
+    "bookFormat": "https://schema.org/EBook",
+    "numberOfPages": 57,
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": <!--sale-->"4.99", "priceValidUntil": "2027-01-07"<!--/sale--><!--regular-->"15"<!--/regular-->,
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://peterishak.dev/playbook/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Peter Ishak",
+          "item": "https://peterishak.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playbook",
+          "item": "https://peterishak.dev/playbook/"
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/work/">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/playbook/" class="is-active" aria-current="page">Playbook</a>
+        <a href="/blog/">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="/#newsletter">Newsletter</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/playbook/" class="is-active" aria-current="page">Playbook</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="/#newsletter">Newsletter</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="surface-cream pb-top" id="top">
+      <div class="wrap pb-hero">
+        <div class="pb-pitch">
+          <h1 class="display">Build your own electronics lab at home.</h1>
+          <p class="page-lede">The Electronics Homelab Playbook takes you from an empty desk to a working bench and six finished projects. It's written for people who have never wired up a circuit.</p>
+          <div class="pb-buy">
+            <!--sale--><p class="pb-price"><b>$4.99</b> <span>holiday price until January 7, then $15</span></p>
+            <div class="pb-clock" data-until="2027-01-08T00:00:00Z" role="timer" aria-label="Time left at the holiday price" hidden>
+              <span><b data-u="d">0</b>days</span><span><b data-u="h">0</b>hours</span><span><b data-u="m">0</b>minutes</span><span><b data-u="s">0</b>seconds</span>
+            </div><!--/sale--><!--regular--><p class="pb-price"><b>$15</b></p><!--/regular-->
+            <a class="btn-primary" href="https://whop.com/checkout/plan_0kAviAB55hA6X" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
+            <p class="pb-small">57 page PDF and the code for every project. Pay once on Whop, plus tax where it applies.</p>
+          </div>
+        </div>
+        <img class="pb-cover" src="/assets/playbook/cover.webp" width="900" height="1274" alt="Cover of The Electronics Homelab Playbook by Peter Ishak" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section surface-white" aria-labelledby="pb-why">
+      <div class="wrap">
+        <h2 class="statement" id="pb-why">The kit is easy to buy. Knowing what to do with it is the hard part.</h2>
+        <ul class="pb-three">
+          <li><h3>“What do I buy first?”</h3><p>Three stages, each with a checklist. You start with a kit and a multimeter, and you move up when a project needs it. The oscilloscope can wait.</p></li>
+          <li><h3>“Where do I put it all?”</h3><p>Three lab sizes, from a box under the bed to a full corner. A plan for the weekend tells you what to do on Saturday morning and what to test on Sunday.</p></li>
+          <li><h3>“Why doesn't it work?”</h3><p>Every project says what to check when nothing happens. One chapter teaches you to find a fault step by step, with a meter instead of guesses.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-look">
+      <div class="wrap">
+        <div class="split-head"><h2 class="display" id="pb-look">Look inside</h2><p class="head-note">Real pages from the book. Open one to read it.</p></div>
+        <ul class="pb-pages">
+          <li><a href="/assets/playbook/lab-sizes.webp" target="_blank"><img src="/assets/playbook/lab-sizes.webp" width="900" height="1274" alt="Page from the book: Choose the lab that fits your home" loading="lazy"><span>Choose the lab that fits your home</span></a></li>
+          <li><a href="/assets/playbook/weekend.webp" target="_blank"><img src="/assets/playbook/weekend.webp" width="900" height="1274" alt="Page from the book: Set it up in one weekend" loading="lazy"><span>Set it up in one weekend</span></a></li>
+          <li><a href="/assets/playbook/parts.webp" target="_blank"><img src="/assets/playbook/parts.webp" width="900" height="1274" alt="Page from the book: Switch a motor without burning a pin" loading="lazy"><span>Switch a motor without burning a pin</span></a></li>
+          <li><a href="/assets/playbook/function-generator.webp" target="_blank"><img src="/assets/playbook/function-generator.webp" width="900" height="1274" alt="Page from the book: Meet the function generator" loading="lazy"><span>Meet the function generator</span></a></li>
+          <li><a href="/assets/playbook/mini-grinder.webp" target="_blank"><img src="/assets/playbook/mini-grinder.webp" width="900" height="1274" alt="Page from the book: Cut a clean hole in a box" loading="lazy"><span>Cut a clean hole in a box</span></a></li>
+          <li><a href="/assets/playbook/project.webp" target="_blank"><img src="/assets/playbook/project.webp" width="900" height="1274" alt="Page from the book: Project 1: make a light blink" loading="lazy"><span>Project 1: make a light blink</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section surface-white" aria-labelledby="pb-in">
+      <div class="wrap">
+        <h2 class="display" id="pb-in">What's in it</h2>
+        <dl class="pb-parts">
+          <div><dt>Plan it</dt><dd>Pick a spot and a size. Set up the desk, power, light, clean air and storage in one weekend. Know what to buy now and what can wait.</dd></div>
+          <div><dt>Learn the basics</dt><dd>Voltage, current and resistance in one sitting. Then the parts: resistors, capacitors, diodes, LEDs, transistors, MOSFETs, regulators, and five chips worth knowing.</dd></div>
+          <div><dt>Know your tools</dt><dd>Multimeter, Arduino, Raspberry Pi 5, bench supply, oscilloscope, function generator, soldering iron, mini grinder and hand tools. What each one is for, and the mistake everybody makes with it.</dd></div>
+          <div><dt>Build things</dt><dd>A blinking light, a button, a night light, a dimmer, a thermometer, and a web page that shows the temperature of your room. Each has a wiring picture and the full code.</dd></div>
+          <div><dt>Keep going</dt><dd>Finding faults, staying safe, looking after the lab, a plan for your first month, four books to read next, and pages you'll want open on the bench.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-fit">
+      <div class="wrap">
+        <h2 class="display" id="pb-fit">Is it for you?</h2>
+        <div class="pb-fit">
+          <div><h3>Yes, if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You have a starter kit in a drawer and don't know what to do next.</li><li>You write software and want to build something you can touch.</li></ul></div>
+          <div><h3>Not really, if</h3><ul><li>You already design your own circuit boards.</li><li>You want deep theory. The book lists four that do that better.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
+        </div>
+        <div class="pb-author">
+          <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
+          <p><b>I'm Peter.</b> I trained as an electrical engineer and I build software. I wrote this the way I'd explain it to a friend who just bought their first Arduino. Want to see how I write before you pay? Read <a href="/blog/electronics-homelab/">my free guide on the blog</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-white" id="reviews" aria-labelledby="rv-title">
+      <div class="wrap">
+        <div class="split-head"><h2 class="display" id="rv-title">Reviews</h2><p class="head-note" id="rv-sum">Written by readers. I check each one for spam before it goes up.</p></div>
+        <ul class="rv-list" id="rv-list"></ul>
+        <p class="rv-none" id="rv-none">No reviews yet. The playbook is new, so yours could be the first.</p>
+        <div class="see-more"><a class="btn-second" href="/playbook/review/">Write a review</a></div>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-faq">
+      <div class="wrap pb-ask">
+        <h2 class="display" id="pb-faq">Questions</h2>
+        <div>
+          <details><summary>What do I get?</summary><p>A 57 page PDF you can read on any device or print on A4, and a zip file with the code for every project.</p></details>
+          <details><summary>What do I need to buy for the projects?</summary><p>An Arduino Uno starter kit covers five of the six. The last one also uses a Raspberry Pi. You need a computer too. The book tells you what to look for, and none of it is included in the price.</p></details>
+          <details><summary>Do I need to know any math or code?</summary><p>You need to multiply and divide. The code for every project is complete and explained, so you can start by copying it and change it from there.</p></details>
+          <details><summary>Do I need an oscilloscope or a function generator?</summary><p>No. All six projects work without them. They're in the book so you know what they do and when they're worth the money.</p></details>
+          <details><summary>How do I get the file?</summary><p>You pay on Whop, a checkout for digital products. The seller there is called Larklaunch, which is one of my products. After you pay, you can read the PDF on Whop or download it.</p></details>
+          <details><summary>When does the price change?</summary><p><!--sale-->It's $4.99 until the end of January 7, 2027 (midnight UTC). From January 8 it's $15.<!--/sale--><!--regular-->The holiday price ended on January 7, 2027. The playbook now costs $15.<!--/regular--></p></details>
+          <details><summary>Something is wrong with my copy. What now?</summary><p>Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> and I'll sort it out.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-charcoal pb-end" aria-labelledby="pb-end-title">
+      <div class="wrap">
+        <h2 class="display" id="pb-end-title">Clear the desk. Start this weekend.</h2>
+        <div class="pb-buy">
+          <!--sale--><p class="pb-price"><b>$4.99</b> <span>holiday price until January 7, then $15</span></p>
+            <div class="pb-clock" data-until="2027-01-08T00:00:00Z" role="timer" aria-label="Time left at the holiday price" hidden>
+              <span><b data-u="d">0</b>days</span><span><b data-u="h">0</b>hours</span><span><b data-u="m">0</b>minutes</span><span><b data-u="s">0</b>seconds</span>
+            </div><!--/sale--><!--regular--><p class="pb-price"><b>$15</b></p><!--/regular-->
+          <a class="btn-primary" href="https://whop.com/checkout/plan_0kAviAB55hA6X" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
+        </div>
+      </div>
+    </section>
+    <section class="section surface-white newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap">
+        <div class="nl-card">
+          <div class="nl-copy">
+            <h2 class="nl-title" id="newsletter-title">One useful email a week.</h2>
+            <p>What I built, what broke, and one thing worth trying at your desk or on your bench. It's free, and you can leave with one click.</p>
+          </div>
+          <form class="nl-form" data-newsletter="playbook" novalidate>
+            <label for="nl-email">Your email</label>
+            <div class="nl-row">
+              <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl-note nl-status">
+              <button class="btn-primary" type="submit">Sign me up</button>
+            </div>
+            <div class="nl-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <p class="nl-note" id="nl-note">Your email is only used for this newsletter.</p>
+            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+          <p>I'm Peter, an electrical engineer who builds software. I make small products and try to have each one do a single job well.</p>
+          <a class="footer-email" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/work/">All projects</a></li>
+            <li><a href="/tools/">Free tools</a></li>
+            <li><a href="/playbook/">Homelab playbook</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="/build-log/">Build log</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Personal</h2>
+          <ul>
+            <li><a href="https://x.com/peteriishak" data-go="x" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" data-go="linkedin" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" data-go="github" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="https://medium.com/@peteriishak" data-go="medium" target="_blank" rel="noopener me">Medium</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>LarkLabs</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@bylarklabs" data-go="youtube" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 Peter Ishak</span>
+        <a class="top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=d4ab92af" defer></script>
+  <script src="/track.js?v=1909e100" defer></script>
+  <script type="module" src="/assets/playbook/playbook.js?v=c475556b"></script>
+</body>
+</html>

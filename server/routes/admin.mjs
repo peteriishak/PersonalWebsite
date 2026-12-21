@@ -1,4 +1,4 @@
-// The private side of /admin/: sign-in, analytics, subscribers and newsletter issues.
+// The private side of /admin/: sign-in, analytics, subscribers, newsletter issues and reviews.
 
 import { report } from "../analytics-report.mjs";
 import {
@@ -49,6 +49,24 @@ const subscribers = async (req, res, rest) => {
   }
   if (req.method === "DELETE") {
     await query("delete from subscribers where id = $1", [id(rest)]);
+    return json(res, 200, { ok: true });
+  }
+  return json(res, 405, { error: "Not allowed." });
+};
+
+const reviews = async (req, res, rest) => {
+  if (req.method === "GET") {
+    // The ones that still need an answer come first
+    return json(res, 200, { reviews: await query("select id, name, rating, body, status, created_at from reviews order by status = 'new' desc, created_at desc limit 1000") });
+  }
+  if (req.method === "PUT") {
+    const status = req.body?.status;
+    if (!["public", "hidden"].includes(status)) throw fail(400, "Choose publish or hide.");
+    const rows = await query("update reviews set status = $2 where id = $1 returning id", [id(rest), status]);
+    return rows.length ? json(res, 200, { ok: true }) : json(res, 404, { error: "That review is gone." });
+  }
+  if (req.method === "DELETE") {
+    await query("delete from reviews where id = $1", [id(rest)]);
     return json(res, 200, { ok: true });
   }
   return json(res, 405, { error: "Not allowed." });
@@ -140,6 +158,7 @@ export default async function handler(req, res, route) {
   if (route === "subscribers.csv" && req.method === "GET") return exportCsv(res);
   const [area, ...rest] = route.split("/");
   if (area === "subscribers") return subscribers(req, res, rest.join("/"));
+  if (area === "reviews") return reviews(req, res, rest.join("/"));
   if (area === "issues") return issues(req, res, rest.join("/"));
   return json(res, 404, { error: "Not found." });
 }

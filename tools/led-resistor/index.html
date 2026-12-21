@@ -30,7 +30,7 @@
   <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
-  <link rel="stylesheet" href="/site.css?v=aba767e0">
+  <link rel="stylesheet" href="/site.css?v=a46cbebd">
   <link rel="stylesheet" href="/assets/tools/tools.css?v=904be39e">
 
   <script>document.documentElement.classList.add("js");</script>
@@ -105,6 +105,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/work/">Work</a>
         <a href="/tools/" class="is-active" aria-current="page">Tools</a>
+        <a href="/playbook/">Playbook</a>
         <a href="/blog/">Blog</a>
         <a href="/picks/">Picks</a>
         <a href="/#about">About</a>
@@ -123,6 +124,7 @@
         <ul class="mobile-links">
           <li><a href="/work/">Work</a></li>
           <li><a href="/tools/" class="is-active" aria-current="page">Tools</a></li>
+          <li><a href="/playbook/">Playbook</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/picks/">Picks</a></li>
           <li><a href="/#about">About</a></li>
@@ -227,8 +229,10 @@
           <ul>
             <li><a href="/work/">All projects</a></li>
             <li><a href="/tools/">Free tools</a></li>
+            <li><a href="/playbook/">Homelab playbook</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/picks/">Picks</a></li>
+            <li><a href="/build-log/">Build log</a></li>
             <li><a href="/#newsletter">Newsletter</a></li>
           </ul>
         </div>
@@ -254,31 +258,6 @@
         </div>
       </div>
 
-      <div class="build-log" id="build-log">
-        <div class="bl-head">
-          <h2>Build log</h2>
-          <p>The big moments, newest first.</p>
-        </div>
-        <ol class="bl-list">
-          <li><time datetime="2026-12">Dec 2026</time><h3>Free tools and a newsletter</h3><p>Ten free tools, a weekly email, and this site moved to my own server.</p></li>
-          <li><time datetime="2026-12">Dec 2026</time><h3>Writing it down</h3><p>The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.</p></li>
-          <li><time datetime="2026-12">Dec 2026</time><h3>A new look for LarkLaunch</h3><p>New brand, new fonts and a calmer sign-in page.</p></li>
-          <li><time datetime="2026-12">Dec 2026</time><h3>SignalBee launches</h3><p>It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week.</p></li>
-        </ol>
-        <details class="bl-more">
-          <summary>Earlier in 2026</summary>
-          <ol class="bl-list">
-            <li><time datetime="2026-12">Dec 2026</time><h3>Roadmapit, redesigned</h3><p>A new identity, a dashboard that starts with a chat, and roadmaps written by Claude.</p></li>
-            <li><time datetime="2026-11">Nov 2026</time><h3>Code in the open</h3><p>Diskwise, PrintForge, LarkAura and this website get public repositories.</p></li>
-            <li><time datetime="2026-11">Nov 2026</time><h3>Onto my own server</h3><p>LarkBeat moves to Postgres on a server I run myself.</p></li>
-            <li><time datetime="2026-10">Oct 2026</time><h3>LarkLaunch 2.0</h3><p>A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you.</p></li>
-            <li><time datetime="2026-10">Oct 2026</time><h3>Three products, one studio</h3><p>LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs.</p></li>
-            <li><time datetime="2026-08">Aug 2026</time><h3>Roadmapit turns social</h3><p>Profiles, stars and forks, so one person's roadmap can start another's.</p></li>
-            <li><time datetime="2026-02">Feb 2026</time><h3>Roadmapit 1.0</h3><p>Describe what you want to learn and get a plan. First commit to 1.0 in two days.</p></li>
-          </ol>
-        </details>
-      </div>
-
       <div class="footer-base">
         <span>© 2026 Peter Ishak</span>
         <a class="top-link" href="#top">Back to top</a>
@@ -286,7 +265,7 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=a8d3f293" defer></script>
+  <script src="/script.js?v=d4ab92af" defer></script>
   <script src="/track.js?v=1909e100" defer></script>
   <script type="module" src="/assets/tools/led-resistor.js?v=1eeee4bd"></script>
 </body>

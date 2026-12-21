@@ -1,0 +1,92 @@
+  <main id="main">
+    <section class="surface-cream pb-top" id="top">
+      <div class="wrap pb-hero">
+        <div class="pb-pitch">
+          <h1 class="display">Build your own electronics lab at home.</h1>
+          <p class="page-lede">The Electronics Homelab Playbook takes you from an empty desk to a working bench and six finished projects. It's written for people who have never wired up a circuit.</p>
+          <div class="pb-buy">
+            {{price}}
+            <a class="btn-primary" href="{{buy}}" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
+            <p class="pb-small">{{pages}} page PDF and the code for every project. Pay once on Whop, plus tax where it applies.</p>
+          </div>
+        </div>
+        <img class="pb-cover" src="/assets/playbook/cover.webp" width="900" height="1274" alt="Cover of The Electronics Homelab Playbook by Peter Ishak" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section surface-white" aria-labelledby="pb-why">
+      <div class="wrap">
+        <h2 class="statement" id="pb-why">The kit is easy to buy. Knowing what to do with it is the hard part.</h2>
+        <ul class="pb-three">
+          <li><h3>“What do I buy first?”</h3><p>Three stages, each with a checklist. You start with a kit and a multimeter, and you move up when a project needs it. The oscilloscope can wait.</p></li>
+          <li><h3>“Where do I put it all?”</h3><p>Three lab sizes, from a box under the bed to a full corner. A plan for the weekend tells you what to do on Saturday morning and what to test on Sunday.</p></li>
+          <li><h3>“Why doesn't it work?”</h3><p>Every project says what to check when nothing happens. One chapter teaches you to find a fault step by step, with a meter instead of guesses.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-look">
+      <div class="wrap">
+        <div class="split-head"><h2 class="display" id="pb-look">Look inside</h2><p class="head-note">Real pages from the book. Open one to read it.</p></div>
+        <ul class="pb-pages">
+{{previews}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section surface-white" aria-labelledby="pb-in">
+      <div class="wrap">
+        <h2 class="display" id="pb-in">What's in it</h2>
+        <dl class="pb-parts">
+          <div><dt>Plan it</dt><dd>Pick a spot and a size. Set up the desk, power, light, clean air and storage in one weekend. Know what to buy now and what can wait.</dd></div>
+          <div><dt>Learn the basics</dt><dd>Voltage, current and resistance in one sitting. Then the parts: resistors, capacitors, diodes, LEDs, transistors, MOSFETs, regulators, and five chips worth knowing.</dd></div>
+          <div><dt>Know your tools</dt><dd>Multimeter, Arduino, Raspberry Pi 5, bench supply, oscilloscope, function generator, soldering iron, mini grinder and hand tools. What each one is for, and the mistake everybody makes with it.</dd></div>
+          <div><dt>Build things</dt><dd>A blinking light, a button, a night light, a dimmer, a thermometer, and a web page that shows the temperature of your room. Each has a wiring picture and the full code.</dd></div>
+          <div><dt>Keep going</dt><dd>Finding faults, staying safe, looking after the lab, a plan for your first month, four books to read next, and pages you'll want open on the bench.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-fit">
+      <div class="wrap">
+        <h2 class="display" id="pb-fit">Is it for you?</h2>
+        <div class="pb-fit">
+          <div><h3>Yes, if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You have a starter kit in a drawer and don't know what to do next.</li><li>You write software and want to build something you can touch.</li></ul></div>
+          <div><h3>Not really, if</h3><ul><li>You already design your own circuit boards.</li><li>You want deep theory. The book lists four that do that better.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
+        </div>
+        <div class="pb-author">
+          <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
+          <p><b>I'm Peter.</b> I trained as an electrical engineer and I build software. I wrote this the way I'd explain it to a friend who just bought their first Arduino. Want to see how I write before you pay? Read <a href="/blog/electronics-homelab/">my free guide on the blog</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-white" id="reviews" aria-labelledby="rv-title">
+      <div class="wrap">
+        <div class="split-head"><h2 class="display" id="rv-title">Reviews</h2><p class="head-note" id="rv-sum">Written by readers. I check each one for spam before it goes up.</p></div>
+        <ul class="rv-list" id="rv-list"></ul>
+        <p class="rv-none" id="rv-none">No reviews yet. The playbook is new, so yours could be the first.</p>
+        <div class="see-more"><a class="btn-second" href="/playbook/review/">Write a review</a></div>
+      </div>
+    </section>
+
+    <section class="section surface-cream" aria-labelledby="pb-faq">
+      <div class="wrap pb-ask">
+        <h2 class="display" id="pb-faq">Questions</h2>
+        <div>
+{{faq}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-charcoal pb-end" aria-labelledby="pb-end-title">
+      <div class="wrap">
+        <h2 class="display" id="pb-end-title">Clear the desk. Start this weekend.</h2>
+        <div class="pb-buy">
+          {{price}}
+          <a class="btn-primary" href="{{buy}}" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
+        </div>
+      </div>
+    </section>
+{{newsletter}}
+  </main>
