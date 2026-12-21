@@ -1,0 +1,20 @@
+    <section class="section surface-white newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap">
+        <div class="nl-card">
+          <div class="nl-copy">
+            <h2 class="nl-title" id="newsletter-title">One useful email a week.</h2>
+            <p>What I built, what broke, and one thing worth trying at your desk or on your bench. It's free, and you can leave with one click.</p>
+          </div>
+          <form class="nl-form" data-newsletter="{{source}}" novalidate>
+            <label for="nl-email">Your email</label>
+            <div class="nl-row">
+              <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl-note nl-status">
+              <button class="btn-primary" type="submit">Sign me up</button>
+            </div>
+            <div class="nl-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <p class="nl-note" id="nl-note">Your email is only used for this newsletter.</p>
+            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>

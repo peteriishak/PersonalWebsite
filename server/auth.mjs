@@ -1,30 +1,30 @@
-// Sign-in for /analytics. One password, kept in the ANALYTICS_PASSWORD environment variable and
+// Sign-in for /admin/. One password, kept in the ADMIN_PASSWORD environment variable and
 // never in this repository, which is public. A signed cookie keeps the browser signed in.
 
 import { createHash, createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 
-const COOKIE = "analytics_session";
+const COOKIE = "admin_session";
 const DAYS = 30;
 
 const sha = (s) => createHash("sha256").update(String(s)).digest();
 const same = (a, b) => timingSafeEqual(sha(a), sha(b));
 
-export const passwordIsSet = () => Boolean(process.env.ANALYTICS_PASSWORD);
+export const passwordIsSet = () => Boolean(process.env.ADMIN_PASSWORD);
 export const checkPassword = (given) =>
-  passwordIsSet() && typeof given === "string" && same(given, process.env.ANALYTICS_PASSWORD);
+  passwordIsSet() && typeof given === "string" && same(given, process.env.ADMIN_PASSWORD);
 
 // Changing the password or the PostHog key signs every browser out.
 let cached;
 const key = () => {
-  const secret = `${process.env.ANALYTICS_PASSWORD}\n${process.env.POSTHOG_API_KEY || ""}`;
-  if (cached?.secret !== secret) cached = { secret, key: scryptSync(secret, "peterishak.dev/analytics", 32) };
+  const secret = `${process.env.ADMIN_PASSWORD}\n${process.env.POSTHOG_API_KEY || ""}`;
+  if (cached?.secret !== secret) cached = { secret, key: scryptSync(secret, "peterishak.dev/admin", 32) };
   return cached.key;
 };
 const sign = (expires) => createHmac("sha256", key()).update(String(expires)).digest("base64url");
 
 const cookie = (value, maxAge) =>
-  `${COOKIE}=${value}; Path=/api/analytics; Max-Age=${maxAge}; HttpOnly; SameSite=Strict${
-    process.env.VERCEL_ENV ? "; Secure" : ""
+  `${COOKIE}=${value}; Path=/api/admin; Max-Age=${maxAge}; HttpOnly; SameSite=Strict${
+    process.env.SITE_ENV === "production" ? "; Secure" : ""
   }`;
 
 export const newSessionCookie = () => {

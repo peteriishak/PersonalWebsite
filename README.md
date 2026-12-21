@@ -5,60 +5,76 @@ developer, digital product designer and electrical engineer, building
 [LarkLaunch](https://larklaunch.com), [LarkBeat](https://larkbeat.com), [LarkVeo](https://larkveo.com) and
 [Roadmapit](https://roadmapit.xyz).
 
-The pages are plain HTML, CSS and JavaScript, with no framework and no build step. Three small serverless functions
-in `api/` count link clicks and serve the private analytics page.
+The pages are plain HTML, CSS and JavaScript with no framework. A small Node server serves them, counts link clicks,
+checks links for the link preview tool, keeps the newsletter list in Postgres and runs the private admin panel.
+Its only dependency is `pg`.
 
 ## Pages
 
 | Page | File | What it is |
 | :--- | :--- | :--- |
-| Home | `index.html` | Expertise, selected work, about, experience, the journey timeline, latest writing, three picks for today and contact |
-| Blog | `blog/index.html` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
-| Blog posts | `blog/<slug>/index.html` | One page per post |
-| Picks | `picks/index.html` | Software, hardware and books I use or recommend, with category filters and search |
-| Me | `me/index.html` | Every link in one place, for social bios: products, open source, writing and profiles |
-| Analytics | `analytics/index.html` | Private dashboard of link clicks, behind a password |
-| Pick share pages | `picks/<slug>/index.html` | One small page per pick so each can be shared with its own preview card (generated) |
+| Home | `index.html` | Selected work, free tools, about, latest writing, three picks for today, newsletter and contact |
+| Work | `work/index.html` | Every product and open source app (generated) |
+| Tools | `tools/index.html`, `tools/<slug>/` | Ten free tools for electronics and for the browser (generated) |
+| Blog | `blog/index.html`, `blog/<slug>/` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
+| Picks | `picks/index.html` | Software, hardware and books, with filters and search. `picks/<slug>/` are generated share pages |
+| Me | `me/index.html` | Every link in one place, for social bios |
+| Admin | `admin/index.html` | Private: analytics, subscribers and newsletter issues |
 
 ## Project structure
 
 ```text
 .
-├── index.html            Home page
-├── styles.css            All styles
-├── script.js             Navigation, picks filter and search, today's picks, share links, blog helpers
-├── blog/                 Blog index, posts (blog/<slug>/) and the RSS feed
-├── picks/                Picks page, plus generated share pages (picks/<slug>/)
-├── me/                   Links page and its styles (me.css)
-├── analytics/            Private click dashboard
-├── track.js              Click tracking, loaded on every page
-├── api/                  Vercel functions: go (redirects), click, analytics
-├── server/               Code the functions share: link list, PostHog events, sign-in
-├── assets/
-│   ├── art/              Artwork and hero images
-│   ├── blog/             Photos used in posts, one folder per post
-│   ├── fonts/            Self-hosted web fonts (woff2)
-│   ├── me/               Photo and product icons for the links page
-│   ├── og/               Generated link-preview cards (1200 x 630 PNG)
-│   └── work/             Project screenshots
-├── tools/og/build.mjs    Generator for the preview cards and share pages
-├── tools/dev.mjs         Local server
-├── robots.txt            Crawl rules
-├── sitemap.xml           Sitemap index
-├── pages-sitemap.xml     Page sitemap
-├── vercel.json           Hosting config: build, headers, redirects, PostHog proxy
-├── Dockerfile            Previous nginx image (kept for rollback)
-└── nginx.conf            Previous nginx configuration (kept for rollback)
+├── index.html, blog/, picks/, me/, newsletter/, 404.html    Pages written by hand
+├── work/, tools/, picks/<slug>/    Generated pages: don't edit these
+├── styles.css, site.css            Styles
+├── script.js, track.js             Page behavior and click tracking
+├── admin/                          The admin panel
+├── partials/                       Header, footer, newsletter box, and each tool's form
+├── scripts/build.mjs               Fills in the partials and writes the generated pages
+├── scripts/site-data.mjs           Projects, tools and the build log
+├── scripts/og/build.mjs            Preview cards (1200 x 630) and pick share pages
+├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
+├── assets/tools/                   One script per tool, plus shared styles and helpers
+├── assets/vendor/                  pdf-lib, pdf.js and qrcode-generator, with their licenses
+├── test/                           Server tests
+└── Dockerfile
 ```
 
 ## Running locally
 
-Needs Node 22 or newer, and nothing to install:
+Needs Node 22 or newer:
 
 ```bash
+npm install
 npm run dev
-# http://localhost:5173, with the functions in api/ running too
+# http://localhost:5173
+npm test
 ```
+
+Without a database everything works except newsletter sign-ups and the subscriber pages. Settings go in `.env.local`
+(never committed) or, on the server, in Coolify:
+
+| Variable | What it does |
+| :--- | :--- |
+| `DATABASE_URL` | Postgres for the newsletter |
+| `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
+| `ADMIN_PASSWORD` | Password for `/admin/` |
+| `POSTHOG_API_KEY` | Personal API key with Query Read access, for the analytics tab |
+| `SITE_ENV` | `production` on the live site. Click tracking only reports there |
+| `RESEND_API_KEY`, `NEWSLETTER_FROM` | Turn on newsletter sending. Until both are set, issues can only be saved as drafts |
+| `NEWSLETTER_REPLY_TO` | Optional reply address |
+
+The newsletter test needs an empty throwaway Postgres in `TEST_DATABASE_URL` and is skipped without one.
+
+## Changing the site
+
+After changing a partial, `scripts/site-data.mjs`, a tool or any style or script, run `npm run build` and commit the
+result. It also updates the `?v=` on every file so browsers fetch the new one. To add a project, a tool or a build log
+entry, add it to `scripts/site-data.mjs`. A new tool also needs `partials/tools/<slug>.html`, `assets/tools/<slug>.js`
+and a drawing in `scripts/icons.mjs`. Then run `npm run og` and `npm run build`.
+
+The build log in the footer lists only the biggest launches and redesigns, newest first.
 
 ## Link tracking
 
@@ -78,10 +94,7 @@ To post a tracked link somewhere else, name the place with `from`: `https://pete
 To add a link, add it to `server/links.mjs` and put its `data-go` on the `<a>`. Links without one still open and are
 still counted, but get no UTM tags. That is deliberate for Amazon affiliate links, which must stay unchanged.
 
-`/analytics/` shows the results. It needs two environment variables in Vercel (or in `.env.local` when running locally):
-
-- `ANALYTICS_PASSWORD`: the password for the page.
-- `POSTHOG_API_KEY`: a PostHog personal API key with Query Read access to the PersonalWebsite project.
+The Analytics tab in `/admin/` shows the results.
 
 ## Editing picks
 
@@ -89,10 +102,10 @@ still counted, but get no UTM tags. That is deliberate for Amazon affiliate link
 the preview cards and share pages and commit the output:
 
 ```bash
-npm run og
+npm run og && npm run build
 ```
 
-The generator has no npm dependencies. It renders each card with a headless Chromium: set `OG_CHROME` to a Chrome or
+The generator renders each card with a headless Chromium: set `OG_CHROME` to a Chrome or
 Chromium binary, or it falls back to Playwright's cached headless shell, then `chromium` or `google-chrome` on the
 `PATH`. Don't edit files under `assets/og/` or `picks/<slug>/` by hand; they are overwritten on every run.
 
@@ -105,42 +118,31 @@ visitors to the right spot on the Picks page.
 1. Copy `blog/electronics-homelab/` to `blog/<new-slug>/` and replace the content. Keep the
    `<h1>`, the `og:description` meta tag and the SVG in `figure.post-art`: the preview-card generator
    reads them.
-2. Add the post to `blog/index.html` (newest first), to `blog/rss.xml`, and to `pages-sitemap.xml`.
-3. Point the Writing card on the home page at the newest post.
-4. Run `npm run og` to render the post's preview card, and commit the output.
-
-## Journey timeline
-
-The Journey section on the home page lists only the biggest launches, rebuilds and redesigns, taken
-from the commit history of each product. Add an entry when something big ships; leave small fixes
-out. An entry in the same month as the one before it gets the `is-cont` class, which hides the
-repeated date, and the newest entry is the one marked `is-now`.
+2. Add the post to `blog/index.html` (newest first), to `blog/rss.xml`, and to the list of addresses in
+   `scripts/build.mjs`.
+3. Point the blog card on the home page at the newest post.
+4. Run `npm run og` to render the post's preview card, then `npm run build`, and commit the output.
 
 ## SEO files
 
-`sitemap.xml` is an index that points to `pages-sitemap.xml`, and `robots.txt` names only the index. When a page's
-content changes, update its `<lastmod>` in `pages-sitemap.xml` and in the index.
+`sitemap.xml` is an index that points to `pages-sitemap.xml`, and `robots.txt` names only the index. `npm run build`
+writes `pages-sitemap.xml`. When a page's content changes, name it so its date moves:
+
+```bash
+TOUCHED=/blog/,/work/ npm run build
+```
 
 ## Deployment
 
-The site is hosted on Vercel and deploys on every push to `main`. `vercel.json` copies only the files the site
-serves into `dist/`, so nothing else in the repository is public. It also sets the security and cache headers,
-redirects folder URLs to their trailing-slash form, and proxies `/ingest` to PostHog so privacy-respecting
-analytics aren't dropped by ad blockers.
-
-Until 2026-12-09 the site ran as an nginx container (`Dockerfile`, `nginx.conf`). Those files are kept for now and
-can still build and run the site:
-
-```bash
-docker build -t peterishak-dev .
-docker run --rm -p 8080:80 peterishak-dev
-# http://localhost:8080
-```
+The site runs in Docker on my own server. Coolify builds the `Dockerfile` on every push to `main` and swaps containers
+once `/healthz` answers. Only the files named in `.dockerignore` reach the image, and the server refuses to serve
+anything outside its list of public files. The server adds the tables it needs when it starts, compresses text files,
+sets the security headers and forwards `/ingest` to PostHog.
 
 ## Fonts
 
-Self-hosted under the SIL Open Font License 1.1: [Geist](https://github.com/vercel/geist-font),
-[IBM Plex Mono](https://github.com/IBM/plex) and [Silkscreen](https://fonts.google.com/specimen/Silkscreen).
+Self-hosted under the SIL Open Font License 1.1: [Geist](https://github.com/vercel/geist-font) and
+[IBM Plex Mono](https://github.com/IBM/plex).
 
 ## License
 

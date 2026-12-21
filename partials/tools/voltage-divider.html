@@ -1,0 +1,26 @@
+      <div class="tool tool-split">
+        <form class="tool-in" id="form">
+          <div class="field"><label for="vin">Input voltage</label><div class="unit"><input type="number" id="vin" value="5" min="0" step="any" inputmode="decimal"><span>V</span></div></div>
+          <div class="pair">
+            <div class="field"><label for="r1">Top resistor (R1)</label><input type="text" id="r1" value="10k" autocomplete="off" spellcheck="false"></div>
+            <div class="field"><label for="r2">Bottom resistor (R2)</label><input type="text" id="r2" value="20k" autocomplete="off" spellcheck="false"></div>
+          </div>
+          <div class="field">
+            <label for="load">Load on the output (optional)</label>
+            <input type="text" id="load" placeholder="Leave empty for none" autocomplete="off" spellcheck="false">
+            <p class="hint">The resistance of whatever you connect. An Arduino input is so high you can ignore it.</p>
+          </div>
+          <div class="field">
+            <label for="want">Need a certain voltage? Find a pair for it</label>
+            <div class="unit"><input type="number" id="want" value="3.3" min="0" step="any" inputmode="decimal"><span>V</span></div>
+          </div>
+          <table class="pairs"><thead><tr><th>R1</th><th>R2</th><th>Gives</th><th><span class="visually-hidden">Use</span></th></tr></thead><tbody id="pairs"></tbody></table>
+        </form>
+        <div class="tool-out">
+          <div class="figure" id="draw"></div>
+          <p class="answer-label">Output voltage</p>
+          <p class="big" id="value" aria-live="polite"></p>
+          <p class="warn" id="warn" role="status"></p>
+          <dl class="rows" id="rows"></dl>
+        </div>
+      </div>

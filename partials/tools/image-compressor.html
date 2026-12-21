@@ -1,0 +1,38 @@
+      <div class="tool">
+        <div class="tool-in" id="start">
+          <label class="drop" id="drop">
+            <input type="file" accept="image/*" multiple>
+            <b>Drop images here</b>
+            <span>or click to choose. They stay on your device.</span>
+          </label>
+          <p class="tool-error" id="error" role="alert"></p>
+        </div>
+        <div class="tool-split" id="work" hidden>
+          <div class="tool-in">
+            <div class="field">
+              <span class="field-label" id="type-label">Save as</span>
+              <div class="seg" id="type" role="group" aria-labelledby="type-label">
+                <button type="button" data-value="image/webp" aria-pressed="true">WebP</button>
+                <button type="button" data-value="image/jpeg" aria-pressed="false">JPG</button>
+                <button type="button" data-value="image/png" aria-pressed="false">PNG</button>
+              </div>
+            </div>
+            <div class="field" id="quality-field">
+              <label for="quality">Quality: <output id="quality-out">80</output></label>
+              <input type="range" id="quality" min="20" max="100" value="80">
+            </div>
+            <div class="field">
+              <label for="width">Longest side</label>
+              <select id="width"><option value="0">Keep the original size</option><option value="2560">2560 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option><option value="400">400 px</option></select>
+            </div>
+            <ul class="ic-list" id="list" style="margin-top:24px"></ul>
+            <div class="tool-actions"><button class="btn-primary" type="button" id="save-all">Save all</button><button class="btn-second" type="button" id="clear">Start over</button></div>
+          </div>
+          <div class="tool-out">
+            <div class="ic-compare" id="compare"><img class="ic-after" id="after" alt="After"><img class="ic-before" id="before" alt="Before"><i class="ic-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+            <div class="ic-tags"><span id="tag-before"></span><span id="tag-after"></span></div>
+            <p class="big" id="saved" aria-live="polite"></p>
+            <p class="answer-note" id="note"></p>
+          </div>
+        </div>
+      </div>

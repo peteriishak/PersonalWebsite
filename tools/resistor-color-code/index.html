@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resistor Color Code Calculator (4, 5 and 6 Band) | Peter Ishak</title>
+  <meta name="description" content="Free resistor color code calculator for 4, 5 and 6 band resistors. Click the bands to read the value, or type a value to see its colors.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F1E7D8">
+  <link rel="canonical" href="https://peterishak.dev/tools/resistor-color-code/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/tools/resistor-color-code/">
+  <meta property="og:title" content="Resistor Color Code Calculator (4, 5 and 6 Band)">
+  <meta property="og:description" content="Free resistor color code calculator for 4, 5 and 6 band resistors. Click the bands to read the value, or type a value to see its colors.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/tools/resistor-color-code.png?v=6a29d13d">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Resistor color code, a free tool by Peter Ishak">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="Resistor Color Code Calculator (4, 5 and 6 Band)">
+  <meta name="twitter:description" content="Free resistor color code calculator for 4, 5 and 6 band resistors. Click the bands to read the value, or type a value to see its colors.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/tools/resistor-color-code.png?v=6a29d13d">
+  <meta name="twitter:image:alt" content="Resistor color code, a free tool by Peter Ishak">
+
+  <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
+  <link rel="stylesheet" href="/site.css?v=aba767e0">
+  <link rel="stylesheet" href="/assets/tools/tools.css?v=904be39e">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Resistor Color Code Calculator (4, 5 and 6 Band)",
+    "url": "https://peterishak.dev/tools/resistor-color-code/",
+    "description": "Free resistor color code calculator for 4, 5 and 6 band resistors. Click the bands to read the value, or type a value to see its colors.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Peter Ishak",
+      "url": "https://peterishak.dev/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Peter Ishak",
+          "item": "https://peterishak.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://peterishak.dev/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Resistor color code",
+          "item": "https://peterishak.dev/tools/resistor-color-code/"
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/work/">Work</a>
+        <a href="/tools/" class="is-active" aria-current="page">Tools</a>
+        <a href="/blog/">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="/#newsletter">Newsletter</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/tools/" class="is-active" aria-current="page">Tools</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="/#newsletter">Newsletter</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="surface-cream tool-page">
+    <div class="wrap tool-top" id="top">
+      <a class="tool-back" href="/tools/">All tools</a>
+      <h1>Resistor color code</h1>
+      <p>Pick the bands, read the value. Or type a value and see the bands.</p>
+    </div>
+    <div class="wrap">
+      <div class="tool tool-stack">
+        <div class="tool-in">
+          <div class="rc-draw figure" id="draw"></div>
+          <div class="rc-top">
+            <div>
+              <p class="answer-label">This resistor is</p>
+              <p class="big" id="value" aria-live="polite"></p>
+              <p class="answer-note" id="range"></p>
+            </div>
+            <div class="field">
+              <label for="typed">Or type a value</label>
+              <input type="text" id="typed" placeholder="4.7k" autocomplete="off" spellcheck="false" aria-describedby="typed-note">
+              <p class="hint" id="typed-note">Try 220, 4k7 or 1M</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="seg" id="count" role="group" aria-label="Number of bands">
+            <button type="button" data-value="4" aria-pressed="true">4 bands</button>
+            <button type="button" data-value="5" aria-pressed="false">5 bands</button>
+            <button type="button" data-value="6" aria-pressed="false">6 bands</button>
+          </div>
+          <form class="rc-bands" id="bands"></form>
+        </div>
+      </div>
+      <noscript><p class="tool-error">This tool needs JavaScript turned on.</p></noscript>
+    </div>
+    <div class="wrap tool-help">
+      <section><h2>How to read the bands</h2><p>Hold the resistor so the tolerance band, usually gold or silver, is on the right. Read from the left. On a 4 band resistor the first two bands are digits and the third is the multiplier. On 5 and 6 band resistors the first three are digits.</p></section>
+      <section><h2>What tolerance means</h2><p>A 220 Ω resistor with a gold band can really be anywhere from 209 Ω to 231 Ω. For LEDs and most hobby circuits that is fine.</p></section>
+      <section><h2>Not sure about a color?</h2><p>Brown, red and orange are easy to mix up on small parts. Measure it with a multimeter before you solder it in.</p></section>
+    </div>
+    <div class="wrap tl-group">
+      <h2>More free tools</h2>
+      <ul class="tl-grid">
+        <li class="tl-card"><a href="/tools/led-resistor/"><span class="tl-art"><svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="af" d="M62 58V38a18 18 0 0 1 36 0v20z"/><path d="M56 58h48M72 58v28M88 58v20"/><path class="a" d="M112 26l10-8M116 38h13M48 26l-10-8M44 38H31M80 12V4"/></svg></span><h3>LED resistor</h3><p>Find the right resistor so your LED lights up and stays alive.</p></a></li>
+        <li class="tl-card"><a href="/tools/ohms-law/"><span class="tl-art"><svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M80 14 130 82H30z"/><path d="M50 55h60M80 55v27"/><g stroke="none" fill="currentColor" font-family="Geist,sans-serif" font-size="17" text-anchor="middle"><text x="80" y="46" class="at">V</text><text x="62" y="75">I</text><text x="98" y="75">R</text></g></svg></span><h3>Ohm's law</h3><p>Fill in any two of volts, amps, ohms and watts. Get the other two.</p></a></li>
+        <li class="tl-card"><a href="/tools/voltage-divider/"><span class="tl-art"><svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M70 6v10M70 80v10M58 90h24M70 44v8"/><rect x="61" y="16" width="18" height="28" rx="3"/><rect class="af" x="61" y="52" width="18" height="28" rx="3"/><path class="a" d="M70 48h42"/><circle class="a" cx="117" cy="48" r="5"/></svg></span><h3>Voltage divider</h3><p>Turn 5 V into 3.3 V with two resistors, and see what a load does to it.</p></a></li>
+      </ul>
+    </div>
+    <section class="section surface-white newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap">
+        <div class="nl-card">
+          <div class="nl-copy">
+            <h2 class="nl-title" id="newsletter-title">One useful email a week.</h2>
+            <p>What I built, what broke, and one thing worth trying at your desk or on your bench. It's free, and you can leave with one click.</p>
+          </div>
+          <form class="nl-form" data-newsletter="tools-resistor-color-code" novalidate>
+            <label for="nl-email">Your email</label>
+            <div class="nl-row">
+              <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl-note nl-status">
+              <button class="btn-primary" type="submit">Sign me up</button>
+            </div>
+            <div class="nl-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <p class="nl-note" id="nl-note">Your email is only used for this newsletter.</p>
+            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+          <p>I'm Peter, an electrical engineer who builds software. I make small products and try to have each one do a single job well.</p>
+          <a class="footer-email" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/work/">All projects</a></li>
+            <li><a href="/tools/">Free tools</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Personal</h2>
+          <ul>
+            <li><a href="https://x.com/peteriishak" data-go="x" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" data-go="linkedin" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" data-go="github" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="https://medium.com/@peteriishak" data-go="medium" target="_blank" rel="noopener me">Medium</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>LarkLabs</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@bylarklabs" data-go="youtube" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="build-log" id="build-log">
+        <div class="bl-head">
+          <h2>Build log</h2>
+          <p>The big moments, newest first.</p>
+        </div>
+        <ol class="bl-list">
+          <li><time datetime="2026-12">Dec 2026</time><h3>Free tools and a newsletter</h3><p>Ten free tools, a weekly email, and this site moved to my own server.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>Writing it down</h3><p>The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>A new look for LarkLaunch</h3><p>New brand, new fonts and a calmer sign-in page.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>SignalBee launches</h3><p>It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week.</p></li>
+        </ol>
+        <details class="bl-more">
+          <summary>Earlier in 2026</summary>
+          <ol class="bl-list">
+            <li><time datetime="2026-12">Dec 2026</time><h3>Roadmapit, redesigned</h3><p>A new identity, a dashboard that starts with a chat, and roadmaps written by Claude.</p></li>
+            <li><time datetime="2026-11">Nov 2026</time><h3>Code in the open</h3><p>Diskwise, PrintForge, LarkAura and this website get public repositories.</p></li>
+            <li><time datetime="2026-11">Nov 2026</time><h3>Onto my own server</h3><p>LarkBeat moves to Postgres on a server I run myself.</p></li>
+            <li><time datetime="2026-10">Oct 2026</time><h3>LarkLaunch 2.0</h3><p>A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you.</p></li>
+            <li><time datetime="2026-10">Oct 2026</time><h3>Three products, one studio</h3><p>LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs.</p></li>
+            <li><time datetime="2026-08">Aug 2026</time><h3>Roadmapit turns social</h3><p>Profiles, stars and forks, so one person's roadmap can start another's.</p></li>
+            <li><time datetime="2026-02">Feb 2026</time><h3>Roadmapit 1.0</h3><p>Describe what you want to learn and get a plan. First commit to 1.0 in two days.</p></li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 Peter Ishak</span>
+        <a class="top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=a8d3f293" defer></script>
+  <script src="/track.js?v=1909e100" defer></script>
+  <script type="module" src="/assets/tools/resistor-color-code.js?v=7a2d1afb"></script>
+</body>
+</html>

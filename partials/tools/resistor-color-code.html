@@ -1,0 +1,25 @@
+      <div class="tool tool-stack">
+        <div class="tool-in">
+          <div class="rc-draw figure" id="draw"></div>
+          <div class="rc-top">
+            <div>
+              <p class="answer-label">This resistor is</p>
+              <p class="big" id="value" aria-live="polite"></p>
+              <p class="answer-note" id="range"></p>
+            </div>
+            <div class="field">
+              <label for="typed">Or type a value</label>
+              <input type="text" id="typed" placeholder="4.7k" autocomplete="off" spellcheck="false" aria-describedby="typed-note">
+              <p class="hint" id="typed-note">Try 220, 4k7 or 1M</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="seg" id="count" role="group" aria-label="Number of bands">
+            <button type="button" data-value="4" aria-pressed="true">4 bands</button>
+            <button type="button" data-value="5" aria-pressed="false">5 bands</button>
+            <button type="button" data-value="6" aria-pressed="false">6 bands</button>
+          </div>
+          <form class="rc-bands" id="bands"></form>
+        </div>
+      </div>

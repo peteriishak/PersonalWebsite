@@ -9,7 +9,7 @@ const TOKEN = "phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK";
 // Only the live site reports. Setting POSTHOG_CAPTURE_HOST sends events elsewhere, for testing.
 const captureHost = () =>
   process.env.POSTHOG_CAPTURE_HOST ||
-  (process.env.VERCEL_ENV === "production" ? "https://us.i.posthog.com" : "");
+  (process.env.SITE_ENV === "production" ? "https://us.i.posthog.com" : "");
 
 const BOT =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|embedly|curl|wget|python|axios|node-fetch|go-http|headless|lighthouse|monitor|scan/i;
@@ -74,34 +74,21 @@ const send = async (event) => {
   }
 };
 
-/** Vercel finishes work passed to waitUntil after the response, so visitors never wait for it. */
-const afterResponse = (promise) => {
-  const ctx = globalThis[Symbol.for("@vercel/request-context")]?.get?.();
-  if (ctx?.waitUntil) {
-    ctx.waitUntil(promise);
-    return Promise.resolve();
-  }
-  return promise;
-};
-
 export const recordClick = (req, click) => {
-  if (isBot(req)) return Promise.resolve();
+  if (isBot(req)) return;
   const who = visitor(req);
-  return afterResponse(
-    send({
+  send({
       api_key: TOKEN,
       event: "link_click",
       distinct_id: who.id || randomUUID(),
       timestamp: new Date().toISOString(),
       properties: {
         ...click,
-        country: header(req, "x-vercel-ip-country") || null,
         device: device(header(req, "user-agent")),
         ...(who.session ? { $session_id: who.session } : {}),
         $process_person_profile: false,
         $geoip_disable: true,
         $ip: null,
       },
-    })
-  );
+  });
 };

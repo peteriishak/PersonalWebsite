@@ -1,0 +1,16 @@
+      <div class="tool tool-split">
+        <form class="tool-in" id="form">
+          <div class="field"><label for="v">Voltage</label><div class="unit"><input type="number" id="v" value="5" min="0" step="any" inputmode="decimal"><select aria-label="Voltage unit"><option value="0.001">mV</option><option value="1" selected>V</option><option value="1000">kV</option></select></div></div>
+          <div class="field"><label for="i">Current</label><div class="unit"><input type="number" id="i" min="0" step="any" inputmode="decimal"><select aria-label="Current unit"><option value="0.000001">µA</option><option value="0.001" selected>mA</option><option value="1">A</option></select></div></div>
+          <div class="field"><label for="r">Resistance</label><div class="unit"><input type="number" id="r" value="220" min="0" step="any" inputmode="decimal"><select aria-label="Resistance unit"><option value="1" selected>Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></div></div>
+          <div class="field"><label for="p">Power</label><div class="unit"><input type="number" id="p" min="0" step="any" inputmode="decimal"><select aria-label="Power unit"><option value="0.001">mW</option><option value="1" selected>W</option><option value="1000">kW</option></select></div></div>
+          <p class="hint" id="hint">The two boxes you typed in last are used. The other two are worked out for you.</p>
+          <div class="tool-actions"><button class="btn-second" type="button" id="clear">Clear</button></div>
+        </form>
+        <div class="tool-out">
+          <div class="figure" id="draw"></div>
+          <dl class="rows" id="rows" aria-live="polite"></dl>
+          <p class="answer-note" id="working"></p>
+          <p class="warn" id="warn" role="status"></p>
+        </div>
+      </div>

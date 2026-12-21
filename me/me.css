@@ -159,7 +159,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: #fff;
+  background: #fbf5eb;
 }
 
 .me-links li + li {

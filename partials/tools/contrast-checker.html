@@ -1,0 +1,14 @@
+      <div class="tool tool-split">
+        <form class="tool-in" id="form">
+          <div class="field"><label for="fg">Text color</label><div class="color"><input type="color" id="fg-pick" aria-label="Pick the text color"><input type="text" id="fg" value="#8A6A4F" spellcheck="false" autocomplete="off"></div></div>
+          <div class="field"><label for="bg">Background color</label><div class="color"><input type="color" id="bg-pick" aria-label="Pick the background color"><input type="text" id="bg" value="#F1E7D8" spellcheck="false" autocomplete="off"></div></div>
+          <div class="tool-actions"><button class="btn-second" type="button" id="swap">Swap colors</button></div>
+          <dl class="rows" id="rows"></dl>
+        </form>
+        <div class="tool-out">
+          <div class="cc-sample" id="sample"><h2>Can you read this easily?</h2><p>This is normal text at the size most websites use. If you have to lean in, your readers will too.</p><span>A button</span></div>
+          <div class="cc-score"><p class="big" id="value" aria-live="polite"></p><p id="verdict"></p></div>
+          <div class="fix" id="fix" hidden><i></i><p id="fix-text"></p><button class="btn-second" type="button" id="use">Use it</button></div>
+          <p class="tool-error" id="error" role="alert"></p>
+        </div>
+      </div>

@@ -1,9 +1,17 @@
 {
   "name": "peter-ishak-personal-site",
-  "description": "Source of peterishak.dev, a static personal website (HTML, CSS, JavaScript).",
+  "description": "Source of peterishak.dev, a personal website (HTML, CSS, JavaScript and a small Node server).",
   "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "node tools/dev.mjs",
-    "og": "node tools/og/build.mjs"
+    "dev": "node --watch server/index.mjs",
+    "start": "node server/index.mjs",
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/og/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }

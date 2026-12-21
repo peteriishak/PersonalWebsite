@@ -2,22 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://peterishak.dev/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://peterishak.dev/picks/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://peterishak.dev/work/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/resistor-color-code/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/led-resistor/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/ohms-law/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/voltage-divider/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/555-timer/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/pdf-toolkit/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/link-preview/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/image-compressor/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/qr-code/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/tools/contrast-checker/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://peterishak.dev/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://peterishak.dev/blog/electronics-homelab/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://peterishak.dev/picks/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://peterishak.dev/me/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,23 @@
+      <div class="tool tool-split">
+        <form class="tool-in" id="form">
+          <div class="field"><label for="r1">R1</label><div class="unit"><input type="number" id="r1" value="10" min="0" step="any" inputmode="decimal"><select aria-label="R1 unit"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div></div>
+          <div class="field"><label for="r2">R2</label><div class="unit"><input type="number" id="r2" value="68" min="0" step="any" inputmode="decimal"><select aria-label="R2 unit"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div></div>
+          <div class="field"><label for="c">Capacitor</label><div class="unit"><input type="number" id="c" value="10" min="0" step="any" inputmode="decimal"><select aria-label="Capacitor unit"><option value="1e-12">pF</option><option value="1e-9">nF</option><option value="1e-6" selected>µF</option></select></div></div>
+          <div class="field">
+            <span class="field-label">Quick starts</span>
+            <div class="dots" id="presets">
+              <button class="btn-second" type="button" data-set="10,68,10">Blink an LED</button>
+              <button class="btn-second" type="button" data-set="1,470,1">Fast flash</button>
+              <button class="btn-second" type="button" data-set="1,7.5,0.1">Make a tone</button>
+            </div>
+          </div>
+        </form>
+        <div class="tool-out">
+          <div class="figure" id="draw"></div>
+          <p class="answer-label">It switches at</p>
+          <p class="big" id="value" aria-live="polite"></p>
+          <p class="answer-note" id="plain"></p>
+          <p class="warn" id="warn" role="status"></p>
+          <dl class="rows" id="rows"></dl>
+        </div>
+      </div>

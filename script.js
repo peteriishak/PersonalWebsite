@@ -218,7 +218,7 @@
     if (copied) {
       flashCopied(btn, `Copied share link for ${title}`);
     } else if (navigator.share) {
-      try { await navigator.share({ title: `${title} — Peter Ishak's Picks`, url }); } catch (_) {}
+      try { await navigator.share({ title: `${title}, one of Peter Ishak's picks`, url }); } catch (_) {}
     } else {
       location.href = url;
     }
@@ -282,7 +282,7 @@
 
     if (dateEl) {
       const label = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(now);
-      dateEl.textContent = `Picks for ${label}`;
+      dateEl.textContent = `Here are the three for ${label}: one app, one piece of hardware and one book.`;
     }
 
     const seededOrder = (items, seed) => {
@@ -628,4 +628,44 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   update();
+
+  // Newsletter form
+  document.querySelectorAll("form[data-newsletter]").forEach((form) => {
+    const status = form.querySelector(".nl-status");
+    const input = form.elements.email;
+    const button = form.querySelector("button");
+    const say = (text, bad) => {
+      status.textContent = text;
+      status.classList.toggle("is-bad", Boolean(bad));
+      input.setAttribute("aria-invalid", String(Boolean(bad)));
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!input.value.trim() || !input.checkValidity()) {
+        say("That email doesn't look right. Check it and try again.", true);
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      say("Signing you up…");
+      try {
+        const res = await fetch("/api/newsletter", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: input.value, website: form.elements.website.value, source: form.dataset.newsletter }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || "That didn't work. Try again in a minute.");
+        form.classList.add("is-done");
+        say("You're on the list. The next issue comes straight to your inbox.");
+      } catch (err) {
+        say(err instanceof TypeError ? "No connection. Check your internet and try again." : err.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+
+  // Old links to the journey section open the build log in the footer
+  if (location.hash === "#journey") document.getElementById("build-log")?.scrollIntoView();
 })();

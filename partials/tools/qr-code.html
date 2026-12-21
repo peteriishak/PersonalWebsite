@@ -1,0 +1,36 @@
+      <div class="tool tool-split">
+        <form class="tool-in" id="form">
+          <div class="seg" id="kind" role="group" aria-label="What the code holds">
+            <button type="button" data-value="link" aria-pressed="true">Link</button>
+            <button type="button" data-value="wifi" aria-pressed="false">Wi-Fi</button>
+            <button type="button" data-value="text" aria-pressed="false">Text</button>
+          </div>
+          <div class="field" data-kind="link"><label for="link">Web address</label><input type="text" id="link" inputmode="url" value="https://peterishak.dev" autocomplete="off" spellcheck="false"></div>
+          <div class="field" data-kind="wifi" hidden><label for="ssid">Network name</label><input type="text" id="ssid" autocomplete="off" spellcheck="false"></div>
+          <div class="field" data-kind="wifi" hidden><label for="pass">Password</label><input type="text" id="pass" autocomplete="off" spellcheck="false"><p class="hint">Leave empty for an open network. The password stays in this tab.</p></div>
+          <div class="field" data-kind="text" hidden><label for="text">Your text</label><textarea id="text" maxlength="1200"></textarea></div>
+          <div class="field">
+            <span class="field-label">Colors</span>
+            <div class="swatches">
+              <div><label for="dark">Dots</label><input type="color" id="dark" value="#32271f"></div>
+              <div><label for="light">Background</label><input type="color" id="light" value="#fffaf1"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="shape">Dot shape</label>
+            <select id="shape"><option value="square">Square</option><option value="round">Round</option></select>
+          </div>
+          <div class="field">
+            <label for="level">If it gets scratched or dirty</label>
+            <select id="level"><option value="L">Simplest code (survives 7% damage)</option><option value="M" selected>Balanced (15%)</option><option value="Q">Tough (25%)</option><option value="H">Toughest (30%)</option></select>
+          </div>
+        </form>
+        <div class="tool-out">
+          <div class="qr-view" id="view"></div>
+          <p class="warn" id="warn" role="status"></p>
+          <div class="tool-actions" style="justify-content:center">
+            <button class="btn-primary" type="button" id="png">Save PNG</button>
+            <button class="btn-second" type="button" id="svg">Save SVG</button>
+          </div>
+        </div>
+      </div>

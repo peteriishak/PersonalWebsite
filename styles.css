@@ -1,7 +1,7 @@
 /* ==========================================================================
    PETER ISHAK — peterishak.dev
-   Palette: Warm Cream · Gallery Off-White · Refined Charcoal · Muted Gold
-   Typography: Geist (Display & Body) · IBM Plex Mono · Silkscreen (Accents)
+   Palette: warm paper · oat · cocoa · clay. No pure white or black, so it is easy on the eyes
+   Typography: Geist (display and body) · IBM Plex Mono (numbers and code)
    ========================================================================== */
 
 @font-face {
@@ -20,37 +20,29 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Silkscreen";
-  src: url("assets/fonts/silkscreen.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --cream: #f4efe6;
-  --cream-deep: #ece6d9;
-  --white: #faf8f4;
-  --charcoal: #17171b;
+  --cream: #f1e7d8;
+  --cream-deep: #e6d8c3;
+  --white: #f8f1e6;
+  --charcoal: #32271f;
 
-  --ink-dark: #17171b;
-  --ink-dark-2: #4b4842;
-  --ink-dark-muted: #767066;
+  --ink-dark: #32271f;
+  --ink-dark-2: #59493c;
+  --ink-dark-muted: #735f4e;
 
-  --ink-light: #f3eee4;
-  --ink-light-2: #c5bfb4;
-  --ink-light-muted: #8e877c;
+  --ink-light: #f3e8d9;
+  --ink-light-2: #d0bfac;
+  --ink-light-muted: #a8937f;
 
-  --gold-light: #9a7a38;
-  --gold-dark: #c6a664;
-  --gold-tint-light: rgba(154, 122, 56, 0.11);
-  --gold-tint-dark: rgba(198, 166, 100, 0.13);
+  --gold-light: #9c4f26;
+  --gold-dark: #e3aa74;
+  --gold-tint-light: rgba(156, 79, 38, 0.11);
+  --gold-tint-dark: rgba(227, 170, 116, 0.13);
 
-  --rule-light: rgba(23, 23, 27, 0.11);
-  --rule-light-strong: rgba(23, 23, 27, 0.22);
-  --rule-dark: rgba(243, 238, 228, 0.12);
-  --rule-dark-strong: rgba(243, 238, 228, 0.24);
+  --rule-light: rgba(50, 39, 31, 0.11);
+  --rule-light-strong: rgba(50, 39, 31, 0.22);
+  --rule-dark: rgba(243, 232, 217, 0.12);
+  --rule-dark-strong: rgba(243, 232, 217, 0.24);
 
   --bg: var(--cream);
   --ink: var(--ink-dark);
@@ -64,7 +56,6 @@
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --pixel: "Silkscreen", ui-monospace, monospace;
 
   --gutter: clamp(20px, 5vw, 64px);
   --max: 1220px;
@@ -219,19 +210,17 @@ ul, ol {
 
 .mono {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 400;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
 .px {
-  font-family: var(--pixel);
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1;
 }
 
@@ -278,7 +267,7 @@ ul, ol {
 }
 
 .site-header.is-scrolled {
-  background: rgba(250, 248, 244, 0.9);
+  background: rgba(248, 241, 230, 0.9);
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
   border-bottom-color: var(--rule-light);
@@ -406,7 +395,7 @@ ul, ol {
   background: var(--white);
   border-top: 1px solid var(--rule-light);
   border-bottom: 1px solid var(--rule-light-strong);
-  box-shadow: 0 24px 56px rgba(23, 23, 27, 0.12);
+  box-shadow: 0 24px 56px rgba(50, 39, 31, 0.12);
   color: var(--ink-dark);
 }
 
@@ -866,7 +855,7 @@ ul, ol {
 }
 
 .plate-charcoal {
-  background: #1b1b20;
+  background: #3a2d24;
 }
 
 .plate-light {
@@ -877,10 +866,10 @@ ul, ol {
 .phone {
   position: absolute;
   overflow: hidden;
-  background: #111114;
+  background: #2a201a;
   box-shadow:
-    0 36px 72px -26px rgba(10, 10, 14, 0.35),
-    0 10px 24px -12px rgba(10, 10, 14, 0.22);
+    0 36px 72px -26px rgba(50, 39, 31, 0.35),
+    0 10px 24px -12px rgba(50, 39, 31, 0.22);
   will-change: transform;
 }
 
@@ -905,7 +894,7 @@ ul, ol {
   top: 15.5%;
   width: 17.5%;
   border-radius: clamp(12px, 1.9vw, 26px);
-  border: clamp(3px, 0.42vw, 6px) solid #111114;
+  border: clamp(3px, 0.42vw, 6px) solid #2a201a;
   transform: translate3d(0, calc(var(--p, 0) * -44px), 0);
 }
 
@@ -1395,7 +1384,7 @@ ul, ol {
   letter-spacing: -0.055em;
   white-space: nowrap;
   text-align: center;
-  color: rgba(243, 238, 228, 0.06);
+  color: rgba(243, 232, 217, 0.06);
   user-select: none;
 }
 
@@ -1884,7 +1873,7 @@ ul, ol {
   position: sticky;
   top: 72px;
   z-index: 40;
-  background: rgba(244, 239, 230, 0.92);
+  background: rgba(241, 231, 216, 0.92);
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
   border-top: 1px solid var(--border);
@@ -2147,7 +2136,7 @@ ul, ol {
 html:not(.js) .pick-card:target .pick-link,
 .pick-card.is-shared .pick-link {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-tint), 0 22px 44px -28px rgba(154, 122, 56, 0.35);
+  box-shadow: 0 0 0 3px var(--accent-tint), 0 22px 44px -28px rgba(156, 79, 38, 0.35);
 }
 
 /* Card shell */
@@ -2167,7 +2156,7 @@ html:not(.js) .pick-card:target .pick-link,
 .pick-link:hover {
   border-color: var(--border-strong);
   transform: translateY(-3px);
-  box-shadow: 0 22px 44px -28px rgba(23, 23, 27, 0.32);
+  box-shadow: 0 22px 44px -28px rgba(50, 39, 31, 0.32);
 }
 
 .pick-link:has(.pick-stretched:focus-visible) {
@@ -2398,7 +2387,7 @@ html:not(.js) .pick-card:target .pick-link,
   border-radius: 13px 13px 0 0;
   overflow: hidden;
   background-color: var(--cream);
-  background-image: radial-gradient(circle, rgba(23, 23, 27, 0.1) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(50, 39, 31, 0.1) 1px, transparent 1.3px);
   background-size: 16px 16px;
   background-position: 8px 8px;
   color: var(--ink-dark-2);
@@ -2467,8 +2456,8 @@ html:not(.js) .pick-card:target .pick-link,
   box-shadow:
     inset 5px 0 0 rgba(0, 0, 0, 0.16),
     inset 6px 0 0 rgba(255, 255, 255, 0.1),
-    0 16px 26px -16px rgba(23, 23, 27, 0.55),
-    0 2px 5px rgba(23, 23, 27, 0.12);
+    0 16px 26px -16px rgba(50, 39, 31, 0.55),
+    0 2px 5px rgba(50, 39, 31, 0.12);
   transition: transform 0.45s var(--ease-out);
 }
 
@@ -2499,11 +2488,11 @@ html:not(.js) .pick-card:target .pick-link,
   height: 2px;
 }
 
-.cover-charcoal { background: #1f1f24; color: var(--ink-light); }
+.cover-charcoal { background: #40322a; color: var(--ink-light); }
 .cover-charcoal .bc-mark { background: var(--gold-dark); }
-.cover-cream { background: #e9e1d1; color: var(--ink-dark); }
+.cover-cream { background: #e3d3bb; color: var(--ink-dark); }
 .cover-cream .bc-mark { background: var(--gold-light); }
-.cover-gold { background: #8f7034; color: var(--white); }
+.cover-gold { background: #8a4420; color: var(--white); }
 .cover-gold .bc-mark { background: var(--white); }
 
 .book-body {
@@ -2583,7 +2572,7 @@ html:not(.js) .pick-card:target .pick-link,
 
 .dp-card {
   padding: 0;
-  background: #ffffff;
+  background: var(--white);
 }
 
 .dp-stage {
@@ -2597,7 +2586,7 @@ html:not(.js) .pick-card:target .pick-link,
   border-radius: 13px 13px 0 0;
   overflow: hidden;
   background-color: var(--cream);
-  background-image: radial-gradient(circle, rgba(23, 23, 27, 0.09) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(50, 39, 31, 0.09) 1px, transparent 1.3px);
   background-size: 16px 16px;
   background-position: 8px 8px;
   color: var(--ink-dark-2);
@@ -2621,7 +2610,7 @@ html:not(.js) .pick-card:target .pick-link,
   height: 64px;
   border-radius: 15px;
   background: var(--white);
-  box-shadow: 0 12px 24px -16px rgba(23, 23, 27, 0.25);
+  box-shadow: 0 12px 24px -16px rgba(50, 39, 31, 0.25);
 }
 
 .dp-stage--soft .logo-tile svg {
@@ -2926,7 +2915,7 @@ html:not(.js) .pick-card:target .pick-link,
 
 .dotted-panel {
   background-color: var(--cream);
-  background-image: radial-gradient(circle, rgba(23, 23, 27, 0.1) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(50, 39, 31, 0.1) 1px, transparent 1.3px);
   background-size: 16px 16px;
   background-position: 8px 8px;
 }
@@ -2935,135 +2924,6 @@ html:not(.js) .pick-card:target .pick-link,
    JOURNEY (home) — the biggest changes, read from the commit history
    ========================================================================== */
 
-.journey {
-  padding-top: clamp(30px, 5vh, 48px);
-  border-top: 1px solid var(--border-strong);
-}
-
-.j-item {
-  --rail: calc((100% + 28px) / 4);
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 28px;
-  align-items: start;
-}
-
-/* the rail */
-.j-item::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--rail) + 4px);
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border-strong);
-}
-
-.j-item:first-child::before { top: 10px; }
-.j-item:last-child::before { bottom: auto; height: 10px; }
-
-/* the node */
-.j-item::after {
-  content: "";
-  position: absolute;
-  left: var(--rail);
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  background: var(--bg);
-  border: 1px solid var(--ink-muted);
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-.j-item:hover::after {
-  border-color: var(--accent);
-}
-
-.j-item.is-now::after {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-tint);
-}
-
-.j-date {
-  grid-column: 1 / 4;
-  padding-top: 2px;
-}
-
-.j-item.is-cont .j-date {
-  visibility: hidden;
-}
-
-.j-item.is-now .j-date {
-  color: var(--accent);
-}
-
-.j-body {
-  grid-column: 4 / 11;
-  max-width: 40rem;
-  padding: 0 0 clamp(30px, 4.8vh, 44px) 40px;
-}
-
-.j-body h3 {
-  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.024em;
-  color: var(--ink);
-}
-
-.j-body p {
-  margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.62;
-  color: var(--ink-soft);
-}
-
-.j-body a {
-  color: var(--ink);
-  border-bottom: 1px solid var(--border-strong);
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.j-body a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.j-tag {
-  grid-column: 11 / -1;
-  justify-self: end;
-  margin-top: 2px;
-  padding: 5px 7px;
-  font-size: 8.5px;
-  color: var(--ink-muted);
-  border: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-.j-item.is-now .j-tag {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-tint);
-}
-
-.journey-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-.journey-foot p {
-  max-width: 36rem;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
 
 /* ==========================================================================
    WRITING — featured post card (home and /blog/)
@@ -3080,13 +2940,13 @@ html:not(.js) .pick-card:target .pick-link,
 }
 
 .surface-white .post-feature-link {
-  background: #ffffff;
+  background: var(--white);
 }
 
 .post-feature-link:hover {
   border-color: var(--border-strong);
   transform: translateY(-3px);
-  box-shadow: 0 26px 52px -32px rgba(23, 23, 27, 0.34);
+  box-shadow: 0 26px 52px -32px rgba(50, 39, 31, 0.34);
 }
 
 .post-feature-art {
@@ -3346,7 +3206,7 @@ html:not(.js) .pick-card:target .pick-link,
 .prose h2 .h-num {
   display: block;
   margin-bottom: 12px;
-  font-family: var(--pixel);
+  font-family: var(--sans);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   color: var(--accent);
@@ -3773,39 +3633,11 @@ html:not(.js) .pick-card:target .pick-link,
 }
 
 @media (max-width: 900px) {
-  .j-item {
-    --rail: 0px;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0;
-    row-gap: 8px;
-  }
 
-  .j-date {
-    grid-column: 1;
-    grid-row: 1;
-    padding: 0 0 0 30px;
-  }
 
-  .j-tag {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-    margin: -3px 0 0 12px;
-  }
 
-  .j-item.is-cont .j-date {
-    display: none;
-  }
 
-  .j-item.is-cont .j-tag {
-    margin-left: 30px;
-  }
 
-  .j-body {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    padding-left: 30px;
-  }
 
   .post-feature-link {
     grid-template-columns: minmax(0, 1fr);

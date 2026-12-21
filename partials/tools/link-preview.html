@@ -1,0 +1,15 @@
+      <div class="tool tool-stack">
+        <div class="tool-in">
+          <form class="lp-form" id="form">
+            <label class="visually-hidden" for="url">Web address</label>
+            <input type="text" id="url" inputmode="url" placeholder="example.com/my-page" autocomplete="off" spellcheck="false" autocapitalize="off">
+            <button class="btn-primary" type="submit" id="go">Check link</button>
+          </form>
+          <p class="tool-error" id="error" role="alert"></p>
+          <p class="hint" id="hint">Try one: <button type="button" class="link" id="try">peterishak.dev</button></p>
+        </div>
+        <div class="tool-out" id="out" hidden>
+          <div class="lp-grid" id="cards"></div>
+          <div class="lp-check"><h3 id="check-title" role="status"></h3><ul id="checks"></ul></div>
+        </div>
+      </div>

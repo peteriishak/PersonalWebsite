@@ -1,0 +1,184 @@
+// Content that shows up in more than one place. `npm run build` writes it into the pages.
+
+export const NAV = [
+  ["Work", "/work/"], ["Tools", "/tools/"], ["Blog", "/blog/"], ["Picks", "/picks/"], ["About", "/#about"], ["Contact", "/#contact"],
+];
+
+// The build log in the footer, newest first. Only launches, rebuilds and redesigns belong here.
+export const BUILD_LOG = [
+  ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server."],
+  ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`],
+  ["2026-12", "A new look for LarkLaunch", "New brand, new fonts and a calmer sign-in page."],
+  ["2026-12", "SignalBee launches", "It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week."],
+  ["2026-12", "Roadmapit, redesigned", "A new identity, a dashboard that starts with a chat, and roadmaps written by Claude."],
+  ["2026-11", "Code in the open", "Diskwise, PrintForge, LarkAura and this website get public repositories."],
+  ["2026-11", "Onto my own server", "LarkBeat moves to Postgres on a server I run myself."],
+  ["2026-10", "LarkLaunch 2.0", "A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you."],
+  ["2026-10", "Three products, one studio", "LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs."],
+  ["2026-08", "Roadmapit turns social", "Profiles, stars and forks, so one person's roadmap can start another's."],
+  ["2026-02", "Roadmapit 1.0", "Describe what you want to learn and get a plan. First commit to 1.0 in two days."],
+];
+
+export const PROJECTS = [
+  {
+    slug: "larklaunch", name: "LarkLaunch", url: "https://larklaunch.com", host: "larklaunch.com", kind: "web",
+    line: "A weekly launch board for SaaS and AI products.",
+    text: "Makers submit a product, people vote, and the board starts fresh every Monday. Launching is free, and I read every submission myself before it goes live.",
+    facts: ["Launch platform", "Built and run solo"], img: "larklaunch.webp?v=2", size: [2000, 1250], alt: "LarkLaunch home page showing this week's board",
+  },
+  {
+    slug: "signalbee", name: "SignalBee", url: "https://signalbee.app", host: "signalbee.app", kind: "web",
+    line: "Finds people on Reddit who are asking for what you sell.",
+    text: "It reads live Reddit threads, scores each one from 0 to 100 for buying intent, and drafts a reply that fits the community's rules. Nothing is posted until you approve it.",
+    facts: ["Lead finding", "Newest product"], img: "signalbee.webp", size: [1600, 1000], alt: "SignalBee home page with the headline Find the Reddit threads where buyers ask for what you sell",
+  },
+  {
+    slug: "larkbeat", name: "LarkBeat", url: "https://larkbeat.com", host: "larkbeat.com", kind: "web",
+    line: "Plan your posts in one calendar and publish on time.",
+    text: "A scheduler for X, Instagram, TikTok and YouTube. Plan the week once, let posts go out at the minute you chose, and see which ones worked.",
+    facts: ["Social scheduling", "LarkLabs"], img: "larkbeat.webp?v=2", size: [2000, 1250], alt: "LarkBeat home page",
+  },
+  {
+    slug: "larkveo", name: "LarkVeo", url: "https://larkveo.com", host: "larkveo.com", kind: "web",
+    line: "Long videos in, short vertical clips out.",
+    text: "Paste a link to a podcast, interview or talk. LarkVeo finds the strongest moments, reframes them for phones and adds captions word by word.",
+    facts: ["Video clipping", "LarkLabs"], img: "larkveo.webp?v=2", size: [2000, 1250], alt: "LarkVeo home page",
+  },
+  {
+    slug: "roadmapit", name: "Roadmapit", url: "https://roadmapit.xyz", host: "roadmapit.xyz", kind: "web",
+    line: "Tells you what to learn next.",
+    text: "Describe what you want to learn and get a path with phases, milestones and tasks you can tick off. The ready made roadmaps are free and open for anyone to improve.",
+    facts: ["Learning roadmaps", "Design and development"], img: "roadmapit.webp?v=2", size: [2000, 1250], alt: "Roadmapit home page",
+  },
+  {
+    slug: "larkaura", name: "LarkAura", url: "https://github.com/peteriishak/LarkAura", host: "View on GitHub", kind: "fedora",
+    line: "Snow, rain and fireflies for your Linux desktop.",
+    text: "Weather that plays on top of your desktop without getting in the way of a single click. Snow piles up on your windows and slides off when you move them.",
+    facts: ["Rust", "GNOME on Wayland"], img: "larkaura.webp", size: [1200, 685], alt: "The wallpapers that come with LarkAura",
+  },
+  {
+    slug: "diskwise", name: "Diskwise", url: "https://github.com/peteriishak/Diskwise", host: "View on GitHub", kind: "fedora",
+    line: "Know how your drives are really doing.",
+    text: "Turns cryptic drive health data into a plain answer, shows speed, heat and power use, and makes it very hard to format the wrong disk.",
+    facts: ["Python", "GTK4 and libadwaita"], img: "diskwise.webp", size: [1200, 820], alt: "Diskwise overview page with a drive health score",
+  },
+  {
+    slug: "printforge", name: "PrintForge", url: "https://github.com/peteriishak/PrintForge", host: "View on GitHub", kind: "fedora",
+    line: "Drop a file on the window and print it.",
+    text: "A live preview of exactly what the printer will produce, every layout option in one place, and plain explanations when the printer misbehaves.",
+    facts: ["Python", "GTK4 and CUPS"], img: "printforge.webp", size: [1200, 800], alt: "PrintForge showing a print preview of an image",
+  },
+];
+
+export const TOOLS = [
+  {
+    slug: "resistor-color-code", name: "Resistor color code", group: "electronics", icon: "resistor",
+    short: "Pick the bands, read the value. Or type a value and see the bands.",
+    title: "Resistor Color Code Calculator (4, 5 and 6 Band)",
+    description: "Free resistor color code calculator for 4, 5 and 6 band resistors. Click the bands to read the value, or type a value to see its colors.",
+    help: [
+      ["How to read the bands", "Hold the resistor so the tolerance band, usually gold or silver, is on the right. Read from the left. On a 4 band resistor the first two bands are digits and the third is the multiplier. On 5 and 6 band resistors the first three are digits."],
+      ["What tolerance means", "A 220 Ω resistor with a gold band can really be anywhere from 209 Ω to 231 Ω. For LEDs and most hobby circuits that is fine."],
+      ["Not sure about a color?", "Brown, red and orange are easy to mix up on small parts. Measure it with a multimeter before you solder it in."],
+    ],
+  },
+  {
+    slug: "led-resistor", name: "LED resistor", group: "electronics", icon: "led",
+    short: "Find the right resistor so your LED lights up and stays alive.",
+    title: "LED Resistor Calculator",
+    description: "Free LED resistor calculator. Pick a supply voltage and LED color to get the resistor value, the nearest standard part, its power rating and a wiring diagram.",
+    help: [
+      ["Why an LED needs a resistor", "An LED doesn't limit its own current. Connect one straight to 5 V and it will pull far more than it can handle. The resistor uses up the extra voltage and keeps the current at a safe level."],
+      ["How the value is worked out", "Subtract the LED's forward voltage from the supply, then divide by the current you want. With 5 V, a red LED at 2 V and 15 mA, that is 3 V ÷ 0.015 A = 200 Ω. The next common size up is 220 Ω."],
+      ["Several LEDs", "LEDs in series share one resistor, as long as their voltages add up to less than your supply. LEDs side by side should each get their own resistor."],
+    ],
+  },
+  {
+    slug: "ohms-law", name: "Ohm's law", group: "electronics", icon: "ohm",
+    short: "Fill in any two of volts, amps, ohms and watts. Get the other two.",
+    title: "Ohm's Law Calculator: Volts, Amps, Ohms and Watts",
+    description: "Free Ohm's law calculator. Enter any two of voltage, current, resistance and power to get the other two, with the formula and working shown.",
+    help: [
+      ["The idea in one picture", "Voltage is the push, current is the flow, and resistance is how narrow the pipe is. More push means more flow. A narrower pipe means less."],
+      ["Watch the watts", "Power turns into heat. A normal small resistor is rated for a quarter of a watt. If the answer is above about 0.125 W, use a bigger part so it doesn't get hot."],
+      ["Units trip everyone up", "20 mA is 0.02 A. 4.7 kΩ is 4700 Ω. Pick the unit next to each box and the calculator handles the zeros."],
+    ],
+  },
+  {
+    slug: "voltage-divider", name: "Voltage divider", group: "electronics", icon: "divider",
+    short: "Turn 5 V into 3.3 V with two resistors, and see what a load does to it.",
+    title: "Voltage Divider Calculator with Standard Resistor Finder",
+    description: "Free voltage divider calculator. Get the output voltage from two resistors, or find standard resistor pairs that hit the voltage you need, with load included.",
+    help: [
+      ["What it's good for", "Bringing a 5 V signal down to 3.3 V so a Raspberry Pi can read it safely, or scaling a battery voltage so an Arduino can measure it."],
+      ["What it's bad for", "Powering things. As soon as something draws real current from the middle point, the voltage drops. Use a voltage regulator to supply power."],
+      ["Choosing sizes", "Values between 1 kΩ and 100 kΩ suit most signals. Smaller values waste current. Very large ones make the reading slow and noisy."],
+    ],
+  },
+  {
+    slug: "555-timer", name: "555 timer", group: "electronics", icon: "timer",
+    short: "Set two resistors and a capacitor, then watch the output blink.",
+    title: "555 Timer Calculator (Astable) with Live Waveform",
+    description: "Free 555 timer astable calculator. Enter R1, R2 and C to get frequency, duty cycle and on and off times, with a live waveform and blinking LED.",
+    help: [
+      ["What a 555 does", "Wired this way, it switches its output on and off forever with no code at all. Slow settings blink an LED. Fast ones make a tone in a small speaker."],
+      ["Why it is on longer than off", "The capacitor charges through both resistors but empties through only one. That is why the basic circuit always stays on for more than half of each cycle."],
+      ["Real parts drift", "Electrolytic capacitors can be 20% off their label, so expect your real blink rate to be close, not exact. Keep R1 at 1 kΩ or more to protect the chip."],
+    ],
+  },
+  {
+    slug: "pdf-toolkit", name: "PDF toolkit", group: "software", icon: "pdf",
+    short: "Merge, reorder, rotate and split PDFs without uploading them.",
+    title: "PDF Toolkit: Merge, Split, Rotate and Reorder PDFs Privately",
+    description: "Free PDF toolkit that runs in your browser. Merge files, turn images into PDF pages, reorder, rotate, delete and extract pages. Nothing is uploaded.",
+    help: [
+      ["Your files stay with you", "Everything happens inside this browser tab. The files are never sent to my server or anyone else's. You can turn off your Wi-Fi after the page loads and it still works."],
+      ["How to split a PDF", "Add the file, click the pages you want, then choose Save selected pages. The original file isn't changed."],
+      ["What it can't open", "PDFs locked with a password have to be unlocked first. Very large scans can be slow on a phone."],
+    ],
+  },
+  {
+    slug: "link-preview", name: "Link preview", group: "software", icon: "link",
+    short: "See how a link will look on X, LinkedIn, Slack and Google.",
+    title: "Link Preview Checker for X, LinkedIn, Slack and Google",
+    description: "Free link preview checker. Paste a URL to see how it looks when shared on X, LinkedIn, Slack and Google, and which tags are missing.",
+    help: [
+      ["Where the preview comes from", "Apps read a few hidden tags in the page, called Open Graph tags. The title, description and image in the preview all come from there."],
+      ["The image size that works everywhere", "Use 1200 by 630 pixels and keep it under 1 MB. Put the important part in the middle, because some apps crop the edges."],
+      ["Fixed it but still see the old one?", "Apps keep a copy for a while. LinkedIn's Post Inspector refreshes it on demand. For others, adding ?v=2 to the end of the link usually helps."],
+    ],
+  },
+  {
+    slug: "image-compressor", name: "Image compressor", group: "software", icon: "image",
+    short: "Make images smaller and convert them to WebP, JPG or PNG.",
+    title: "Image Compressor and Converter: WebP, JPG and PNG",
+    description: "Free image compressor and converter that runs in your browser. Shrink and resize images, convert to WebP, JPG or PNG, and compare before and after.",
+    help: [
+      ["Which format to pick", "WebP is the best choice for websites. JPG opens everywhere and suits photos. PNG keeps every pixel, which is good for logos and screenshots but makes bigger files."],
+      ["A good starting point", "Quality 80 usually looks the same as the original at a fraction of the size. Drag the slider on the picture to compare them closely."],
+      ["Private by design", "Your images are processed in this tab and never uploaded. Location data stored in photos is removed too."],
+    ],
+  },
+  {
+    slug: "qr-code", name: "QR code maker", group: "software", icon: "qr",
+    short: "Links, Wi-Fi logins and text. Your colors. Never expires.",
+    title: "Free QR Code Generator: Links, Wi-Fi and Text, No Expiry",
+    description: "Free QR code generator with no signup and no expiry. Make codes for links, Wi-Fi and text, change the colors, and download as SVG or PNG.",
+    help: [
+      ["These codes don't expire", "Your link is written straight into the pattern. There is no middleman service that can switch it off or start charging you later."],
+      ["Make sure it scans", "Use dark dots on a light background and leave the empty border around it. Test the code with your own phone before you print a hundred of them."],
+      ["Print it big enough", "For a poster, make the code about a tenth of the distance people will scan it from. Two meters away means about 20 cm wide."],
+    ],
+  },
+  {
+    slug: "contrast-checker", name: "Contrast checker", group: "software", icon: "contrast",
+    short: "Check that your text is readable, and get a color that passes.",
+    title: "Color Contrast Checker with Suggested Fixes (WCAG)",
+    description: "Free color contrast checker. Test text and background colors against WCAG AA and AAA, preview real text, and get the closest color that passes.",
+    help: [
+      ["What the number means", "The ratio compares how light the two colors are, from 1 to 1 (the same) up to 21 to 1 (black on white). Normal text should reach at least 4.5 to 1."],
+      ["Who it helps", "Everyone reading outside on a sunny day, people with tired eyes, and the many people who see less contrast than you do."],
+      ["Higher isn't always kinder", "Pure black on pure white can feel harsh for long reading. This site uses dark brown on warm paper, which still scores well above the limit."],
+    ],
+  },
+];

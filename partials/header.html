@@ -1,0 +1,29 @@
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        {{nav}}
+        <a class="nav-cta" href="/#newsletter">Newsletter</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          {{mobile}}
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="/#newsletter">Newsletter</a>
+        </div>
+      </div>
+    </div>
+  </header>

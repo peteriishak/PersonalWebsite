@@ -1,0 +1,20 @@
+      <div class="tool"><div class="tool-in">
+        <label class="drop" id="drop">
+          <input type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple>
+          <b>Drop PDFs or images here</b>
+          <span>or click to choose. They stay on your device.</span>
+        </label>
+        <p class="tool-error" id="error" role="alert"></p>
+        <div id="work" hidden>
+          <div class="pdf-bar">
+            <p id="count" role="status" aria-live="polite"></p>
+            <button type="button" id="all">Select all</button>
+            <button type="button" id="rotate">Rotate</button>
+            <button type="button" id="remove">Delete</button>
+            <button type="button" id="save-some">Save selected pages</button>
+            <button type="button" class="btn-primary" id="save">Save as one PDF</button>
+          </div>
+          <ol class="pdf-pages" id="pages"></ol>
+          <p class="hint">Click pages to select them. Drag them, or use the arrows, to change the order.</p>
+        </div>
+      </div></div>

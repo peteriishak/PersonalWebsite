@@ -6,7 +6,7 @@
   <title>How to Actually Build an Electronics Lab at Home | Peter Ishak</title>
   <meta name="description" content="How to actually build an electronics lab at home: setting up the desk, choosing a Raspberry Pi or Arduino, when to buy an oscilloscope and bench supply, and first projects.">
   <meta name="author" content="Peter Ishak">
-  <meta name="theme-color" content="#F4EFE6">
+  <meta name="theme-color" content="#F1E7D8">
   <link rel="canonical" href="https://peterishak.dev/blog/electronics-homelab/">
 
   <meta property="og:type" content="article">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://peterishak.dev/blog/electronics-homelab/">
   <meta property="og:title" content="How to actually build an electronics lab at home">
   <meta property="og:description" content="What to buy first, what can wait, and the projects to start with.">
-  <meta property="og:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=be8665aa">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=fbf501af">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,12 +26,13 @@
   <meta name="twitter:creator" content="@peteriishak">
   <meta name="twitter:title" content="How to actually build an electronics lab at home">
   <meta name="twitter:description" content="What to buy first, what can wait, and the projects to start with.">
-  <meta name="twitter:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=be8665aa">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=fbf501af">
   <meta name="twitter:image:alt" content="How to actually build an electronics lab at home, by Peter Ishak, beside a line drawing of an oscilloscope, bench supply, Raspberry Pi and breadboard">
 
-  <link rel="icon" href="/assets/favicon.svg?v=7" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
+  <link rel="stylesheet" href="/site.css?v=aba767e0">
   <link rel="alternate" type="application/rss+xml" title="Peter Ishak: Blog" href="/blog/rss.xml">
 
   <script>document.documentElement.classList.add("js");</script>
@@ -59,7 +60,7 @@
         "description": "How to actually build an electronics lab at home: setting up the desk, choosing a Raspberry Pi or Arduino, when to buy an oscilloscope and bench supply, and first projects.",
         "url": "https://peterishak.dev/blog/electronics-homelab/",
         "mainEntityOfPage": "https://peterishak.dev/blog/electronics-homelab/",
-        "image": "https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=be8665aa",
+        "image": "https://peterishak.dev/assets/og/blog/electronics-homelab.png?v=fbf501af",
         "datePublished": "2026-12-19",
         "dateModified": "2026-12-19",
         "wordCount": 980,
@@ -87,7 +88,7 @@
     <symbol id="pi-mark" viewBox="0 0 42 40" fill="none">
       <path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/>
       <rect x="34" y="15" width="6" height="21" fill="currentColor"/>
-      <rect x="34" y="4" width="6" height="6" fill="var(--mark-accent, #9A7A38)"/>
+      <rect x="34" y="4" width="6" height="6" fill="var(--mark-accent, #9C4F26)"/>
     </symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 11 11 5M6 5h5v5"/>
@@ -109,25 +110,26 @@
     </symbol>
   </svg>
 
+  <!-- @header /blog/ -->
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Peter Ishak, home">
-        <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
+        <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
         <span class="brand-word">Peter Ishak</span>
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="/#work">Work</a>
-        <a href="/#journey">Journey</a>
-        <a href="/#about">About</a>
-        <a href="/blog/" class="is-active">Blog</a>
+        <a href="/work/">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/blog/" class="is-active" aria-current="page">Blog</a>
         <a href="/picks/">Picks</a>
+        <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
-        <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+        <a class="nav-cta" href="/#newsletter">Newsletter</a>
       </nav>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
-        <span class="px">MENU</span>
+        <span>Menu</span>
         <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
@@ -135,19 +137,20 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="wrap mobile-nav-inner">
         <ul class="mobile-links">
-          <li><a href="/#work">Work</a></li>
-          <li><a href="/#journey">Journey</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/blog/" class="is-active" aria-current="page">Blog</a></li>
           <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#about">About</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
         <div class="mobile-foot">
-          <a class="nav-cta" href="mailto:peterishak.dev@gmail.com">Say hello</a>
+          <a class="nav-cta" href="/#newsletter">Newsletter</a>
         </div>
       </div>
     </div>
   </header>
+  <!-- /@header -->
 
   <main id="top" class="surface-cream">
     <article id="article">
@@ -172,49 +175,49 @@
         <figure class="post-art dotted-panel line-art reveal" aria-hidden="true">
           <svg class="kit-art " viewBox="0 0 820 560" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 20v530M790 20v530M20 276h780M20 500h780"/><g transform="translate(56 66) scale(1.32)" stroke-width="1.94">
 <rect x="24" y="26" width="192" height="108" rx="8"/><path d="M40 134v6h20v-6M180 134v6h20v-6"/>
-<rect x="36" y="38" width="104" height="70" rx="3" fill="#17171b" stroke="none"/>
-<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
-<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
-<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+<rect x="36" y="38" width="104" height="70" rx="3" fill="#32271f" stroke="none"/>
+<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3e8d9" stroke-width="1" opacity=".16"/>
+<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#e3aa74"/>
+<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#a8937f" stroke-width="1.3"/>
 <rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
 <circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
 <circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/><circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/><circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
 <circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
-<circle cx="74" cy="121" r="6" stroke="#9a7a38"/><circle cx="74" cy="121" r="2.2" fill="#9a7a38" stroke="none"/>
+<circle cx="74" cy="121" r="6" stroke="#9c4f26"/><circle cx="74" cy="121" r="2.2" fill="#9c4f26" stroke="none"/>
 <rect x="116" y="117" width="14" height="8" rx="1.5"/><rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
-<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9a7a38" stroke="none"/></g><g>
+<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9c4f26" stroke="none"/></g><g>
 <rect x="440" y="110" width="300" height="150" rx="10"/>
 <path d="M464 260v8h26v-8M690 260v8h26v-8"/>
-<rect x="460" y="130" width="104" height="46" rx="4" fill="#17171b" stroke="none"/>
-<rect x="580" y="130" width="104" height="46" rx="4" fill="#17171b" stroke="none"/>
-<text class="m" x="512.0" y="162" text-anchor="middle" fill="#c6a664" stroke="none" font-size="24">12.00</text>
-<text class="m" x="632.0" y="162" text-anchor="middle" fill="#c6a664" stroke="none" font-size="24">0.250</text>
-<text class="m" x="570" y="150" fill="#8e877c" stroke="none" font-size="11">V</text>
-<text class="m" x="690" y="150" fill="#8e877c" stroke="none" font-size="11">A</text>
+<rect x="460" y="130" width="104" height="46" rx="4" fill="#32271f" stroke="none"/>
+<rect x="580" y="130" width="104" height="46" rx="4" fill="#32271f" stroke="none"/>
+<text class="m" x="512.0" y="162" text-anchor="middle" fill="#e3aa74" stroke="none" font-size="24">12.00</text>
+<text class="m" x="632.0" y="162" text-anchor="middle" fill="#e3aa74" stroke="none" font-size="24">0.250</text>
+<text class="m" x="570" y="150" fill="#a8937f" stroke="none" font-size="11">V</text>
+<text class="m" x="690" y="150" fill="#a8937f" stroke="none" font-size="11">A</text>
 <circle cx="492" cy="214" r="17"/><path d="M492 214l7-12"/>
 <circle cx="552" cy="214" r="17"/><path d="M552 214l-8-11"/>
 <circle cx="630" cy="222" r="9"/><circle cx="630" cy="222" r="3"/>
-<circle cx="670" cy="222" r="9" stroke="#9a7a38"/><circle cx="670" cy="222" r="3" fill="#9a7a38" stroke="none"/>
+<circle cx="670" cy="222" r="9" stroke="#9c4f26"/><circle cx="670" cy="222" r="3" fill="#9c4f26" stroke="none"/>
 <rect x="702" y="210" width="20" height="12" rx="2"/></g><g>
 <rect x="66" y="320" width="240" height="156" rx="9"/>
 <circle cx="76" cy="330" r="3.5"/><circle cx="296" cy="330" r="3.5"/><circle cx="76" cy="466" r="3.5"/>
 <rect x="88.0" y="330" width="6" height="6" rx="1"/><rect x="88.0" y="339" width="6" height="6" rx="1"/><rect x="97.6" y="330" width="6" height="6" rx="1"/><rect x="97.6" y="339" width="6" height="6" rx="1"/><rect x="107.2" y="330" width="6" height="6" rx="1"/><rect x="107.2" y="339" width="6" height="6" rx="1"/><rect x="116.8" y="330" width="6" height="6" rx="1"/><rect x="116.8" y="339" width="6" height="6" rx="1"/><rect x="126.4" y="330" width="6" height="6" rx="1"/><rect x="126.4" y="339" width="6" height="6" rx="1"/><rect x="136.0" y="330" width="6" height="6" rx="1"/><rect x="136.0" y="339" width="6" height="6" rx="1"/><rect x="145.6" y="330" width="6" height="6" rx="1"/><rect x="145.6" y="339" width="6" height="6" rx="1"/><rect x="155.2" y="330" width="6" height="6" rx="1"/><rect x="155.2" y="339" width="6" height="6" rx="1"/><rect x="164.8" y="330" width="6" height="6" rx="1"/><rect x="164.8" y="339" width="6" height="6" rx="1"/><rect x="174.4" y="330" width="6" height="6" rx="1"/><rect x="174.4" y="339" width="6" height="6" rx="1"/><rect x="184.0" y="330" width="6" height="6" rx="1"/><rect x="184.0" y="339" width="6" height="6" rx="1"/><rect x="193.6" y="330" width="6" height="6" rx="1"/><rect x="193.6" y="339" width="6" height="6" rx="1"/><rect x="203.2" y="330" width="6" height="6" rx="1"/><rect x="203.2" y="339" width="6" height="6" rx="1"/><rect x="212.8" y="330" width="6" height="6" rx="1"/><rect x="212.8" y="339" width="6" height="6" rx="1"/><rect x="222.4" y="330" width="6" height="6" rx="1"/><rect x="222.4" y="339" width="6" height="6" rx="1"/><rect x="232.0" y="330" width="6" height="6" rx="1"/><rect x="232.0" y="339" width="6" height="6" rx="1"/>
 <rect x="100" y="364" width="80" height="80" rx="6"/>
-<circle cx="140" cy="404" r="28"/><circle cx="140" cy="404" r="6" fill="#9a7a38" stroke="none"/>
+<circle cx="140" cy="404" r="28"/><circle cx="140" cy="404" r="6" fill="#9c4f26" stroke="none"/>
 <path d="M140 404l18-14M140 404l-18 14M140 404l14 18M140 404l-14-18" opacity=".55"/>
 <rect x="196" y="378" width="34" height="26" rx="3"/><rect x="196" y="414" width="34" height="18" rx="3"/>
 <rect x="270" y="360" width="44" height="30" rx="3"/><rect x="270" y="400" width="44" height="30" rx="3"/>
 <rect x="276" y="438" width="38" height="28" rx="3"/>
 <path d="M106 476v8M136 476v8M166 476v8" opacity=".6"/></g><g><rect x="400" y="352" width="360" height="140" rx="7"/>
-<path d="M412 440h336" opacity=".35"/><circle cx="422" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="382" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="394" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="406" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="418" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="430" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="450" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="461" r="1.6" fill="#8e877c" stroke="none"/><circle cx="422" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="435" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="448" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="461" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="474" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="487" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="500" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="513" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="526" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="539" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="552" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="565" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="578" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="591" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="604" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="617" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="630" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="643" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="656" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="669" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="682" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="695" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="708" cy="472" r="1.6" fill="#8e877c" stroke="none"/><circle cx="721" cy="472" r="1.6" fill="#8e877c" stroke="none"/><path d="M516 406v34M524 406v40" stroke-width="1.5"/>
-<path d="M511 406v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M568 406v34M576 406v40" stroke-width="1.5"/>
+<path d="M412 440h336" opacity=".35"/><circle cx="422" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="382" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="394" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="406" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="418" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="430" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="450" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="461" r="1.6" fill="#a8937f" stroke="none"/><circle cx="422" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="435" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="448" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="461" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="474" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="487" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="500" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="513" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="526" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="539" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="552" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="565" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="578" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="591" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="604" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="617" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="630" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="643" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="656" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="669" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="682" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="695" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="708" cy="472" r="1.6" fill="#a8937f" stroke="none"/><circle cx="721" cy="472" r="1.6" fill="#a8937f" stroke="none"/><path d="M516 406v34M524 406v40" stroke-width="1.5"/>
+<path d="M511 406v-14a9 9 0 0 1 18 0v14z" fill="#9c4f26" stroke="#9c4f26"/><path d="M568 406v34M576 406v40" stroke-width="1.5"/>
 <path d="M563 406v-14a9 9 0 0 1 18 0v14z" fill="none" /><path d="M620 406v34M628 406v40" stroke-width="1.5"/>
-<path d="M615 406v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M460 418h14M498 418h14" stroke-width="1.5"/>
+<path d="M615 406v-14a9 9 0 0 1 18 0v14z" fill="#9c4f26" stroke="#9c4f26"/><path d="M460 418h14M498 418h14" stroke-width="1.5"/>
 <rect x="474" y="412" width="24" height="12" rx="5"/>
-<path d="M480 412v12M490 412v12" stroke="#9a7a38" stroke-width="1.5"/></g>
-<path d="M630 222c0 70 -40 80 -40 140M670 222c0 70 40 70 40 132" stroke="#9a7a38" stroke-width="2.2"/>
-<path d="M130 330c10 -40 160 -40 200 10s70 30 92 40" stroke="#9a7a38" stroke-width="2.2"/>
-<path d="M160 330c0 -24 130 -30 170 10" stroke="#8e877c" stroke-width="2"/></svg>
+<path d="M480 412v12M490 412v12" stroke="#9c4f26" stroke-width="1.5"/></g>
+<path d="M630 222c0 70 -40 80 -40 140M670 222c0 70 40 70 40 132" stroke="#9c4f26" stroke-width="2.2"/>
+<path d="M130 330c10 -40 160 -40 200 10s70 30 92 40" stroke="#9c4f26" stroke-width="2.2"/>
+<path d="M160 330c0 -24 130 -30 170 10" stroke="#a8937f" stroke-width="2"/></svg>
         </figure>
 
         <div class="post-layout">
@@ -252,50 +255,50 @@
                 <div class="kit-zones">
                   <div class="kit-cell">
                     <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 248 164" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1)">
-<rect x="20" y="0" width="200" height="128" rx="8"/><rect x="32" y="12" width="176" height="104" rx="3" fill="#17171b" stroke="none"/>
-<path d="M44 34h40M52 48h70M52 62h54M44 76h20M52 90h80" stroke="#c6a664" stroke-width="3"/>
+<rect x="20" y="0" width="200" height="128" rx="8"/><rect x="32" y="12" width="176" height="104" rx="3" fill="#32271f" stroke="none"/>
+<path d="M44 34h40M52 48h70M52 62h54M44 76h20M52 90h80" stroke="#e3aa74" stroke-width="3"/>
 <path d="M0 140h240l-12 14H12z"/></g></svg></div>
                     <p><b>Development</b>Laptop, dev boards, cables. Write code, design circuits.</p>
                   </div>
                   <div class="kit-cell">
                     <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 290 144" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-14 -18) scale(0.82)" stroke-width="3.12">
 <rect x="24" y="26" width="192" height="108" rx="8"/><path d="M40 134v6h20v-6M180 134v6h20v-6"/>
-<rect x="36" y="38" width="104" height="70" rx="3" fill="#17171b" stroke="none"/>
-<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3eee4" stroke-width="1" opacity=".16"/>
-<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#c6a664"/>
-<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#8e877c" stroke-width="1.3"/>
+<rect x="36" y="38" width="104" height="70" rx="3" fill="#32271f" stroke="none"/>
+<path d="M62 38v70M88 38v70M114 38v70M36 61h104M36 84h104" stroke="#f3e8d9" stroke-width="1" opacity=".16"/>
+<path d="M40 66q6 -22 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#e3aa74"/>
+<path d="M40 100h10v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h8" stroke="#a8937f" stroke-width="1.3"/>
 <rect x="152" y="34" width="10" height="6" rx="1.5"/><rect x="166" y="34" width="10" height="6" rx="1.5"/><rect x="180" y="34" width="10" height="6" rx="1.5"/><rect x="194" y="34" width="10" height="6" rx="1.5"/>
 <circle cx="178" cy="64" r="13"/><path d="M178 64l5-9"/>
 <circle cx="160" cy="96" r="6"/><path d="M160 96l-3-4"/><circle cx="178" cy="96" r="6"/><path d="M178 96l3-4"/><circle cx="196" cy="96" r="6"/><path d="M196 96v-5"/>
 <circle cx="52" cy="121" r="6"/><circle cx="52" cy="121" r="2.2"/>
-<circle cx="74" cy="121" r="6" stroke="#9a7a38"/><circle cx="74" cy="121" r="2.2" fill="#9a7a38" stroke="none"/>
+<circle cx="74" cy="121" r="6" stroke="#9c4f26"/><circle cx="74" cy="121" r="2.2" fill="#9c4f26" stroke="none"/>
 <rect x="116" y="117" width="14" height="8" rx="1.5"/><rect x="154" y="117" width="14" height="8" rx="2"/><rect x="174" y="117" width="14" height="8" rx="2"/>
-<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9a7a38" stroke="none"/></g><g transform="translate(196 0) scale(.36)"><g transform="translate(0 0) scale(1.0)">
+<circle cx="202" cy="121" r="5"/><circle cx="202" cy="121" r="1.8" fill="#9c4f26" stroke="none"/></g><g transform="translate(196 0) scale(.36)"><g transform="translate(0 0) scale(1.0)">
 <rect x="0" y="0" width="230" height="380" rx="26"/>
-<rect x="22" y="24" width="186" height="96" rx="8" fill="#17171b" stroke="none"/>
-<text class="m" x="192" y="84" text-anchor="end" fill="#c6a664" stroke="none" font-size="54">2.50</text>
-<text class="m" x="192" y="108" text-anchor="end" fill="#8e877c" stroke="none" font-size="13">V DC</text>
+<rect x="22" y="24" width="186" height="96" rx="8" fill="#32271f" stroke="none"/>
+<text class="m" x="192" y="84" text-anchor="end" fill="#e3aa74" stroke="none" font-size="54">2.50</text>
+<text class="m" x="192" y="108" text-anchor="end" fill="#a8937f" stroke="none" font-size="13">V DC</text>
 <circle cx="115" cy="222" r="62"/><circle cx="115" cy="222" r="40"/>
 <path d="M115 222l26-26" stroke-width="5" stroke-linecap="round"/>
 <path d="M115 152v-8M168 170l6-6M185 222h8M62 170l-6-6M45 222h-8M168 274l6 6M62 274l-6 6" />
-<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#17171b" stroke="none"/>
-<circle cx="166" cy="336" r="15" stroke="#9a7a38"/><circle cx="166" cy="336" r="6" fill="#9a7a38" stroke="none"/>
-<text class="m" x="64" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">COM</text>
-<text class="m" x="166" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">VΩ</text></g></g></svg></div>
+<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#32271f" stroke="none"/>
+<circle cx="166" cy="336" r="15" stroke="#9c4f26"/><circle cx="166" cy="336" r="6" fill="#9c4f26" stroke="none"/>
+<text class="m" x="64" y="372" text-anchor="middle" fill="#735f4e" stroke="none" font-size="11">COM</text>
+<text class="m" x="166" y="372" text-anchor="middle" fill="#735f4e" stroke="none" font-size="11">VΩ</text></g></g></svg></div>
                     <p><b>Measurement</b>Multimeter, scope, supply. See what’s really happening.</p>
                   </div>
                   <div class="kit-cell">
                     <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 338 136" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><rect x="0" y="0" width="330" height="128" rx="7"/>
-<path d="M12 88h306" opacity=".35"/><circle cx="22" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="30" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="42" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="54" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="66" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="78" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="98" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="109" r="1.6" fill="#8e877c" stroke="none"/><circle cx="22" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="35" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="48" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="61" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="74" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="87" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="100" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="113" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="126" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="139" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="152" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="165" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="178" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="191" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="204" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="217" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="230" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="243" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="256" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="269" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="282" cy="120" r="1.6" fill="#8e877c" stroke="none"/><circle cx="295" cy="120" r="1.6" fill="#8e877c" stroke="none"/><path d="M116 54v34M124 54v40" stroke-width="1.5"/>
-<path d="M111 54v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M168 54v34M176 54v40" stroke-width="1.5"/>
+<path d="M12 88h306" opacity=".35"/><circle cx="22" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="30" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="42" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="54" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="66" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="78" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="98" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="109" r="1.6" fill="#a8937f" stroke="none"/><circle cx="22" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="35" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="48" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="61" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="74" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="87" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="100" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="113" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="126" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="139" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="152" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="165" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="178" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="191" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="204" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="217" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="230" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="243" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="256" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="269" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="282" cy="120" r="1.6" fill="#a8937f" stroke="none"/><circle cx="295" cy="120" r="1.6" fill="#a8937f" stroke="none"/><path d="M116 54v34M124 54v40" stroke-width="1.5"/>
+<path d="M111 54v-14a9 9 0 0 1 18 0v14z" fill="#9c4f26" stroke="#9c4f26"/><path d="M168 54v34M176 54v40" stroke-width="1.5"/>
 <path d="M163 54v-14a9 9 0 0 1 18 0v14z" fill="none" /><path d="M220 54v34M228 54v40" stroke-width="1.5"/>
-<path d="M215 54v-14a9 9 0 0 1 18 0v14z" fill="#9a7a38" stroke="#9a7a38"/><path d="M60 66h14M98 66h14" stroke-width="1.5"/>
+<path d="M215 54v-14a9 9 0 0 1 18 0v14z" fill="#9c4f26" stroke="#9c4f26"/><path d="M60 66h14M98 66h14" stroke-width="1.5"/>
 <rect x="74" y="60" width="24" height="12" rx="5"/>
-<path d="M80 60v12M90 60v12" stroke="#9a7a38" stroke-width="1.5"/></g></svg></div>
+<path d="M80 60v12M90 60v12" stroke="#9c4f26" stroke-width="1.5"/></g></svg></div>
                     <p><b>Prototyping</b>Breadboards, jumpers, parts. Ideas become circuits.</p>
                   </div>
                   <div class="kit-cell">
-                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 242 192" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="0" y="0" width="234" height="184" rx="8"/><rect x="12" y="12" width="46" height="32" rx="3"/><path d="M28 34h14"/><rect x="66" y="12" width="46" height="32" rx="3"/><path d="M82 34h14"/><rect x="120" y="12" width="46" height="32" rx="3"/><path d="M136 34h14"/><rect x="174" y="12" width="46" height="32" rx="3"/><path d="M190 34h14"/><rect x="12" y="52" width="46" height="32" rx="3"/><path d="M28 74h14"/><rect x="66" y="52" width="46" height="32" rx="3"/><path d="M82 74h14"/><rect x="120" y="52" width="46" height="32" rx="3"/><path d="M136 74h14"/><rect x="174" y="52" width="46" height="32" rx="3"/><path d="M190 74h14"/><rect x="12" y="92" width="46" height="32" rx="3"/><path d="M28 114h14"/><rect x="66" y="92" width="46" height="32" rx="3"/><path d="M82 114h14"/><rect x="120" y="92" width="46" height="32" rx="3"/><path d="M136 114h14"/><rect x="174" y="92" width="46" height="32" rx="3"/><path d="M190 114h14"/><rect x="12" y="132" width="46" height="32" rx="3"/><path d="M28 154h14"/><rect x="66" y="132" width="46" height="32" rx="3"/><path d="M82 154h14"/><rect x="120" y="132" width="46" height="32" rx="3"/><path d="M136 154h14"/><rect x="174" y="132" width="46" height="32" rx="3"/><path d="M190 154h14"/><rect x="12" y="12" width="46" height="32" rx="3" fill="#9a7a38" fill-opacity=".14" stroke="#9a7a38"/><path d="M28 34h14" stroke="#9a7a38"/></g></svg></div>
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 242 192" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="0" y="0" width="234" height="184" rx="8"/><rect x="12" y="12" width="46" height="32" rx="3"/><path d="M28 34h14"/><rect x="66" y="12" width="46" height="32" rx="3"/><path d="M82 34h14"/><rect x="120" y="12" width="46" height="32" rx="3"/><path d="M136 34h14"/><rect x="174" y="12" width="46" height="32" rx="3"/><path d="M190 34h14"/><rect x="12" y="52" width="46" height="32" rx="3"/><path d="M28 74h14"/><rect x="66" y="52" width="46" height="32" rx="3"/><path d="M82 74h14"/><rect x="120" y="52" width="46" height="32" rx="3"/><path d="M136 74h14"/><rect x="174" y="52" width="46" height="32" rx="3"/><path d="M190 74h14"/><rect x="12" y="92" width="46" height="32" rx="3"/><path d="M28 114h14"/><rect x="66" y="92" width="46" height="32" rx="3"/><path d="M82 114h14"/><rect x="120" y="92" width="46" height="32" rx="3"/><path d="M136 114h14"/><rect x="174" y="92" width="46" height="32" rx="3"/><path d="M190 114h14"/><rect x="12" y="132" width="46" height="32" rx="3"/><path d="M28 154h14"/><rect x="66" y="132" width="46" height="32" rx="3"/><path d="M82 154h14"/><rect x="120" y="132" width="46" height="32" rx="3"/><path d="M136 154h14"/><rect x="174" y="132" width="46" height="32" rx="3"/><path d="M190 154h14"/><rect x="12" y="12" width="46" height="32" rx="3" fill="#9c4f26" fill-opacity=".14" stroke="#9c4f26"/><path d="M28 34h14" stroke="#9c4f26"/></g></svg></div>
                     <p><b>Storage</b>Labeled drawers for parts, cables, adapters, screws.</p>
                   </div>
                 </div>
@@ -328,26 +331,26 @@
                   <div class="kit-cell">
                     <div class="kit-cell-art"><svg class="kit-art " viewBox="-4 -4 238 388" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 0) scale(1.0)">
 <rect x="0" y="0" width="230" height="380" rx="26"/>
-<rect x="22" y="24" width="186" height="96" rx="8" fill="#17171b" stroke="none"/>
-<text class="m" x="192" y="84" text-anchor="end" fill="#c6a664" stroke="none" font-size="54">2.50</text>
-<text class="m" x="192" y="108" text-anchor="end" fill="#8e877c" stroke="none" font-size="13">V DC</text>
+<rect x="22" y="24" width="186" height="96" rx="8" fill="#32271f" stroke="none"/>
+<text class="m" x="192" y="84" text-anchor="end" fill="#e3aa74" stroke="none" font-size="54">2.50</text>
+<text class="m" x="192" y="108" text-anchor="end" fill="#a8937f" stroke="none" font-size="13">V DC</text>
 <circle cx="115" cy="222" r="62"/><circle cx="115" cy="222" r="40"/>
 <path d="M115 222l26-26" stroke-width="5" stroke-linecap="round"/>
 <path d="M115 152v-8M168 170l6-6M185 222h8M62 170l-6-6M45 222h-8M168 274l6 6M62 274l-6 6" />
-<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#17171b" stroke="none"/>
-<circle cx="166" cy="336" r="15" stroke="#9a7a38"/><circle cx="166" cy="336" r="6" fill="#9a7a38" stroke="none"/>
-<text class="m" x="64" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">COM</text>
-<text class="m" x="166" y="372" text-anchor="middle" fill="#767066" stroke="none" font-size="11">VΩ</text></g></svg></div>
+<circle cx="64" cy="336" r="15"/><circle cx="64" cy="336" r="6" fill="#32271f" stroke="none"/>
+<circle cx="166" cy="336" r="15" stroke="#9c4f26"/><circle cx="166" cy="336" r="6" fill="#9c4f26" stroke="none"/>
+<text class="m" x="64" y="372" text-anchor="middle" fill="#735f4e" stroke="none" font-size="11">COM</text>
+<text class="m" x="166" y="372" text-anchor="middle" fill="#735f4e" stroke="none" font-size="11">VΩ</text></g></svg></div>
                     <p><b>Multimeter</b>2.50 V. Looks fine.</p>
                   </div>
                   <div class="kit-cell">
-                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-64 -6 712 352" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="560" height="340" rx="10" fill="#17171b" stroke="none"/>
-<g stroke="#f3eee4" stroke-width="1" opacity=".13"><path d="M56 0v340"/><path d="M112 0v340"/><path d="M168 0v340"/><path d="M224 0v340"/><path d="M280 0v340"/><path d="M336 0v340"/><path d="M392 0v340"/><path d="M448 0v340"/><path d="M504 0v340"/><path d="M0 42.5h560"/><path d="M0 85.0h560"/><path d="M0 127.5h560"/><path d="M0 170.0h560"/><path d="M0 212.5h560"/><path d="M0 255.0h560"/><path d="M0 297.5h560"/></g>
-<path d="M20 64H85.0V276H150.0V64H215.0V276H280.0V64H345.0V276H410.0V64H475.0V276H540.0" stroke="#c6a664" stroke-width="4"/>
-<path d="M10 170H550" stroke="#f3eee4" stroke-dasharray="9 9" opacity=".55"/>
-<g stroke="none" font-size="22"><text class="m" x="-12" y="72" text-anchor="end" fill="#4b4842">5 V</text>
-<text class="m" x="-12" y="284" text-anchor="end" fill="#4b4842">0 V</text>
-<text class="m" x="572" y="166" fill="#9a7a38">avg</text><text class="m" x="572" y="192" fill="#9a7a38">2.5 V</text></g></svg></div>
+                    <div class="kit-cell-art"><svg class="kit-art " viewBox="-64 -6 712 352" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="560" height="340" rx="10" fill="#32271f" stroke="none"/>
+<g stroke="#f3e8d9" stroke-width="1" opacity=".13"><path d="M56 0v340"/><path d="M112 0v340"/><path d="M168 0v340"/><path d="M224 0v340"/><path d="M280 0v340"/><path d="M336 0v340"/><path d="M392 0v340"/><path d="M448 0v340"/><path d="M504 0v340"/><path d="M0 42.5h560"/><path d="M0 85.0h560"/><path d="M0 127.5h560"/><path d="M0 170.0h560"/><path d="M0 212.5h560"/><path d="M0 255.0h560"/><path d="M0 297.5h560"/></g>
+<path d="M20 64H85.0V276H150.0V64H215.0V276H280.0V64H345.0V276H410.0V64H475.0V276H540.0" stroke="#e3aa74" stroke-width="4"/>
+<path d="M10 170H550" stroke="#f3e8d9" stroke-dasharray="9 9" opacity=".55"/>
+<g stroke="none" font-size="22"><text class="m" x="-12" y="72" text-anchor="end" fill="#59493c">5 V</text>
+<text class="m" x="-12" y="284" text-anchor="end" fill="#59493c">0 V</text>
+<text class="m" x="572" y="166" fill="#9c4f26">avg</text><text class="m" x="572" y="192" fill="#9c4f26">2.5 V</text></g></svg></div>
                     <p><b>Oscilloscope</b>Never at 2.5 V. It flips between 0 and 5 V.</p>
                   </div>
                 </div>
@@ -381,10 +384,10 @@
               <p>A good first system: a sensor read by an Arduino, sent over USB to a Pi, stored, and shown on a small web dashboard. When the numbers look wrong, a scope or logic analyzer on the bus tells you whether it’s the wiring, the timing or your code.</p>
               <figure class="fig">
                 <ol class="kit-flow">
-                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="20" width="60" height="44" rx="5"/><circle cx="60" cy="42" r="12" stroke="#9a7a38"/><path d="M42 64v18M54 64v18M66 64v18M78 64v18"/></svg><p><b>Temp sensor</b>Measures the room</p><span class="kit-link">I2C</span></li>
-                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="112" height="72" rx="6"/><rect x="40" y="38" width="44" height="22" rx="2"/><path d="M14 22h60M14 78h44" stroke-dasharray="2 5"/><rect x="0" y="30" width="18" height="16" rx="2" fill="#9a7a38" fill-opacity=".2" stroke="#9a7a38"/></svg><p><b>Arduino Uno</b>Reads and sends</p><span class="kit-link">USB serial</span></li>
-                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><circle cx="44" cy="52" r="18"/><circle cx="44" cy="52" r="4" fill="#9a7a38" stroke="none"/><path d="M14 20h70" stroke-dasharray="2 4"/><rect x="88" y="34" width="28" height="18" rx="2"/><rect x="88" y="58" width="28" height="18" rx="2"/></svg><p><b>Raspberry Pi 5</b>Stores the readings</p><span class="kit-link">Local network</span></li>
-                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><path d="M4 28h112"/><path d="M18 74l18-16 16 8 22-24 18 10 12-10" stroke="#9a7a38" stroke-width="2.6"/></svg><p><b>Dashboard</b>History in a browser</p></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="20" width="60" height="44" rx="5"/><circle cx="60" cy="42" r="12" stroke="#9c4f26"/><path d="M42 64v18M54 64v18M66 64v18M78 64v18"/></svg><p><b>Temp sensor</b>Measures the room</p><span class="kit-link">I2C</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="112" height="72" rx="6"/><rect x="40" y="38" width="44" height="22" rx="2"/><path d="M14 22h60M14 78h44" stroke-dasharray="2 5"/><rect x="0" y="30" width="18" height="16" rx="2" fill="#9c4f26" fill-opacity=".2" stroke="#9c4f26"/></svg><p><b>Arduino Uno</b>Reads and sends</p><span class="kit-link">USB serial</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><circle cx="44" cy="52" r="18"/><circle cx="44" cy="52" r="4" fill="#9c4f26" stroke="none"/><path d="M14 20h70" stroke-dasharray="2 4"/><rect x="88" y="34" width="28" height="18" rx="2"/><rect x="88" y="58" width="28" height="18" rx="2"/></svg><p><b>Raspberry Pi 5</b>Stores the readings</p><span class="kit-link">Local network</span></li>
+                  <li><svg class="kit-art " viewBox="-2 8 124 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="112" height="76" rx="6"/><path d="M4 28h112"/><path d="M18 74l18-16 16 8 22-24 18 10 12-10" stroke="#9c4f26" stroke-width="2.6"/></svg><p><b>Dashboard</b>History in a browser</p></li>
                 </ol>
                 <figcaption>A temperature monitor, end to end. The scope or logic analyzer goes on the I2C link.</figcaption>
               </figure>
@@ -395,22 +398,22 @@
                 <li><strong>A multi-sensor dashboard</strong> you’ll end up checking every morning.</li>
               </ul>
               <figure class="fig">
-                <div class="fig-frame"><svg class="kit-art " viewBox="-2 0 658 326" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Three square waves at 25, 50 and 75 percent duty cycle, with average voltages of 1.25, 2.5 and 3.75 volts"><g stroke="none"><text x="0" y="52" font-size="32" fill="#17171b" letter-spacing="-1">25%</text>
-<text class="m" x="0" y="76" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(64)</text>
-<text class="m" x="140" y="19" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="92" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
-<text class="m" x="578" y="74.5" font-size="14" fill="#9a7a38">≈ 1.25 V</text></g>
-<path d="M150 88H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 14H176.0V88H254.0V14H280.0V88H358.0V14H384.0V88H462.0V14H488.0V88H566.0" stroke="#17171b" stroke-width="2"/>
-<path d="M150 69.5H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="164" font-size="32" fill="#17171b" letter-spacing="-1">50%</text>
-<text class="m" x="0" y="188" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(128)</text>
-<text class="m" x="140" y="131" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="204" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
-<text class="m" x="578" y="168.0" font-size="14" fill="#9a7a38">≈ 2.50 V</text></g>
-<path d="M150 200H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 126H202.0V200H254.0V126H306.0V200H358.0V126H410.0V200H462.0V126H514.0V200H566.0" stroke="#17171b" stroke-width="2"/>
-<path d="M150 163.0H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="276" font-size="32" fill="#17171b" letter-spacing="-1">75%</text>
-<text class="m" x="0" y="300" font-size="11" fill="#767066" style="letter-spacing:0">analogWrite(191)</text>
-<text class="m" x="140" y="243" text-anchor="end" font-size="11.5" fill="#767066">5 V</text><text class="m" x="140" y="316" text-anchor="end" font-size="11.5" fill="#767066">0 V</text>
-<text class="m" x="578" y="261.5" font-size="14" fill="#9a7a38">≈ 3.75 V</text></g>
-<path d="M150 312H566" stroke="#17171b" stroke-opacity=".16"/><path d="M150 238H228.0V312H254.0V238H332.0V312H358.0V238H436.0V312H462.0V238H540.0V312H566.0" stroke="#17171b" stroke-width="2"/>
-<path d="M150 256.5H566" stroke="#9a7a38" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
+                <div class="fig-frame"><svg class="kit-art " viewBox="-2 0 658 326" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Three square waves at 25, 50 and 75 percent duty cycle, with average voltages of 1.25, 2.5 and 3.75 volts"><g stroke="none"><text x="0" y="52" font-size="32" fill="#32271f" letter-spacing="-1">25%</text>
+<text class="m" x="0" y="76" font-size="11" fill="#735f4e" style="letter-spacing:0">analogWrite(64)</text>
+<text class="m" x="140" y="19" text-anchor="end" font-size="11.5" fill="#735f4e">5 V</text><text class="m" x="140" y="92" text-anchor="end" font-size="11.5" fill="#735f4e">0 V</text>
+<text class="m" x="578" y="74.5" font-size="14" fill="#9c4f26">≈ 1.25 V</text></g>
+<path d="M150 88H566" stroke="#32271f" stroke-opacity=".16"/><path d="M150 14H176.0V88H254.0V14H280.0V88H358.0V14H384.0V88H462.0V14H488.0V88H566.0" stroke="#32271f" stroke-width="2"/>
+<path d="M150 69.5H566" stroke="#9c4f26" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="164" font-size="32" fill="#32271f" letter-spacing="-1">50%</text>
+<text class="m" x="0" y="188" font-size="11" fill="#735f4e" style="letter-spacing:0">analogWrite(128)</text>
+<text class="m" x="140" y="131" text-anchor="end" font-size="11.5" fill="#735f4e">5 V</text><text class="m" x="140" y="204" text-anchor="end" font-size="11.5" fill="#735f4e">0 V</text>
+<text class="m" x="578" y="168.0" font-size="14" fill="#9c4f26">≈ 2.50 V</text></g>
+<path d="M150 200H566" stroke="#32271f" stroke-opacity=".16"/><path d="M150 126H202.0V200H254.0V126H306.0V200H358.0V126H410.0V200H462.0V126H514.0V200H566.0" stroke="#32271f" stroke-width="2"/>
+<path d="M150 163.0H566" stroke="#9c4f26" stroke-width="2" stroke-dasharray="8 6"/><g stroke="none"><text x="0" y="276" font-size="32" fill="#32271f" letter-spacing="-1">75%</text>
+<text class="m" x="0" y="300" font-size="11" fill="#735f4e" style="letter-spacing:0">analogWrite(191)</text>
+<text class="m" x="140" y="243" text-anchor="end" font-size="11.5" fill="#735f4e">5 V</text><text class="m" x="140" y="316" text-anchor="end" font-size="11.5" fill="#735f4e">0 V</text>
+<text class="m" x="578" y="261.5" font-size="14" fill="#9c4f26">≈ 3.75 V</text></g>
+<path d="M150 312H566" stroke="#32271f" stroke-opacity=".16"/><path d="M150 238H228.0V312H254.0V238H332.0V312H358.0V238H436.0V312H462.0V238H540.0V312H566.0" stroke="#32271f" stroke-width="2"/>
+<path d="M150 256.5H566" stroke="#9c4f26" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
                 <figcaption>Duty cycle sets the average voltage: 5 V times the share of time the pin is high.<span class="fig-hint"> Scroll sideways to see it all.</span></figcaption>
               </figure>
 
@@ -466,7 +469,7 @@
                   <h2>Written by Peter Ishak</h2>
                   <p>Software developer and electrical engineer. I design and build LarkLaunch, LarkBeat, LarkVeo and Roadmapit, and run most of them on a Linux server I manage myself.</p>
                   <div class="links">
-                    <a class="link" href="/#journey">My building journey</a>
+                    <a class="link" href="/#build-log">My building journey</a>
                     <a class="link" href="/picks/">Tools I recommend</a>
                   </div>
                 </div>
@@ -481,64 +484,108 @@
         </div>
       </div>
     </article>
+
+    <!-- @newsletter blog-electronics-homelab -->
+    <section class="section surface-white newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap">
+        <div class="nl-card">
+          <div class="nl-copy">
+            <h2 class="nl-title" id="newsletter-title">One useful email a week.</h2>
+            <p>What I built, what broke, and one thing worth trying at your desk or on your bench. It's free, and you can leave with one click.</p>
+          </div>
+          <form class="nl-form" data-newsletter="blog-electronics-homelab" novalidate>
+            <label for="nl-email">Your email</label>
+            <div class="nl-row">
+              <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl-note nl-status">
+              <button class="btn-primary" type="submit">Sign me up</button>
+            </div>
+            <div class="nl-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <p class="nl-note" id="nl-note">Your email is only used for this newsletter.</p>
+            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- /@newsletter -->
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- @footer -->
   <footer class="site-footer surface-charcoal">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <svg class="brand-mark" aria-hidden="true"><use href="#pi-mark"/></svg>
-          <p>Software applications developer, digital product designer, and electrical engineer — building small, enduring products that do one job well.</p>
-          <a class="footer-email mono" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+          <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+          <p>I'm Peter, an electrical engineer who builds software. I make small products and try to have each one do a single job well.</p>
+          <a class="footer-email" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
         </div>
 
         <div class="footer-col">
-          <h4 class="mono">Work</h4>
+          <h2>Explore</h2>
           <ul>
-            <li><a href="https://larklaunch.com" data-go="larklaunch" target="_blank" rel="noopener">LarkLaunch</a></li>
-            <li><a href="https://larkbeat.com" data-go="larkbeat" target="_blank" rel="noopener">LarkBeat</a></li>
-            <li><a href="https://larkveo.com" data-go="larkveo" target="_blank" rel="noopener">LarkVeo</a></li>
-            <li><a href="https://roadmapit.xyz" data-go="roadmapit" target="_blank" rel="noopener">Roadmapit</a></li>
+            <li><a href="/work/">All projects</a></li>
+            <li><a href="/tools/">Free tools</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="mono">Personal</h4>
+          <h2>Personal</h2>
           <ul>
-            <li><a href="mailto:peterishak.dev@gmail.com">Email</a></li>
             <li><a href="https://x.com/peteriishak" data-go="x" target="_blank" rel="noopener me">X</a></li>
             <li><a href="https://www.linkedin.com/in/peteriishak" data-go="linkedin" target="_blank" rel="noopener me">LinkedIn</a></li>
             <li><a href="https://github.com/peteriishak" data-go="github" target="_blank" rel="noopener me">GitHub</a></li>
-            <li><a href="/blog/">Blog</a></li>
-            <li><a href="/picks/">Picks</a></li>
+            <li><a href="https://medium.com/@peteriishak" data-go="medium" target="_blank" rel="noopener me">Medium</a></li>
             <li><a href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener me">Buy me a coffee</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="mono">LarkLabs</h4>
+          <h2>LarkLabs</h2>
           <ul>
-            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
-            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://www.youtube.com/@bylarklabs" data-go="youtube" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
           </ul>
         </div>
       </div>
-    </div>
 
-    <div class="wordmark" aria-hidden="true">PETER ISHAK<i class="pixel-dot"></i></div>
+      <div class="build-log" id="build-log">
+        <div class="bl-head">
+          <h2>Build log</h2>
+          <p>The big moments, newest first.</p>
+        </div>
+        <ol class="bl-list">
+          <li><time datetime="2026-12">Dec 2026</time><h3>Free tools and a newsletter</h3><p>Ten free tools, a weekly email, and this site moved to my own server.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>Writing it down</h3><p>The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>A new look for LarkLaunch</h3><p>New brand, new fonts and a calmer sign-in page.</p></li>
+          <li><time datetime="2026-12">Dec 2026</time><h3>SignalBee launches</h3><p>It finds people on Reddit who are asking for what you sell. First commit to paid launch in under a week.</p></li>
+        </ol>
+        <details class="bl-more">
+          <summary>Earlier in 2026</summary>
+          <ol class="bl-list">
+            <li><time datetime="2026-12">Dec 2026</time><h3>Roadmapit, redesigned</h3><p>A new identity, a dashboard that starts with a chat, and roadmaps written by Claude.</p></li>
+            <li><time datetime="2026-11">Nov 2026</time><h3>Code in the open</h3><p>Diskwise, PrintForge, LarkAura and this website get public repositories.</p></li>
+            <li><time datetime="2026-11">Nov 2026</time><h3>Onto my own server</h3><p>LarkBeat moves to Postgres on a server I run myself.</p></li>
+            <li><time datetime="2026-10">Oct 2026</time><h3>LarkLaunch 2.0</h3><p>A rebuilt launch board, plus Larky: paste a link and it drafts the listing for you.</p></li>
+            <li><time datetime="2026-10">Oct 2026</time><h3>Three products, one studio</h3><p>LarkLaunch, LarkBeat and LarkVeo come together as LarkLabs.</p></li>
+            <li><time datetime="2026-08">Aug 2026</time><h3>Roadmapit turns social</h3><p>Profiles, stars and forks, so one person's roadmap can start another's.</p></li>
+            <li><time datetime="2026-02">Feb 2026</time><h3>Roadmapit 1.0</h3><p>Describe what you want to learn and get a plan. First commit to 1.0 in two days.</p></li>
+          </ol>
+        </details>
+      </div>
 
-    <div class="wrap">
       <div class="footer-base">
-        <span class="mono">© 2026 Peter Ishak</span>
-        <a class="mono top-link" href="#top">Back to top</a>
+        <span>© 2026 Peter Ishak</span>
+        <a class="top-link" href="#top">Back to top</a>
       </div>
     </div>
   </footer>
+  <!-- /@footer -->
 
   <span class="visually-hidden" id="share-live" role="status" aria-live="polite"></span>
-  <script src="/script.js?v=11" defer></script>
-  <script src="/track.js?v=1" defer></script>
+  <script src="/script.js?v=a8d3f293" defer></script>
+  <script src="/track.js?v=1909e100" defer></script>
 </body>
 </html>
