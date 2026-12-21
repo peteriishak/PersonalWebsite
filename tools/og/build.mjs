@@ -387,25 +387,24 @@ const homeCard = () =>
      </div>`
   );
 
-// X prints the page title over the bottom-left corner of the image, so nothing goes there.
+// Everything sits in the middle: LinkedIn's Featured section crops the card to about 1.4:1
+// (and some apps to a square) from the center, and X prints the title over the bottom-left.
 const meCard = () =>
   page(
     `body { background: #ece6d9; }
-     .me-dragon { position: absolute; right: 52px; bottom: 34px; width: 780px; height: auto; }
-     .me-top { position: absolute; left: 64px; top: 44px; right: 64px; display: flex; align-items: center; gap: 34px; }
-     .me-top img { width: 160px; height: 160px; border-radius: 50%; border: 5px solid #faf8f4; }
-     .me-top h1 { font-size: 96px; line-height: 1; letter-spacing: -.05em; font-weight: 500; }
-     .me-top p { margin-top: 12px; font-size: 30px; letter-spacing: -.012em; color: #4b4842; }
-     .me-top .url { align-self: flex-start; margin: 16px 0 0 auto; font-size: 20px; }`,
-    `<img class="me-dragon" src="${fileUrl("assets/art/dragon.svg")}" alt="">
-     <div class="me-top">
+     .me-top { position: absolute; left: 0; right: 0; top: 56px; display: flex; justify-content: center; align-items: center; gap: 28px; }
+     .me-top img { width: 132px; height: 132px; border-radius: 50%; border: 5px solid #faf8f4; }
+     .me-top h1 { font-size: 84px; line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+     .me-top p { margin-top: 10px; font-size: 27px; letter-spacing: -.012em; color: #4b4842; }
+     .me-dragon { position: absolute; left: 50%; top: 248px; width: 640px; height: auto; transform: translateX(-50%); }`,
+    `<div class="me-top">
        <img src="${fileUrl("assets/me/avatar.webp")}" alt="">
        <div>
          <h1>Peter Ishak<i class="pixel-dot"></i></h1>
          <p>All my links in one place.</p>
        </div>
-       <span class="url">peterishak.dev<b>/me</b></span>
-     </div>`
+     </div>
+     <img class="me-dragon" src="${fileUrl("assets/art/dragon.svg")}" alt="">`
   );
 
 const postArt = (p, width) =>

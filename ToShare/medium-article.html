@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Medium article: electronics lab</title>
+<style>
+body{max-width:700px;margin:0 auto;padding:24px 20px 80px;font:19px/1.6 Georgia,serif;color:#222;background:#fff}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.2}h2{margin-top:2em}
+.bar{position:sticky;top:0;background:#fff;padding:12px 0;border-bottom:1px solid #ddd;font:15px system-ui;display:flex;gap:14px;align-items:center}
+button{font:600 15px system-ui;padding:10px 18px;border:0;border-radius:99px;background:#17171b;color:#fff;cursor:pointer}
+</style></head><body>
+<div class="bar"><button id="b">Copy article</button><span id="m">Then paste it into a new Medium story.</span></div>
+<article id="a">
+<h1>How to Actually Build an Electronics Lab at Home</h1>
+<h3>What to buy first, what can wait, and what to build once the desk is ready</h3>
+<p>[IMAGE: 01-cover.png]</p>
+<p>You don't need a spare room or a wall of equipment to have an electronics lab at home. You need a desk where a half-finished circuit can sit overnight without anyone moving it.</p>
+<p>That matters more than any tool on this list. If you have to unpack everything each time, you'll stop doing it. If it's all still plugged in from yesterday, ten minutes after dinner is enough to get something done.</p>
+<p>This is the order I'd do it in.</p>
+<p><em>About the links: the product links go to the picks page on my website, where some are affiliate links. If you buy through one, I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</em></p>
+
+<h2>1. Set up the desk first</h2>
+<p>Before you buy anything, split the desk into four areas:</p>
+<ul>
+<li><strong>Development:</strong> laptop, boards and cables.</li>
+<li><strong>Prototyping:</strong> breadboards, jumper wires and parts.</li>
+<li><strong>Measurement:</strong> multimeter, scope and power supply.</li>
+<li><strong>Storage:</strong> drawers for everything else.</li>
+</ul>
+<p>Storage sounds like the boring one until you've spent 20 minutes looking for a resistor you <em>know</em> you own. Label the drawers.</p>
+<p>[IMAGE: 02-workspace-zones.png]</p>
+<p><em>One desk, four zones.</em></p>
+
+<h2>2. Raspberry Pi 5</h2>
+<p>It's a full Linux computer the size of a credit card. Use it for Python hardware projects, a small server, some automation, or collecting data from things on your network.</p>
+<p>Get the proper 27 W USB-C power supply with it. On a weaker one, the Pi limits the power going to its USB ports, and you can lose an evening debugging code that was fine all along.</p>
+<p>The kit I'd get is the <a href="https://peterishak.dev/picks/#raspberry-pi-5-kit">Raspberry Pi 5 Starter Kit PRO</a>.</p>
+<p>[IMAGE: 03-raspberry-pi-5.jpg]</p>
+<p><em>Raspberry Pi 5 with the active cooler. Photo: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_with_active_cooler.jpg">SimonWaldherr</a>, CC BY 4.0, resized.</em></p>
+
+<h2>3. Arduino Starter Kit</h2>
+<p>If you've never touched a microcontroller, start here. The <a href="https://peterishak.dev/picks/#arduino-starter-kit">official Arduino Starter Kit</a> has an Uno, a box of parts and a project book, so you don't have to work out what to order.</p>
+<p>You write a bit of code, upload it, see what happens, then change one thing and try again. Do that enough times and hardware stops feeling mysterious.</p>
+<p>[IMAGE: 04-arduino-uno.jpg]</p>
+<p><em>The Arduino Uno. Photo: <a href="https://commons.wikimedia.org/wiki/File:Hello_Arduino.jpg">Ville Säävuori</a>, CC BY-SA 2.0, resized.</em></p>
+
+<h2>4. Oscilloscope</h2>
+<p>A multimeter gives you one number. A scope shows you how the signal changes over time, and that's often where the bug is hiding.</p>
+<p>Take a 5 V Arduino pin running PWM at 50%. A multimeter will read about 2.5 V, which looks perfectly reasonable. But the pin is never at 2.5 V. It's jumping between 0 and 5 V roughly 490 times a second, and the meter is just showing you the average.</p>
+<p>[IMAGE: 05-multimeter-vs-scope.png]</p>
+<p><em>Same pin, two answers. This is an Arduino Uno running analogWrite(9, 128).</em></p>
+<p>My pick is the <a href="https://peterishak.dev/picks/#oscilloscope">Siglent SDS1202X-E</a>. It's a 200 MHz scope with two channels, and it can decode I2C, SPI and UART on screen. You won't need one on day one, though. Wait until a project gets stuck without it.</p>
+
+<h2>5. Bench power supply</h2>
+<p>A bench supply lets you choose the voltage. The part you'll be grateful for is the current limit.</p>
+<p>Set it low before you power a new circuit for the first time. If you've wired something wrong, the supply hits the limit instead of cooking your parts. That won't make a bad connection safe, but it does keep the damage down.</p>
+<p>The one on my list is the <a href="https://peterishak.dev/picks/#bench-power-supply">Jesverty SPS-3010</a>, which goes up to 30 V and 10 A.</p>
+<p>[IMAGE: 06-bench-power-supply.jpg]</p>
+<p><em>A typical bench supply, with current on the left and voltage on the right. Photo: <a href="https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg">Derrick Parker</a>, CC0.</em></p>
+
+<h2>6. Sensors and the small stuff</h2>
+<p>A mixed sensor kit is a cheap way to try a lot of ideas. The <a href="https://peterishak.dev/picks/#sensor-kit">KEYESTUDIO 37-in-1</a> covers temperature, humidity, light, sound, motion and distance.</p>
+<p>Then there are the basics you'll reach for every time you sit down:</p>
+<ul>
+<li>Breadboards and jumper wires</li>
+<li>Resistors, capacitors, LEDs and transistors</li>
+<li>A multimeter</li>
+<li>Flush cutters and small screwdrivers</li>
+</ul>
+<p>Buy more jumper wires than you think you need.</p>
+
+<h2>7. Software</h2>
+<p>All of these are free:</p>
+<ul>
+<li><strong><a href="https://www.arduino.cc/en/software">Arduino IDE</a></strong> for writing and uploading code.</li>
+<li><strong><a href="https://www.kicad.org/">KiCad</a></strong> for schematics and PCB design.</li>
+<li><strong>VS Code with <a href="https://platformio.org/">PlatformIO</a></strong> for when the Arduino IDE starts to feel small.</li>
+<li><strong><a href="https://sigrok.org/wiki/PulseView">PulseView</a></strong> for reading signals from a cheap logic analyzer.</li>
+</ul>
+
+<h2>8. Put it together</h2>
+<p>For a first real project, I'd build a temperature monitor. The Arduino reads the sensor and sends the numbers to the Pi over USB. The Pi stores them and shows them on a small web page.</p>
+<p>It's a simple idea, but it uses almost everything on the desk. And when the readings look wrong, you can put a scope or logic analyzer on the sensor's wires and find out if it's the wiring, the timing or your code.</p>
+<p>[IMAGE: 07-temperature-monitor-flow.png]</p>
+<p><em>The whole thing, from sensor to browser.</em></p>
+<p>If that's too much for a first weekend, try one of these:</p>
+<ul>
+<li><strong>An automatic night light</strong> with a light sensor and an LED.</li>
+<li><strong>PWM on a scope.</strong> Change the duty cycle and watch the waveform follow.</li>
+</ul>
+<p>Once the temperature monitor works, add more sensors to it. You'll end up checking that page every morning.</p>
+
+<h2>9. Safety</h2>
+<ul>
+<li>Check polarity and voltage ratings before you power anything.</li>
+<li>Set a current limit, and disconnect the power before you rewire.</li>
+<li>Open a window or run a fan when you solder.</li>
+<li>Leave mains voltage alone unless you're trained for it.</li>
+</ul>
+<p>One more that catches people out: <strong>know where your scope's ground clip is going.</strong> On most bench scopes that clip is tied to earth. Put it on the wrong point and you've made a short circuit straight through the scope.</p>
+
+<h2>10. Build it in stages</h2>
+<p>You don't have to buy all of this at once, and you shouldn't. Upgrade when a project needs it.</p>
+<p><strong>Stage 1, get started:</strong> a Raspberry Pi or an Arduino, a breadboard, jumper wires, a basic sensor kit and a multimeter.</p>
+<p><strong>Stage 2, measure properly:</strong> a bench power supply, an oscilloscope, decent storage, and a few more sensors and boards.</p>
+<p><strong>Stage 3, expand:</strong> a logic analyzer, a soldering station, your own PCBs and other microcontrollers.</p>
+<p>[IMAGE: 08-three-stage-roadmap.png]</p>
+<p><em>Stage 1 is enough to start this week.</em></p>
+<p>Your lab doesn't have to be perfect. Clear the desk, plug in one board and build something small on it.</p>
+<p>What's on your bench right now, or what would you buy first? Tell me in the comments.</p>
+<p><strong>More from me</strong></p>
+<ul>
+<li>Everything I mentioned here, plus the rest of the tools I recommend, is on my <a href="https://peterishak.dev/picks/#hardware">picks page</a>.</li>
+<li>I write more guides like this on <a href="https://peterishak.dev/blog/">my blog</a>, where an <a href="https://peterishak.dev/blog/electronics-homelab/">earlier version of this one</a> lives.</li>
+</ul>
+</article>
+<script>
+document.getElementById("b").onclick=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("a"));
+const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand("copy");s.removeAllRanges();
+document.getElementById("m").textContent=ok?"Copied. Paste it into a new Medium story.":"Could not copy. Select the text and press Ctrl+C.";};
+</script></body></html>
