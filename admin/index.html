@@ -10,65 +10,65 @@
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=1ec4d2ac">
   <link rel="stylesheet" href="/site.css?v=aba767e0">
-  <link rel="stylesheet" href="/admin/admin.css?v=be1cd098">
+  <link rel="stylesheet" href="/admin/admin.css?v=73eac7dd">
 </head>
-<body class="ad-page">
-  <main class="ad-login" id="login" hidden>
+<body class="panel-page">
+  <main class="panel-login" id="login" hidden>
     <form id="login-form">
       <h1>Admin</h1>
       <input type="text" name="username" value="peter" autocomplete="username" hidden>
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required>
       <button class="btn-primary" type="submit">Sign in</button>
-      <p class="ad-error" id="login-error" role="alert"></p>
+      <p class="panel-error" id="login-error" role="alert"></p>
     </form>
   </main>
 
   <div id="app" hidden>
-    <header class="ad-top">
-      <div class="ad-wrap">
-        <a class="ad-home" href="/">peterishak.dev</a>
-        <nav class="ad-tabs" aria-label="Admin">
+    <header class="panel-top">
+      <div class="panel-wrap">
+        <a class="panel-home" href="/">peterishak.dev</a>
+        <nav class="panel-tabs" aria-label="Admin">
           <a href="#analytics">Analytics</a>
           <a href="#subscribers">Subscribers</a>
           <a href="#issues">Newsletter</a>
         </nav>
-        <button type="button" class="ad-out" id="sign-out">Sign out</button>
+        <button type="button" class="panel-out" id="sign-out">Sign out</button>
       </div>
     </header>
 
-    <main class="ad-wrap">
+    <main class="panel-wrap">
       <!-- Analytics -->
       <section id="view-analytics" hidden>
-        <div class="ad-head">
+        <div class="panel-head">
           <h1>Analytics</h1>
-          <div class="ad-filters">
-            <div class="ad-seg" role="group" aria-label="Date range">
+          <div class="panel-filters">
+            <div class="panel-seg" role="group" aria-label="Date range">
               <button type="button" data-days="1">Today</button>
               <button type="button" data-days="7">7 days</button>
               <button type="button" data-days="30">30 days</button>
               <button type="button" data-days="90">90 days</button>
             </div>
             <label><span class="visually-hidden">Page</span><select id="f-page"></select></label>
-            <button type="button" class="ad-btn" id="refresh">Refresh</button>
+            <button type="button" class="panel-btn" id="refresh">Refresh</button>
           </div>
         </div>
-        <p class="ad-error" id="an-error" role="alert"></p>
+        <p class="panel-error" id="an-error" role="alert"></p>
         <div id="report">
-          <div class="ad-tiles" id="tiles" role="group" aria-label="Choose what the chart shows"></div>
-          <section class="ad-card">
-            <div class="ad-card-head"><h2 id="chart-title"></h2><p class="ad-key" id="chart-key"></p></div>
-            <div class="ad-chart" id="chart"></div>
-            <details><summary>Show as a table</summary><div class="ad-scroll" id="chart-table"></div></details>
+          <div class="panel-tiles" id="tiles" role="group" aria-label="Choose what the chart shows"></div>
+          <section class="panel-card">
+            <div class="panel-card-head"><h2 id="chart-title"></h2><p class="panel-key" id="chart-key"></p></div>
+            <div class="panel-chart" id="chart"></div>
+            <details><summary>Show as a table</summary><div class="panel-scroll" id="chart-table"></div></details>
           </section>
-          <div class="ad-grid">
-            <section class="ad-card"><h2>Pages</h2><p class="ad-sub">Visitors. Click one to look at it alone.</p><ol class="ad-list" id="l-pages"></ol></section>
-            <section class="ad-card"><h2>Where visitors came from</h2><p class="ad-sub">Visitors</p><ol class="ad-list" id="l-source"></ol></section>
-            <section class="ad-card"><h2>Countries</h2><p class="ad-sub">Visitors</p><ol class="ad-list" id="l-country"></ol></section>
-            <section class="ad-card"><h2>Devices</h2><p class="ad-sub">Visitors</p><ol class="ad-list" id="l-device"></ol></section>
+          <div class="panel-grid">
+            <section class="panel-card"><h2>Pages</h2><p class="panel-sub">Visitors. Click one to look at it alone.</p><ol class="panel-list" id="l-pages"></ol></section>
+            <section class="panel-card"><h2>Where visitors came from</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-source"></ol></section>
+            <section class="panel-card"><h2>Countries</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-country"></ol></section>
+            <section class="panel-card"><h2>Devices</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-device"></ol></section>
           </div>
-          <section class="ad-card">
-            <div class="ad-card-head">
+          <section class="panel-card">
+            <div class="panel-card-head">
               <h2>Clicked links</h2>
               <label><span class="visually-hidden">Type of click</span>
                 <select id="f-kind">
@@ -80,73 +80,73 @@
                 </select>
               </label>
             </div>
-            <div class="ad-scroll"><table class="ad-table"><thead><tr><th>Link</th><th class="num">Clicks</th><th class="num">People</th><th>Last click</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody id="links"></tbody></table></div>
-            <button type="button" class="ad-btn" id="links-more" hidden></button>
+            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Link</th><th class="num">Clicks</th><th class="num">People</th><th>Last click</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody id="links"></tbody></table></div>
+            <button type="button" class="panel-btn" id="links-more" hidden></button>
           </section>
-          <section class="ad-card">
+          <section class="panel-card">
             <h2>Latest clicks</h2>
-            <div class="ad-scroll"><table class="ad-table"><thead><tr><th>When</th><th>Link</th><th>Page</th><th>Spot</th><th>Came from</th><th>Country</th><th>Device</th></tr></thead><tbody id="recent"></tbody></table></div>
+            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>When</th><th>Link</th><th>Page</th><th>Spot</th><th>Came from</th><th>Country</th><th>Device</th></tr></thead><tbody id="recent"></tbody></table></div>
           </section>
-          <p class="ad-note" id="note"></p>
+          <p class="panel-note" id="note"></p>
         </div>
       </section>
 
       <!-- Subscribers -->
       <section id="view-subscribers" hidden>
-        <div class="ad-head">
+        <div class="panel-head">
           <h1>Subscribers</h1>
-          <div class="ad-filters">
+          <div class="panel-filters">
             <label><span class="visually-hidden">Search subscribers</span><input type="search" id="s-search" placeholder="Search by email"></label>
-            <a class="ad-btn" href="/api/admin/subscribers.csv" download>Download CSV</a>
+            <a class="panel-btn" href="/api/admin/subscribers.csv" download>Download CSV</a>
           </div>
         </div>
-        <p class="ad-error" id="su-error" role="alert"></p>
-        <div class="ad-tiles ad-tiles-3" id="su-tiles"></div>
-        <section class="ad-card">
-          <div class="ad-scroll"><table class="ad-table"><thead><tr><th>Email</th><th>Status</th><th>Signed up on</th><th>Joined</th><th><span class="visually-hidden">Delete</span></th></tr></thead><tbody id="su-rows"></tbody></table></div>
+        <p class="panel-error" id="su-error" role="alert"></p>
+        <div class="panel-tiles panel-tiles-3" id="su-tiles"></div>
+        <section class="panel-card">
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Email</th><th>Status</th><th>Signed up on</th><th>Joined</th><th><span class="visually-hidden">Delete</span></th></tr></thead><tbody id="su-rows"></tbody></table></div>
         </section>
       </section>
 
       <!-- Issues -->
       <section id="view-issues" hidden>
-        <div class="ad-head">
+        <div class="panel-head">
           <h1>Newsletter</h1>
           <button type="button" class="btn-primary" id="new-issue">Write an issue</button>
         </div>
-        <p class="ad-error" id="is-error" role="alert"></p>
-        <p class="ad-info" id="is-setup" hidden></p>
-        <form class="ad-card ad-editor" id="editor" hidden>
+        <p class="panel-error" id="is-error" role="alert"></p>
+        <p class="panel-info" id="is-setup" hidden></p>
+        <form class="panel-card panel-editor" id="editor" hidden>
           <label for="is-subject">Subject</label>
           <input type="text" id="is-subject" maxlength="200">
           <label for="is-body">Text</label>
           <textarea id="is-body" rows="16"></textarea>
-          <p class="ad-sub">Leave an empty line between paragraphs. Use ## for a heading, - for a list, **bold**, and [text](https://link) for links.</p>
-          <div class="ad-actions">
-            <button type="submit" class="ad-btn">Save draft</button>
-            <button type="button" class="ad-btn" id="is-delete">Delete draft</button>
-            <span class="ad-gap"></span>
+          <p class="panel-sub">Leave an empty line between paragraphs. Use ## for a heading, - for a list, **bold**, and [text](https://link) for links.</p>
+          <div class="panel-actions">
+            <button type="submit" class="panel-btn">Save draft</button>
+            <button type="button" class="panel-btn" id="is-delete">Delete draft</button>
+            <span class="panel-gap"></span>
             <label class="visually-hidden" for="is-test">Send a test to</label>
             <input type="email" id="is-test" placeholder="Your email" autocomplete="email">
-            <button type="button" class="ad-btn" id="is-send-test">Send me a test</button>
+            <button type="button" class="panel-btn" id="is-send-test">Send me a test</button>
             <button type="button" class="btn-primary" id="is-send">Send to everyone</button>
           </div>
-          <div class="ad-confirm" id="is-confirm" hidden>
+          <div class="panel-confirm" id="is-confirm" hidden>
             <p id="is-confirm-text"></p>
             <button type="button" class="btn-primary" id="is-yes">Yes, send it</button>
-            <button type="button" class="ad-btn" id="is-no">Not yet</button>
+            <button type="button" class="panel-btn" id="is-no">Not yet</button>
           </div>
           <p id="is-status" role="status" aria-live="polite"></p>
         </form>
-        <section class="ad-card">
-          <div class="ad-scroll"><table class="ad-table"><thead><tr><th>Subject</th><th>Status</th><th class="num">Delivered</th><th class="num">Failed</th><th>Date</th></tr></thead><tbody id="is-rows"></tbody></table></div>
+        <section class="panel-card">
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Subject</th><th>Status</th><th class="num">Delivered</th><th class="num">Failed</th><th>Date</th></tr></thead><tbody id="is-rows"></tbody></table></div>
         </section>
       </section>
     </main>
   </div>
 
-  <noscript><p class="ad-note">This page needs JavaScript.</p></noscript>
-  <div class="ad-tip" id="tip" hidden></div>
+  <noscript><p class="panel-note">This page needs JavaScript.</p></noscript>
+  <div class="panel-tip" id="tip" hidden></div>
   <span class="visually-hidden" id="live" role="status" aria-live="polite"></span>
-  <script type="module" src="/admin/admin.js?v=99e83152"></script>
+  <script type="module" src="/admin/admin.js?v=68760964"></script>
 </body>
 </html>

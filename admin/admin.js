@@ -103,7 +103,7 @@ const drawTiles = (s) => {
       note.textContent = d ? `${d > 0 ? "Up" : "Down"} ${num.format(Math.abs(d))}%, was ${m.show(old)}` : "No change";
       note.className = d > 0 ? "up" : d < 0 ? "down" : "";
     }
-    const tile = el("button", { type: "button", className: "ad-tile" }, el("span", { textContent: m.name }), el("b", { textContent: m.show(now) }), note);
+    const tile = el("button", { type: "button", className: "panel-tile" }, el("span", { textContent: m.name }), el("b", { textContent: m.show(now) }), note);
     tile.setAttribute("aria-pressed", String(metric === key));
     tile.addEventListener("click", () => { metric = key; draw(); $("tiles").querySelector('[aria-pressed="true"]').focus(); });
     return tile;
@@ -181,7 +181,7 @@ const drawChart = (s) => {
     svg.append(hit);
   });
   $("chart").append(svg);
-  $("chart-table").append(el("table", { className: "ad-table" },
+  $("chart-table").append(el("table", { className: "panel-table" },
     el("thead", {}, el("tr", {}, ...[hourly ? "Hour" : "Day", m.name, "Compared with", m.name].map((t, i) => el("th", { textContent: t, className: i % 2 ? "num" : "" })))),
     el("tbody", {}, ...[...list].reverse().map((d) => el("tr", {}, ...[d.label, m.show(d.now), d.oldLabel, m.show(d.old)].map((t, i) => el("td", { textContent: t, className: i % 2 ? "num" : "" })))))));
 };
@@ -297,7 +297,7 @@ const drawPeople = () => {
       await api(`subscribers/${p.id}`, "DELETE");
       await loadPeople();
     }));
-    return el("tr", {}, el("td", { textContent: p.email }), el("td", {}, el("span", { className: `ad-pill${p.status === "active" ? " good" : ""}`, textContent: p.status === "active" ? "Subscribed" : "Left" })),
+    return el("tr", {}, el("td", { textContent: p.email }), el("td", {}, el("span", { className: `panel-pill${p.status === "active" ? " good" : ""}`, textContent: p.status === "active" ? "Subscribed" : "Left" })),
       el("td", { textContent: title(p.source) }), el("td", { textContent: date(p.created_at) }), el("td", {}, b));
   }) : [el("tr", {}, el("td", { className: "none", colSpan: 5, textContent: people.length ? "Nobody matches that search." : "Nobody has signed up yet. New sign-ups appear here right away." }))]));
 };
@@ -305,7 +305,7 @@ const loadPeople = guard("su-error", async () => {
   const got = await api("subscribers");
   people = got.subscribers;
   $("su-tiles").replaceChildren(...[["Subscribed", got.counts.active], ["Joined in the last 7 days", got.counts.week], ["Left", got.counts.left]].map(([k, n]) =>
-    el("div", { className: "ad-tile" }, el("span", { textContent: k }), el("b", { textContent: num.format(n) }))));
+    el("div", { className: "panel-tile" }, el("span", { textContent: k }), el("b", { textContent: num.format(n) }))));
   drawPeople();
 });
 $("s-search").addEventListener("input", drawPeople);
@@ -345,7 +345,7 @@ const loadIssues = guard("is-error", async () => {
       name.append(b);
     } else name.append(i.subject);
     const label = { draft: "Draft", sending: `Sending, ${i.delivered + i.failed} of ${i.total}`, sent: "Sent" }[i.status];
-    return el("tr", {}, name, el("td", {}, el("span", { className: `ad-pill${i.status === "sent" ? " good" : ""}`, textContent: label })),
+    return el("tr", {}, name, el("td", {}, el("span", { className: `panel-pill${i.status === "sent" ? " good" : ""}`, textContent: label })),
       el("td", { className: "num", textContent: num.format(i.delivered) }), el("td", { className: "num", textContent: num.format(i.failed) }), el("td", { textContent: date(i.sent_at || i.updated_at) }));
   }) : [el("tr", {}, el("td", { className: "none", colSpan: 5, textContent: "Nothing written yet. Start with Write an issue." }))]));
   clearTimeout(polling);
@@ -397,7 +397,7 @@ const VIEWS = { analytics: loadAnalytics, subscribers: loadPeople, issues: loadI
 const route = () => {
   const view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "analytics";
   for (const v of Object.keys(VIEWS)) $(`view-${v}`).hidden = v !== view;
-  document.querySelectorAll(".ad-tabs a").forEach((a) => (a.hash === `#${view}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  document.querySelectorAll(".panel-tabs a").forEach((a) => (a.hash === `#${view}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   VIEWS[view]();
 };
 function showLogin() { $("app").hidden = true; $("login").hidden = false; $("password").focus(); }
