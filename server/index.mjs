@@ -78,7 +78,9 @@ const server = http.createServer((req, res) => {
 
 await migrate();
 resumeSending();
-server.listen(PORT, HOST, () => console.log(`Listening on http://${HOST}:${PORT}`));
+// Coolify sets HOST=0.0.0.0, which is IPv4 only, but its health check asks for localhost over IPv6.
+// Without a host, Node listens on both.
+server.listen(PORT, HOST === "0.0.0.0" ? undefined : HOST, () => console.log(`Listening on http://${HOST}:${PORT}`));
 
 for (const signal of ["SIGTERM", "SIGINT"]) {
   process.on(signal, () => {
