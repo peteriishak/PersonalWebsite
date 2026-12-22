@@ -2125,7 +2125,7 @@ ul, ol {
 
 .pick-grid--software { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pick-grid--hardware { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.pick-grid--books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick-grid--books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .pick-card {
   display: flex;
