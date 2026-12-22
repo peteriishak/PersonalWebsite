@@ -89,9 +89,11 @@
   .pb-hero { grid-template-columns: minmax(0, 1fr); }
   .pb-cover { justify-self: start; max-width: 300px; }
   .pb-three, .pb-ask, .rv-list { grid-template-columns: minmax(0, 1fr); }
-  .pb-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .pb-pages { gap: 24px 14px; }
 }
 @media (max-width: 620px) {
+  .pb-pages { grid-template-columns: repeat(3, 76%); padding-block: 4px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+  .pb-pages li { scroll-snap-align: start; }
   .pb-fit, .pb-parts div { grid-template-columns: minmax(0, 1fr); }
   .pb-clock { gap: 7px; }
   .pb-clock span { flex: 1; min-width: 0; padding-inline: 4px; }

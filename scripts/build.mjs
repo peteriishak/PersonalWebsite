@@ -267,7 +267,7 @@ write("playbook/index.html", page({
     price: sale(`<p class="pb-price"><b>$${PLAYBOOK.sale}</b> <span>holiday price until January 7, then $${PLAYBOOK.price}</span></p>
             ${clock}`, `<p class="pb-price"><b>$${PLAYBOOK.price}</b></p>`),
     buy: getLink("playbook").url, pages: String(PLAYBOOK.pages), newsletter: newsletter("playbook").trimEnd(),
-    previews: PLAYBOOK.previews.map(([img, text]) => `          <li><a href="/assets/playbook/${img}.webp" target="_blank"><img src="/assets/playbook/${img}.webp" width="900" height="1274" alt="Page from the book: ${esc(text)}" loading="lazy"><span>${esc(text)}</span></a></li>`).join("\n"),
+    previews: `<!--rotate-->${PLAYBOOK.previews.map((set) => set.map(([img, text]) => `          <li><a href="/assets/playbook/${img}.webp" target="_blank"><img src="/assets/playbook/${img}.webp" width="900" height="1274" alt="Page from the book: ${esc(text)}" loading="lazy"><span>${esc(text)}</span></a></li>`).join("\n")).join("<!--next-->")}<!--/rotate-->`,
     faq: PLAYBOOK.faq.map(([q, a]) => `          <details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("\n"),
   }),
 }).replace('"@@price"', sale(`"${PLAYBOOK.sale}", "priceValidUntil": "2027-01-07"`, `"${PLAYBOOK.price}"`)));

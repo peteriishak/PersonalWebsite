@@ -3,11 +3,13 @@
 
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { after, before, test } from "node:test";
 
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
+import { rotate, turn } from "../server/rotate.mjs";
 import { onSale, pricing } from "../server/sale.mjs";
 import { fill, firstName, toOrder } from "../server/shop.mjs";
 
@@ -151,6 +153,24 @@ test("pages show one price, never both", async () => {
     for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(ld);
   }
   assert.equal(new URL((await call("/go/playbook?at=hero")).headers.get("location")).host, "whop.com");
+});
+
+test("the playbook preview shows three pages and changes every two days", async () => {
+  const day = 24 * 60 * 60 * 1000;
+  const start = turn() * 2 * day;
+  assert.equal(turn(start + 2 * day - 1), turn(start));
+  assert.equal(turn(start + 2 * day), turn(start) + 1);
+  const sets = "x <!--rotate-->a<!--next-->b<!--next-->c<!--/rotate--> y";
+  assert.deepEqual([0, 1, 2, 3].map((n) => rotate(sets, n)), ["x a y", "x b y", "x c y", "x a y"]);
+
+  const file = readFileSync(new URL("../playbook/index.html", import.meta.url), "utf8");
+  const shown = (html) => [...html.matchAll(/<li><a href="(\/assets\/playbook\/[\w-]+\.webp)"/g)].map((m) => m[1]);
+  const all = [0, 1, 2, 3].flatMap((n) => { const s = shown(rotate(file, n)); assert.equal(s.length, 3); return s; });
+  assert.equal(new Set(all).size, 12);
+  for (const img of all) assert.equal((await call(img)).status, 200, img);
+  const live = await (await call("/playbook/")).text();
+  assert.deepEqual(shown(live), shown(rotate(file, turn())));
+  assert.ok(!/<!--\/?(rotate|next)-->/.test(live));
 });
 
 test("buyer emails use safe names, and orders leave private details out", () => {

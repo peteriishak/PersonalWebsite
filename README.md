@@ -83,7 +83,8 @@ The build log page lists only the biggest launches and redesigns, newest first.
 `/playbook/` sells a PDF through Whop. The PDF itself is not in this repository. Its price, text and preview pages are in
 `PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`. Pages hold the holiday price and the normal price
 between `<!--sale-->` and `<!--regular-->` marks, and `server/sale.mjs` sends the right one, so it changes on time
-without a deploy. Set `SALE_ENDS` to a past date to see the other one. Reviews wait in `/admin/` until they are published.
+without a deploy. Set `SALE_ENDS` to a past date to see the other one. The preview shows three pages
+at a time. `server/rotate.mjs` moves to the next set in `PLAYBOOK.previews` every two days. Reviews wait in `/admin/` until they are published.
 
 ## Link tracking
 

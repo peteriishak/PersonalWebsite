@@ -7,9 +7,12 @@ export const NAV = [
 // The PDF sold on Whop. When the price changes, change it in Whop too: that is what people pay.
 export const PLAYBOOK = {
   name: "The Electronics Homelab Playbook", pages: 57, price: 15, sale: 4.99, until: "2027-01-08T00:00:00Z",
+  // Three pages at a time, a new set every two days (server/rotate.mjs). Only full, good looking pages.
   previews: [
-    ["night-light", "Project 3: a light that turns on in the dark"], ["oscilloscope", "See what your multimeter can't"], ["breadboard", "Read a resistor, use a breadboard"],
-    ["lab-sizes", "Choose the lab that fits your home"], ["soldering", "Solder a joint that holds"], ["project", "Project 1: the wiring and all the code"],
+    [["night-light", "Project 3: a light that turns on in the dark"], ["oscilloscope", "See what your multimeter can't"], ["breadboard", "Read a resistor, use a breadboard"]],
+    [["dimmer", "Project 4: fade a light and see how it works"], ["function-generator", "Send a signal you know into a circuit"], ["parts", "Eight parts and what they do"]],
+    [["project", "Project 1: the wiring and all the code"], ["lab-sizes", "Choose the lab that fits your home"], ["soldering", "Solder a joint that holds"]],
+    [["dashboard", "Project 6: your room's temperature on your phone"], ["arduino", "Get to know the Arduino"], ["desk", "Give every tool a place on the desk"]],
   ],
   faq: [
     ["What do I get?", "A 57 page PDF you can read on any device or print on A4, and a zip file with the code for every project."],
