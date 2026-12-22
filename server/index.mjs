@@ -18,9 +18,11 @@ const { default: click } = await import("./routes/click.mjs");
 const { default: linkPreview } = await import("./routes/link-preview.mjs");
 const newsletter = await import("./routes/newsletter.mjs");
 const { default: reviews } = await import("./routes/reviews.mjs");
+const { default: playbookFiles } = await import("./routes/playbook-files.mjs");
 const { default: admin } = await import("./routes/admin.mjs");
 
 const { resumeSending } = await import("./mail.mjs");
+const { startShop } = await import("./shop.mjs");
 
 const PORT = Number(process.env.PORT) || 5173;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -60,6 +62,7 @@ const handle = async (req, res) => {
     if (pathname === "/api/newsletter") return newsletter.subscribe(req, res);
     if (pathname === "/api/reviews") return reviews(req, res);
     if (pathname === "/api/unsubscribe") return newsletter.unsubscribe(req, res);
+    if (/^\/api\/playbook\/(pdf|code)$/.test(pathname)) return playbookFiles(req, res, pathname.split("/")[3]);
     if (pathname.startsWith("/api/admin/")) return admin(req, res, pathname.slice("/api/admin/".length));
     return json(res, 404, { error: "Not found." });
   }
@@ -80,6 +83,7 @@ const server = http.createServer((req, res) => {
 
 await migrate();
 resumeSending();
+startShop();
 // Coolify sets HOST=0.0.0.0, which is IPv4 only, but its health check asks for localhost over IPv6.
 // Without a host, Node listens on both.
 server.listen(PORT, HOST === "0.0.0.0" ? undefined : HOST, () => console.log(`Listening on http://${HOST}:${PORT}`));

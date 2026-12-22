@@ -10,7 +10,7 @@
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=07b8594a">
   <link rel="stylesheet" href="/site.css?v=a46cbebd">
-  <link rel="stylesheet" href="/admin/admin.css?v=e40c3abe">
+  <link rel="stylesheet" href="/admin/admin.css?v=d6b227a5">
 </head>
 <body class="panel-page">
   <main class="panel-login" id="login" hidden>
@@ -29,16 +29,119 @@
       <div class="panel-wrap">
         <a class="panel-home" href="/">peterishak.dev</a>
         <nav class="panel-tabs" aria-label="Admin">
+          <a href="#overview">Overview</a>
           <a href="#analytics">Analytics</a>
+          <a href="#sales">Sales</a>
+          <a href="#emails">Emails</a>
+          <a href="#reviews">Reviews</a>
           <a href="#subscribers">Subscribers</a>
           <a href="#issues">Newsletter</a>
-          <a href="#reviews">Reviews</a>
         </nav>
         <button type="button" class="panel-out" id="sign-out">Sign out</button>
       </div>
     </header>
 
     <main class="panel-wrap">
+      <!-- Overview -->
+      <section id="view-overview" hidden>
+        <div class="panel-head"><h1>Overview</h1></div>
+        <p class="panel-error" id="ov-error" role="alert"></p>
+        <div class="panel-tiles" id="ov-tiles"></div>
+        <div class="panel-grid">
+          <section class="panel-card"><h2>To do</h2><ul class="panel-todo" id="ov-todo"></ul></section>
+          <section class="panel-card"><h2>Latest activity</h2><ul class="panel-feed" id="ov-activity"></ul></section>
+        </div>
+      </section>
+
+      <!-- Sales -->
+      <section id="view-sales" hidden>
+        <div class="panel-head">
+          <h1>Sales</h1>
+          <div class="panel-filters">
+            <div class="panel-seg" role="group" aria-label="Date range">
+              <button type="button" data-sale-days="7">7 days</button>
+              <button type="button" data-sale-days="30">30 days</button>
+              <button type="button" data-sale-days="90">90 days</button>
+              <button type="button" data-sale-days="0">All time</button>
+            </div>
+            <button type="button" class="panel-btn" id="sa-sync">Refresh</button>
+            <a class="panel-btn" href="/api/admin/sales.csv" download>Download CSV</a>
+          </div>
+        </div>
+        <p class="panel-error" id="sa-error" role="alert"></p>
+        <div class="panel-tiles" id="sa-tiles" role="group" aria-label="Choose what the chart shows"></div>
+        <section class="panel-card">
+          <div class="panel-card-head"><h2 id="sa-chart-title"></h2><p class="panel-key" id="sa-chart-key"></p></div>
+          <div class="panel-chart" id="sa-chart"></div>
+          <details><summary>Show as a table</summary><div class="panel-scroll panel-tall" id="sa-table"></div></details>
+        </section>
+        <div class="panel-grid">
+          <section class="panel-card"><h2>From visit to sale</h2><p class="panel-sub">People on the playbook page. Goes back 90 days at most.</p><ol class="panel-list" id="sa-funnel"></ol></section>
+          <section class="panel-card"><h2>Where checkout visitors came from</h2><p class="panel-sub">People who opened the checkout</p><ol class="panel-list" id="sa-sources"></ol></section>
+        </div>
+        <section class="panel-card">
+          <h2>Countries</h2>
+          <p class="panel-sub">The playbook page only</p>
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Country</th><th class="num">Visitors</th><th class="num">Opened checkout</th><th class="num">Sales</th><th class="num">Revenue</th></tr></thead><tbody id="sa-countries"></tbody></table></div>
+        </section>
+        <section class="panel-card">
+          <div class="panel-card-head"><h2>Orders</h2><label><span class="visually-hidden">Search orders</span><input type="search" id="sa-search" placeholder="Name, email or country"></label></div>
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>When</th><th>Buyer</th><th>Country</th><th class="num">Paid</th><th class="num">After fees</th><th>Status</th><th>PDF email</th><th>Downloads</th><th><span class="visually-hidden">Send</span></th></tr></thead><tbody id="sa-rows"></tbody></table></div>
+        </section>
+        <p class="panel-note" id="sa-note"></p>
+      </section>
+
+      <!-- Emails -->
+      <section id="view-emails" hidden>
+        <div class="panel-head"><h1>Emails to buyers</h1></div>
+        <p class="panel-error" id="em-error" role="alert"></p>
+        <p class="panel-info" id="em-setup" hidden></p>
+        <div class="panel-tiles" id="em-tiles"></div>
+        <section class="panel-card">
+          <h2>Templates</h2>
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Template</th><th>Sending</th><th class="num">Sent</th><th class="num">Delivered</th><th class="num">Problems</th><th>Last sent</th><th><span class="visually-hidden">Edit</span></th></tr></thead><tbody id="em-templates"></tbody></table></div>
+        </section>
+        <form class="panel-card panel-editor" id="em-editor" hidden>
+          <div class="panel-card-head"><h2 id="em-title"></h2><button type="button" class="panel-btn" id="em-close">Close</button></div>
+          <div class="panel-two">
+            <div>
+              <label for="em-subject">Subject</label>
+              <input type="text" id="em-subject" maxlength="200" required>
+              <label for="em-body">Text</label>
+              <textarea id="em-body" rows="24" required></textarea>
+              <p class="panel-sub">Leave an empty line between paragraphs. Use # for the title, ## for a heading, - or 1. for a list, **bold**, and [text](link). A link alone on its line becomes a button.</p>
+              <p class="panel-sub" id="em-vars"></p>
+            </div>
+            <div>
+              <p class="panel-label">Preview: <span id="em-preview-subject"></span></p>
+              <p class="panel-error" id="em-preview-error" role="status"></p>
+              <iframe id="em-preview" title="Preview of the email" sandbox=""></iframe>
+              <p class="panel-sub" id="em-attached">The PDF is attached to this email.</p>
+            </div>
+          </div>
+          <label class="panel-check"><input type="checkbox" id="em-auto"> <span id="em-auto-text"></span></label>
+          <div class="panel-actions">
+            <button type="submit" class="btn-primary">Save</button>
+            <span class="panel-gap"></span>
+            <label class="visually-hidden" for="em-test">Send a test to</label>
+            <input type="email" id="em-test" placeholder="Your email" autocomplete="email">
+            <button type="button" class="panel-btn" id="em-test-send">Send me a test</button>
+          </div>
+          <p class="panel-status" id="em-status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="panel-card">
+          <div class="panel-card-head">
+            <h2>Every email</h2>
+            <div class="panel-filters">
+              <label><span class="visually-hidden">Template</span><select id="em-f-template"></select></label>
+              <label><span class="visually-hidden">Result</span><select id="em-f-status"><option value="">Any result</option><option value="good">Sent or delivered</option><option value="bad">Problems</option></select></label>
+              <label><span class="visually-hidden">Search emails</span><input type="search" id="em-search" placeholder="Name or email"></label>
+            </div>
+          </div>
+          <div class="panel-scroll"><table class="panel-table"><thead><tr><th>When</th><th>To</th><th>Template</th><th>Result</th><th>Used the download link</th><th><span class="visually-hidden">View</span></th></tr></thead><tbody id="em-log"></tbody></table></div>
+        </section>
+      </section>
+
       <!-- Analytics -->
       <section id="view-analytics" hidden>
         <div class="panel-head">
@@ -55,6 +158,7 @@
           </div>
         </div>
         <p class="panel-error" id="an-error" role="alert"></p>
+        <div class="panel-chips" id="filters" role="group" aria-label="Filters" hidden></div>
         <div id="report">
           <div class="panel-tiles" id="tiles" role="group" aria-label="Choose what the chart shows"></div>
           <section class="panel-card">
@@ -63,10 +167,19 @@
             <details><summary>Show as a table</summary><div class="panel-scroll" id="chart-table"></div></details>
           </section>
           <div class="panel-grid">
-            <section class="panel-card"><h2>Pages</h2><p class="panel-sub">Visitors. Click one to look at it alone.</p><ol class="panel-list" id="l-pages"></ol></section>
+            <section class="panel-card"><h2>Pages</h2><p class="panel-sub">Visitors. Click any row on this page to filter by it.</p><ol class="panel-list" id="l-pages"></ol></section>
             <section class="panel-card"><h2>Where visitors came from</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-source"></ol></section>
-            <section class="panel-card"><h2>Countries</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-country"></ol></section>
+          </div>
+          <section class="panel-card">
+            <h2>Countries</h2>
+            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Country</th><th class="num">Visitors</th><th class="num">Share</th><th class="num">Change</th><th class="num">Page views</th><th class="num">Clicks</th><th class="num">Visitors who clicked</th></tr></thead><tbody id="countries"></tbody></table></div>
+            <button type="button" class="panel-btn panel-more" id="countries-more" hidden></button>
+          </section>
+          <div class="panel-grid">
+            <section class="panel-card"><h2>Cities</h2><p class="panel-sub">Visitors, estimated from their connection</p><ol class="panel-list" id="l-city"></ol></section>
+            <section class="panel-card"><h2>Campaigns</h2><p class="panel-sub">Visitors from links with a utm_campaign name</p><ol class="panel-list" id="l-campaign"></ol></section>
             <section class="panel-card"><h2>Devices</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-device"></ol></section>
+            <section class="panel-card"><h2>Browsers</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-browser"></ol></section>
           </div>
           <section class="panel-card">
             <div class="panel-card-head">
@@ -82,7 +195,7 @@
               </label>
             </div>
             <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Link</th><th class="num">Clicks</th><th class="num">People</th><th>Last click</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody id="links"></tbody></table></div>
-            <button type="button" class="panel-btn" id="links-more" hidden></button>
+            <button type="button" class="panel-btn panel-more" id="links-more" hidden></button>
           </section>
           <section class="panel-card">
             <h2>Latest clicks</h2>
@@ -131,7 +244,7 @@
           <input type="text" id="is-subject" maxlength="200">
           <label for="is-body">Text</label>
           <textarea id="is-body" rows="16"></textarea>
-          <p class="panel-sub">Leave an empty line between paragraphs. Use ## for a heading, - for a list, **bold**, and [text](https://link) for links.</p>
+          <p class="panel-sub">Leave an empty line between paragraphs. Use ## for a heading, - for a list, **bold**, and [text](https://link) for links. A link alone on its line becomes a button.</p>
           <div class="panel-actions">
             <button type="submit" class="panel-btn">Save draft</button>
             <button type="button" class="panel-btn" id="is-delete">Delete draft</button>
@@ -156,8 +269,12 @@
   </div>
 
   <noscript><p class="panel-note">This page needs JavaScript.</p></noscript>
+  <dialog class="panel-dialog" id="mail-view" aria-labelledby="mail-subject">
+    <div class="panel-card-head"><h2 id="mail-subject"></h2><button type="button" class="panel-btn" id="mail-close">Close</button></div>
+    <iframe id="mail-frame" title="The email" sandbox=""></iframe>
+  </dialog>
   <div class="panel-tip" id="tip" hidden></div>
   <span class="visually-hidden" id="live" role="status" aria-live="polite"></span>
-  <script type="module" src="/admin/admin.js?v=2b8bda8b"></script>
+  <script type="module" src="/admin/admin.js?v=04c5ad91"></script>
 </body>
 </html>

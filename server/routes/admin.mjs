@@ -1,4 +1,5 @@
 // The private side of /admin/: sign-in, analytics, subscribers, newsletter issues and reviews.
+// Sales, buyer emails and the overview are in admin-shop.mjs.
 
 import { report } from "../analytics-report.mjs";
 import {
@@ -8,6 +9,7 @@ import {
 import { query } from "../db.mjs";
 import { clientIp, fail, json, sameOrigin } from "../http.mjs";
 import { canSend, deliver, sendOne } from "../mail.mjs";
+import { emails, ordersForCsv, overview, sales } from "./admin-shop.mjs";
 import { cleanEmail } from "./newsletter.mjs";
 
 const id = (value) => {
@@ -77,11 +79,9 @@ const cell = (v) => {
   const s = v instanceof Date ? v.toISOString() : String(v ?? "");
   return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 };
-const exportCsv = async (res) => {
-  const rows = await query(SUBSCRIBERS);
-  const cols = ["email", "status", "source", "created_at", "unsubscribed_at"];
+const csv = (res, name, cols, rows) => {
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
-  res.setHeader("Content-Disposition", 'attachment; filename="subscribers.csv"');
+  res.setHeader("Content-Disposition", `attachment; filename="${name}.csv"`);
   res.end([cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n"));
 };
 
@@ -155,9 +155,17 @@ export default async function handler(req, res, route) {
   if (route === "session") return session(req, res);
   if (!isSignedIn(req)) return json(res, 401, { error: "Sign in first." });
   if (route === "analytics" && req.method === "GET") return report(req, res);
-  if (route === "subscribers.csv" && req.method === "GET") return exportCsv(res);
+  if (route === "subscribers.csv" && req.method === "GET") {
+    return csv(res, "subscribers", ["email", "status", "source", "created_at", "unsubscribed_at"], await query(SUBSCRIBERS));
+  }
+  if (route === "sales.csv" && req.method === "GET") {
+    return csv(res, "playbook-sales", ["id", "paid_at", "name", "email", "country", "device", "amount_cents", "net_cents", "refunded_cents", "status", "email_status", "downloads"], await ordersForCsv());
+  }
+  if (route === "overview" && req.method === "GET") return overview(req, res);
   const [area, ...rest] = route.split("/");
   if (area === "subscribers") return subscribers(req, res, rest.join("/"));
+  if (area === "sales") return sales(req, res, rest.join("/"));
+  if (area === "emails") return emails(req, res, rest.join("/"));
   if (area === "reviews") return reviews(req, res, rest.join("/"));
   if (area === "issues") return issues(req, res, rest.join("/"));
   return json(res, 404, { error: "Not found." });

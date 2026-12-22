@@ -65,7 +65,8 @@ const load = async (days, tz) => {
            order by timestamp desc limit ${MAX_ROWS}`),
     query(`select formatDateTime(toTimeZone(timestamp, '${tz}'), '%Y-%m-%d'), properties.$pathname, toString(person_id), count(),
              any(properties.$geoip_country_code), any(properties.$device_type),
-             any(session.$entry_utm_source), any(session.$entry_referring_domain)
+             any(session.$entry_utm_source), any(session.$entry_referring_domain),
+             any(session.$entry_utm_campaign), any(properties.$geoip_city_name), any(properties.$browser)
            from events where event = '$pageview' and ${since}
            group by 1, 2, 3 order by 1 desc limit ${MAX_ROWS}`),
   ]);
@@ -103,8 +104,9 @@ const load = async (days, tz) => {
       at, link, name, kind, destination, page, placement, device,
       country: country || homes.get(id) || null, source: source(utm, domain, id), person: person(id),
     })),
-    views: views.map(([day, path, id, count, country, device, utm, domain]) => ({
+    views: views.map(([day, path, id, count, country, device, utm, domain, campaign, city, browser]) => ({
       day, page: pageName(path), person: person(id), count, country, device, source: source(utm, domain, id),
+      campaign: campaign || null, city: city || null, browser: browser || null,
     })),
   };
 };

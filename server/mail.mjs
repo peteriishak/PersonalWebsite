@@ -1,51 +1,55 @@
-// Writes and sends newsletter issues through Resend. Sending stays off until RESEND_API_KEY and
+// Turns text into emails and hands them to Resend. The buyer emails are in shop.mjs, the newsletter
+// is here. Newsletter sending stays off until RESEND_API_KEY and
 // NEWSLETTER_FROM are set. NEWSLETTER_FROM looks like: Peter Ishak <hello@example.com>
 
 import { query } from "./db.mjs";
 
-const SITE = "https://peterishak.dev";
+export const SITE = "https://peterishak.dev";
 const API = process.env.RESEND_API_URL || "https://api.resend.com";
 const GAP = Number(process.env.NEWSLETTER_GAP_MS) || 600;
 
 export const canSend = () => Boolean(process.env.RESEND_API_KEY && process.env.NEWSLETTER_FROM);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
 const inline = (s) =>
-  esc(s)
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" style="color:#9c4f26">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  esc(s).replace(LINK, '<a href="$2" style="color:#9c4f26">$1</a>').replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 
-/** A small subset of Markdown: ## headings, lists that start with -, **bold** and [links](https://...). */
+/** A small subset of Markdown: # title, ## headings, lists that start with - or 1., **bold** and
+ *  [links](https://...). A link alone in its paragraph becomes a button. */
 export const toHtml = (body) =>
   body.replace(/\r/g, "").split(/\n{2,}/).filter((b) => b.trim()).map((block) => {
     const lines = block.trim().split("\n");
-    if (/^#{1,3} /.test(lines[0]) && lines.length === 1) {
-      return `<h2 style="margin:32px 0 10px;font-size:21px;line-height:1.3">${inline(lines[0].replace(/^#+ /, ""))}</h2>`;
+    const heading = lines.length === 1 && /^(#{1,3}) (.+)$/.exec(lines[0]);
+    if (heading) {
+      return heading[1] === "#"
+        ? `<h1 style="margin:0 0 18px;font-size:27px;line-height:1.22">${inline(heading[2])}</h1>`
+        : `<h2 style="margin:32px 0 10px;font-size:21px;line-height:1.3">${inline(heading[2])}</h2>`;
     }
-    if (lines.every((l) => /^[-*] /.test(l))) {
-      return `<ul style="margin:0 0 18px;padding-left:22px">${lines.map((l) => `<li style="margin:0 0 8px">${inline(l.slice(2))}</li>`).join("")}</ul>`;
+    const button = lines.length === 1 && /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/.exec(lines[0].trim());
+    if (button) {
+      return `<p style="margin:0 0 22px"><a href="${esc(button[2])}" style="display:inline-block;padding:13px 24px;border-radius:99px;background:#32271f;color:#f8f1e6;font-weight:600;text-decoration:none">${esc(button[1])}</a></p>`;
+    }
+    for (const [tag, mark] of [["ul", /^[-*] /], ["ol", /^\d+\. /]]) {
+      if (lines.every((l) => mark.test(l))) {
+        return `<${tag} style="margin:0 0 18px;padding-left:24px">${lines.map((l) => `<li style="margin:0 0 8px">${inline(l.replace(mark, ""))}</li>`).join("")}</${tag}>`;
+      }
     }
     return `<p style="margin:0 0 18px">${lines.map(inline).join("<br>")}</p>`;
   }).join("\n");
 
-export const render = (issue, token) => {
-  const leave = `${SITE}/newsletter/unsubscribe/?t=${token}`;
-  return {
-    html: `<!doctype html><html lang="en"><body style="margin:0;background:#f1e7d8;padding:28px 14px">
-<div style="max-width:580px;margin:0 auto;background:#f8f1e6;border-radius:14px;padding:32px 28px;color:#32271f;font:17px/1.62 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<h1 style="margin:0 0 22px;font-size:27px;line-height:1.22">${esc(issue.subject)}</h1>
-${toHtml(issue.body)}
-<p style="margin:32px 0 0;padding-top:18px;border-top:1px solid #dccbb3;font-size:14px;color:#735f4e">You get this because you signed up on <a href="${SITE}" style="color:#735f4e">peterishak.dev</a>. <a href="${leave}" style="color:#735f4e">Unsubscribe</a>.</p>
-</div></body></html>`,
-    text: `${issue.subject}\n\n${issue.body}\n\nYou get this because you signed up on peterishak.dev.\nUnsubscribe: ${leave}\n`,
-    headers: {
-      "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${token}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    },
-  };
-};
+/** The same text for mail apps that don't show HTML. */
+export const toText = (body) =>
+  body.replace(/\r/g, "").replace(/^#{1,3} /gm, "").replace(LINK, "$1: $2").replace(/\*\*([^*]+)\*\*/g, "$1");
 
-export const sendOne = async (to, issue, token, idempotencyKey) => {
+export const layout = (inner, footer) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f1e7d8;padding:28px 14px">
+<div style="max-width:580px;margin:0 auto;background:#f8f1e6;border-radius:14px;padding:32px 28px;color:#32271f;font:17px/1.62 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+${inner}
+<p style="margin:32px 0 0;padding-top:18px;border-top:1px solid #dccbb3;font-size:14px;color:#735f4e">${footer}</p>
+</div></body></html>`;
+
+/** Hands one email to Resend and returns its id there. */
+export const post = async (mail, idempotencyKey) => {
   const res = await fetch(`${API}/emails`, {
     method: "POST",
     headers: {
@@ -53,17 +57,43 @@ export const sendOne = async (to, issue, token, idempotencyKey) => {
       "content-type": "application/json",
       ...(idempotencyKey ? { "idempotency-key": idempotencyKey } : {}),
     },
-    body: JSON.stringify({
-      from: process.env.NEWSLETTER_FROM,
-      to: [to],
-      subject: issue.subject,
-      ...(process.env.NEWSLETTER_REPLY_TO ? { reply_to: process.env.NEWSLETTER_REPLY_TO } : {}),
-      ...render(issue, token),
-    }),
-    signal: AbortSignal.timeout(15000),
+    body: JSON.stringify(mail),
+    signal: AbortSignal.timeout(45000),
   });
   if (!res.ok) throw Object.assign(new Error(`Resend answered ${res.status}: ${(await res.text()).slice(0, 200)}`), { code: res.status });
+  return (await res.json()).id || null;
 };
+
+/** What happened to an email after it left: sent, delivered, bounced and so on. */
+export const lastEvent = async (providerId) => {
+  const res = await fetch(`${API}/emails/${encodeURIComponent(providerId)}`, {
+    headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}` }, signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`Resend answered ${res.status}`);
+  return (await res.json()).last_event;
+};
+
+export const render = (issue, token) => {
+  const leave = `${SITE}/newsletter/unsubscribe/?t=${token}`;
+  return {
+    html: layout(`<h1 style="margin:0 0 22px;font-size:27px;line-height:1.22">${esc(issue.subject)}</h1>\n${toHtml(issue.body)}`,
+      `You get this because you signed up on <a href="${SITE}" style="color:#735f4e">peterishak.dev</a>. <a href="${leave}" style="color:#735f4e">Unsubscribe</a>.`),
+    text: `${issue.subject}\n\n${toText(issue.body)}\n\nYou get this because you signed up on peterishak.dev.\nUnsubscribe: ${leave}\n`,
+    headers: {
+      "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${token}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+  };
+};
+
+export const sendOne = (to, issue, token, idempotencyKey) =>
+  post({
+    from: process.env.NEWSLETTER_FROM,
+    to: [to],
+    subject: issue.subject,
+    ...(process.env.NEWSLETTER_REPLY_TO ? { reply_to: process.env.NEWSLETTER_REPLY_TO } : {}),
+    ...render(issue, token),
+  }, idempotencyKey);
 
 const running = new Set();
 

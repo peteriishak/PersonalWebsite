@@ -1,5 +1,5 @@
 // Runs the real server. The database tests need TEST_DATABASE_URL (an empty throwaway Postgres);
-// without it they are skipped. Email goes to a fake Resend started here, never to the real one.
+// without it they are skipped. Email and sales use a fake Resend and Whop started here, never the real ones.
 
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -9,11 +9,23 @@ import { after, before, test } from "node:test";
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
 import { onSale, pricing } from "../server/sale.mjs";
+import { fill, firstName, toOrder } from "../server/shop.mjs";
 
 const PORT = 5391;
 const BASE = `http://127.0.0.1:${PORT}`;
 const DB = process.env.TEST_DATABASE_URL;
 const mails = [];
+const buyerMails = [];
+const events = {};
+let failNext = 0;
+const PRODUCT = "prod_LzwZN6noiOoiL";
+const usd = (amount) => ({ currency: "usd", amount });
+const payment = (id, extra = {}) => ({
+  id, product_id: PRODUCT, status: "paid", user: { name: "sam lee" }, customer_email: `${id}@example.com`, usd_total: usd("4.99"), amount_after_fees: usd("4.40"),
+  refunded_amount: usd("0.00"), billing_address: { country: "AU", line1: "1 Private Street" }, user_agent: "Mozilla/5.0 (iPhone)", ip_address: "203.0.113.9", paid_at: new Date().toISOString(), ...extra,
+});
+let payments = [];
+let whop;
 let server;
 let resend;
 
@@ -26,24 +38,45 @@ before(async () => {
     let s = "";
     req.on("data", (c) => { s += c; });
     req.on("end", () => {
+      if (req.method === "GET") return res.end(JSON.stringify({ last_event: events[req.url.split("/").pop()] || "sent" }));
       const mail = JSON.parse(s);
+      if (mail.from.startsWith("Shop")) {
+        if (failNext > 0) { failNext -= 1; return res.writeHead(503).end("try later"); }
+        buyerMails.push({ ...mail, key: req.headers["idempotency-key"] });
+        return res.end(JSON.stringify({ id: `m-${buyerMails.length}` }));
+      }
       if (mail.to[0].startsWith("broken")) return res.writeHead(422).end("bad address");
       mails.push({ ...mail, key: req.headers["idempotency-key"] });
       res.end("{}");
     });
   });
   await new Promise((r) => resend.listen(0, "127.0.0.1", r));
+  whop = http.createServer((req, res) => {
+    const url = new URL(req.url, "http://whop.local");
+    if (url.pathname === "/book.pdf") return res.end("%PDF-1.7 the book");
+    if (url.pathname === "/code.zip") return res.end("PK the code");
+    if (req.headers.authorization !== "Bearer whop-key") return res.writeHead(401).end();
+    if (url.pathname.startsWith("/course_lessons/")) {
+      const at = `http://127.0.0.1:${whop.address().port}`;
+      return res.end(JSON.stringify({ attachments: [{ content_type: "application/pdf", url: `${at}/book.pdf` }, { content_type: "application/zip", url: `${at}/code.zip` }] }));
+    }
+    // Two per page, to prove that every page is read
+    const from = Number(url.searchParams.get("after") || 0);
+    res.end(JSON.stringify({ data: payments.slice(from, from + 2), page_info: { has_next_page: from + 2 < payments.length, end_cursor: String(from + 2) } }));
+  });
+  await new Promise((r) => whop.listen(0, "127.0.0.1", r));
   server = spawn(process.execPath, ["server/index.mjs"], {
     env: {
       PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
+      SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
     },
     stdio: ["ignore", "pipe", "inherit"],
   });
   await new Promise((done, stop) => { server.stdout.on("data", (d) => String(d).includes("Listening") && done()); server.on("exit", stop); });
 });
-after(() => { server.kill("SIGKILL"); resend.close(); });
+after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); });
 
 test("pages load and private files don't", async () => {
   for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
@@ -100,7 +133,7 @@ test("newsletter text can't add its own HTML", () => {
 });
 
 test("admin needs a password and locks out guessing", async () => {
-  for (const p of ["analytics", "subscribers", "subscribers.csv", "issues"]) assert.equal((await call(`/api/admin/${p}`)).status, 401);
+  for (const p of ["analytics", "subscribers", "subscribers.csv", "issues", "sales", "sales.csv", "emails", "overview"]) assert.equal((await call(`/api/admin/${p}`)).status, 401);
   assert.equal((await call("/api/admin/session", "POST", { password: "test password" }, { "sec-fetch-site": "cross-site" })).status, 403);
   const tries = await Promise.all(Array.from({ length: 8 }, () => call("/api/admin/session", "POST", { password: "no" }, from("8.8.4.4"))));
   assert.ok(tries.every((r) => r.status === 401));
@@ -118,6 +151,88 @@ test("pages show one price, never both", async () => {
     for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(ld);
   }
   assert.equal(new URL((await call("/go/playbook?at=hero")).headers.get("location")).host, "whop.com");
+});
+
+test("buyer emails use safe names, and orders leave private details out", () => {
+  for (const [name, shown] of [["sam lee", "Sam"], ["ANNA B", "Anna"], ["José", "José"], ["", "there"], [null, "there"], ["x](https://evil.example)", "there"], ["<b>Al</b>", "there"], ["user_123", "there"]]) assert.equal(firstName(name), shown, String(name));
+  assert.equal(fill("Hi {first_name} {unknown}", { name: "sam", token: "t" }), "Hi Sam {unknown}");
+  const row = toOrder(payment("pay_1", { usd_total: usd("4.99"), refunded_amount: usd("4.99") }));
+  assert.deepEqual(row.slice(0, 9), ["pay_1", "sam lee", "pay_1@example.com", 499, 440, 499, "refunded", "AU", "Mobile"]);
+  assert.ok(!JSON.stringify(row).includes("Private") && !JSON.stringify(row).includes("203.0"));
+  const html = toHtml("# Hi\n\n[Get it](https://e.com/a?b=1&c=2)\n\n1. one\n2. two");
+  assert.ok(html.includes("<h1") && html.includes("border-radius:99px") && html.includes('href="https://e.com/a?b=1&amp;c=2"') && html.includes("<ol"));
+});
+
+test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
+  const until = async (what, check) => {
+    for (let i = 0; i < 100; i += 1) { const got = await check(); if (got) return got; await new Promise((r) => setTimeout(r, 60)); }
+    throw new Error(`Timed out: ${what}`);
+  };
+  const login = await call("/api/admin/session", "POST", { password: "test password" }, from("3.0.0.9"));
+  const h = { ...from("3.0.0.9"), cookie: login.headers.get("set-cookie").split(";")[0] };
+  const get = async (path) => (await call(`/api/admin/${path}`, "GET", null, h)).json();
+
+  failNext = 0;
+  payments = [
+    payment("pay_new"), payment("pay_two", { user: { name: "Ana" } }), payment("pay_other", { product_id: "prod_other" }), payment("pay_unpaid", { paid_at: null }),
+    // Bought before automatic emails were turned on
+    payment("pay_old", { paid_at: "2026-12-22T00:38:10Z" }), payment("pay_noemail", { customer_email: null }),
+  ];
+  await until("two emails", () => buyerMails.length >= 2);
+  await new Promise((r) => setTimeout(r, 700));
+  assert.deepEqual(buyerMails.map((m) => m.to[0]).sort(), ["pay_new@example.com", "pay_two@example.com"]);
+  const mail = buyerMails.find((m) => m.to[0] === "pay_new@example.com");
+  assert.match(mail.html, /Thank you for buying[\s\S]*Hi Sam,/);
+  assert.ok(!/\{\w+\}/.test(mail.html + mail.text + mail.subject), "every blank is filled in");
+  assert.equal(Buffer.from(mail.attachments[0].content, "base64").toString(), "%PDF-1.7 the book");
+  assert.equal(mail.reply_to, "peterishak.dev@gmail.com");
+
+  let sales = await get("sales");
+  assert.deepEqual(sales.orders.map((o) => o.id).sort(), ["pay_new", "pay_noemail", "pay_old", "pay_two"]);
+  assert.ok(!JSON.stringify(sales).includes("token"));
+
+  const link = (kind) => { const u = new URL(new RegExp(`https://peterishak\\.dev(/api/playbook/${kind}\\?t=[0-9a-f-]+)`).exec(mail.text)[0]); return u.pathname + u.search; };
+  const ua = { ...from("3.0.0.1"), "user-agent": "Mozilla/5.0 Firefox/140.0" };
+  const pdf = await call(link("pdf"), "GET", null, ua);
+  assert.equal(pdf.headers.get("content-disposition"), 'attachment; filename="The Electronics Homelab Playbook.pdf"');
+  assert.equal(await pdf.text(), "%PDF-1.7 the book");
+  assert.equal(await (await call(link("code"), "GET", null, ua)).text(), "PK the code");
+  await call(link("pdf"), "GET", null, { ...ua, "user-agent": "SomeScanner bot" });
+  for (const bad of ["/api/playbook/pdf", "/api/playbook/pdf?t=abc", "/api/playbook/pdf?t=00000000-0000-4000-8000-000000000000"]) assert.equal((await call(bad, "GET", null, ua)).status, 404, bad);
+  sales = await get("sales");
+  assert.equal(sales.orders.find((o) => o.id === "pay_new").downloads, 2);
+
+  events["m-1"] = "delivered"; events["m-2"] = "bounced";
+  const log = await until("results from Resend", async () => { const e = await get("emails"); return e.log.every((m) => ["delivered", "bounced"].includes(m.status)) && e; });
+  const t = log.templates.find((x) => x.key === "playbook");
+  assert.deepEqual([t.sent, t.delivered, t.problems], [2, 1, 1]);
+  const seen = await get("overview");
+  assert.equal(seen.counts.not_emailed, 3);
+  assert.ok(["sale", "email", "download"].every((k) => seen.activity.some((a) => a.kind === k)));
+
+  // By hand, with Resend down for one try: it stays queued, and a double click doesn't send two
+  failNext = 1;
+  const [a, b] = await Promise.all([1, 2].map(() => call("/api/admin/sales/pay_old/email", "POST", { template: "playbook" }, h)));
+  assert.ok([a.status, b.status].includes(200));
+  assert.equal((await get("emails")).log.filter((m) => m.recipient === "pay_old@example.com").length, 1);
+  assert.equal((await get("emails")).log.find((m) => m.recipient === "pay_old@example.com").status, "queued");
+  assert.equal((await call("/api/admin/sales/pay_noemail/email", "POST", { template: "playbook" }, h)).status, 409);
+
+  const text = { subject: "Hello {first_name}", body: "# Hi\n\nText", auto: true };
+  assert.equal((await call("/api/admin/emails/templates/playbook", "PUT", { ...text, body: "Hi {frist_name}" }, h)).status, 400);
+  assert.equal((await call("/api/admin/emails/templates/review", "PUT", text, h)).status, 200);
+  assert.equal((await call("/api/admin/emails/templates/nope", "PUT", text, h)).status, 404);
+  assert.match((await (await call("/api/admin/emails/templates/preview", "POST", { ...text, body: "<script>x</script>" }, h)).json()).html, /&lt;script&gt;/);
+  assert.equal((await call("/api/admin/emails/templates/playbook/test", "POST", { ...text, email: "me@example.com" }, h)).status, 200);
+  assert.equal(buyerMails.at(-1).subject, "[Test] Hello Sam");
+  const count = buyerMails.length;
+
+  payments[0] = payment("pay_new", { refunded_amount: usd("4.99") });
+  await until("the refund", async () => (await get("sales")).orders.find((o) => o.id === "pay_new").status === "refunded");
+  assert.equal((await call(link("pdf"), "GET", null, ua)).status, 404);
+  assert.equal(buyerMails.length, count, "nothing else was sent");
+  assert.match(await (await call("/api/admin/sales.csv", "GET", null, h)).text(), /"pay_new"/);
+  payments = [];
 });
 
 test("reviews wait for approval", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
