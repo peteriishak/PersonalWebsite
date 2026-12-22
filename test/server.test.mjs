@@ -69,7 +69,7 @@ before(async () => {
     env: {
       PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
-      SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
+      SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
     },
     stdio: ["ignore", "pipe", "inherit"],

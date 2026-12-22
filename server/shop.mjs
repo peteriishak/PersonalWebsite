@@ -11,6 +11,7 @@ const API = process.env.WHOP_API_URL || "https://api.whop.com/api/v1";
 const PRODUCT = "prod_LzwZN6noiOoiL";
 const LESSON = "lesn_5DeqjrWweZraq";
 const EVERY = Number(process.env.SHOP_EVERY_MS) || 60000;
+const CHECK_AFTER = Number(process.env.SHOP_CHECK_AFTER_S ?? 20);
 const REPLY_TO = "peterishak.dev@gmail.com";
 
 export const salesConnected = () => Boolean(process.env.WHOP_API_KEY && process.env.WHOP_ACCOUNT_ID);
@@ -188,12 +189,15 @@ const RESULTS = { delivered: "delivered", opened: "delivered", clicked: "deliver
 const checkSent = async () => {
   const rows = await query(
     `select id, provider_id, status from emails where provider_id is not null and (
-       (status = 'sent' and sent_at > now() - interval '3 days') or
+       (status = 'sent' and sent_at between now() - interval '3 days' and now() - make_interval(secs => $1)) or
        (status = 'delivered' and sent_at > now() - interval '14 days' and updated_at < now() - interval '12 hours'))
-     order by updated_at limit 10`
+     order by updated_at limit 10`,
+    [CHECK_AFTER]
   );
   for (const row of rows) {
-    const status = RESULTS[await lastEvent(row.provider_id)] || row.status;
+    let status = row.status;
+    // Resend can need a moment before it knows a new email. One that can't be read must not hold up the rest.
+    try { status = RESULTS[await lastEvent(row.provider_id)] || status; } catch (err) { console.error(`Buyer email ${row.id} could not be checked:`, err.message); }
     await query("update emails set status = $2, updated_at = now() where id = $1", [row.id, status]);
     await new Promise((r) => setTimeout(r, 300));
   }
