@@ -185,26 +185,17 @@ body {
   display: inline-block; padding: 8px 10px 7px; font-size: 17px; line-height: 1; border-radius: 8px;
   border: 1.5px solid #9c4f26; color: #9c4f26; background: rgba(156, 79, 38,.11);
 }
-.panel {
-  position: absolute; left: 48px; top: 48px; bottom: 48px; width: 500px;
-  border: 1.5px solid rgba(50, 39, 31,.11); border-radius: 26px; overflow: hidden;
-  background-color: #f8f1e6;
-  background-image: radial-gradient(circle, rgba(50, 39, 31,.13) 1.4px, transparent 1.8px);
-  background-size: 26px 26px; background-position: 13px 13px;
-  display: grid; place-items: center;
-}
-.copy {
-  position: absolute; left: 604px; right: 64px; top: 64px; bottom: 60px;
-  display: flex; flex-direction: column;
-}
-.copy .top { display: flex; align-items: center; justify-content: space-between; }
-.copy .mid { margin-top: auto; margin-bottom: auto; }
-.copy .bottom { display: flex; align-items: center; justify-content: space-between; }
-.meta { margin-bottom: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+/* Everything sits in the middle 600px. LinkedIn crops cards to about 1.4:1, and some apps to a
+   square, from the center. The page's name and address are shown under the card anyway. */
+body.mid-card { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 46px 0 34px; }
+.copy { order: 0; flex: none; width: 600px; text-align: center; }
+.copy .top, .copy .bottom { display: none; }
+.panel { order: 1; flex: 1; min-height: 0; width: 600px; display: grid; place-items: center; }
+.meta { margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 h1 { font-weight: 400; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
 .desc {
-  margin-top: 22px; font-size: 24px; line-height: 1.42; letter-spacing: -.012em; color: #59493c;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 14px; font-size: 24px; line-height: 1.38; text-wrap: balance; letter-spacing: -.012em; color: #59493c;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .url { font-family: "Plex", monospace; font-size: 17px; letter-spacing: .02em; color: #59493c; }
 .url b { font-weight: 400; color: #32271f; }
@@ -242,8 +233,10 @@ h1 { font-weight: 400; letter-spacing: -.045em; line-height: .98; text-wrap: bal
 .cover-gold { background: #8a4420; color: #f8f1e6; } .cover-gold .cm { background: #f8f1e6; }
 `;
 
+// Shrinks the picture until it fits the space that the text leaves
+const FIT = `<script>addEventListener("load", () => { const p = document.querySelector(".panel"), a = p?.firstElementChild; if (!a) return; const w = a.offsetWidth, h = a.offsetHeight; const k = Math.min(1, p.clientHeight / h, p.clientWidth / w); a.style.margin = \`\${-(h - h * k) / 2}px \${-(w - w * k) / 2}px\`; a.style.scale = k; });</script>`;
 const page = (css, body) =>
-  `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${css}</style></head><body>${body}</body></html>`;
+  `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${css}</style></head><body${body.includes('class="copy"') ? ' class="mid-card"' : ""}>${body}${FIT}</body></html>`;
 
 const coverHtml = (p, style = "") =>
   `<div class="cover ${p.cover || "cover-cream"}" style="${style}"><span class="ca">${esc(p.author)}</span><span class="ct">${esc(p.title)}</span><i class="cm"></i></div>`;
@@ -257,7 +250,7 @@ const pickVisual = (p) => {
   return "";
 };
 
-const titleSize = (t) => (t.length <= 12 ? 84 : t.length <= 22 ? 66 : 56);
+const titleSize = (t) => (t.length <= 12 ? 80 : t.length <= 22 ? 60 : 54);
 
 const footer = (pathLabel) => `
   <div class="bottom">
@@ -339,7 +332,6 @@ const picksCard = () => {
   const soft = by("software");
   const hard = by("hardware");
   const book = by("books");
-  const counts = groups.map((g) => `<span class="px badge">${esc(groupLabel[g.slug] || g.title)} ${inGroup(g.slug).length}</span>`).join("");
   return page(
     `.stack { position: relative; width: 430px; height: 420px; }
      .stack > * { position: absolute; }
@@ -356,9 +348,8 @@ const picksCard = () => {
      <div class="copy">
        <div class="top"><span class="mono">Picks · ${picks.length} in all</span></div>
        <div class="mid">
-         <h1 style="font-size:70px">Good tools, <span class="gold" style="font-weight:300">sorted and easy to find.</span></h1>
+         <h1 style="font-size:58px">Good tools, <span class="gold" style="font-weight:300">sorted and easy to find.</span></h1>
          <p class="desc">The software I build and run my products with, plus electronics kits, bench tools and books.</p>
-         <div style="display:flex;gap:10px;margin-top:26px">${counts}</div>
        </div>
        ${footer("/picks")}
      </div>`
@@ -367,27 +358,13 @@ const picksCard = () => {
 
 const homeCard = () =>
   page(
-    `.portrait {
-       position: absolute; right: -40px; top: -150px; width: 760px; height: auto;
-     }
-     .home {
-       position: absolute; left: 72px; top: 64px; bottom: 60px; width: 660px;
-       display: flex; flex-direction: column;
-     }
-     .name { font-size: 176px; line-height: .89; letter-spacing: -.055em; font-weight: 400; }
-     .name span { display: block; }
-     .name .l2 { padding-left: 66px; font-weight: 300; }
-     .lede { margin-top: 34px; font-size: 26px; line-height: 1.4; letter-spacing: -.012em; color: #59493c; max-width: 640px; }
-     .lede b { font-weight: 500; color: #32271f; }`,
-    `<img class="portrait" src="${fileUrl("assets/art/peter-math-high.webp")}" alt="">
-     <div class="home">
-       <div class="brand">${PI_MARK}<span class="mono" style="font-size:21px">Software Developer &amp; Electrical Engineer</span></div>
-       <div style="margin-top:auto;margin-bottom:auto">
-         <h1 class="name"><span>PETER</span><span class="l2">ISHAK<i class="pixel-dot"></i></span></h1>
-         <p class="lede">I design and build <b>small, useful software products.</b></p>
-       </div>
-       <span class="url">peterishak.dev</span>
-     </div>`
+    `body { text-align: center; }
+     .name { margin-top: 48px; font-size: 104px; line-height: 1; letter-spacing: -.055em; font-weight: 400; }
+     .role { margin-top: 12px; font-size: 26px; letter-spacing: -.012em; color: #59493c; }
+     .portrait { position: absolute; left: 50%; top: 110px; width: 590px; transform: translateX(-50%); }`,
+    `<h1 class="name">Peter Ishak<i class="pixel-dot"></i></h1>
+     <p class="role">Software Developer &amp; Electrical Engineer</p>
+     <img class="portrait" src="${fileUrl("assets/art/peter-math-high.webp")}" alt="">`
   );
 
 // Everything sits in the middle: LinkedIn's Featured section crops the card to about 1.4:1
@@ -437,7 +414,7 @@ const blogCard = () =>
      <div class="copy">
        <div class="top"><span class="mono">Blog · ${posts.length} ${posts.length === 1 ? "post" : "posts"}</span></div>
        <div class="mid">
-         <h1 style="font-size:70px">Guides to building <span class="gold">software and circuits.</span></h1>
+         <h1 style="font-size:58px">Guides to building <span class="gold">software and circuits.</span></h1>
          <p class="desc">Practical guides on building software and electronics, in plain language.</p>
        </div>
        ${footer("/blog")}
@@ -457,37 +434,41 @@ const toolCard = (t) =>
      </div>`);
 
 const toolsCard = () =>
-  page(`${TOOL_CSS} .cells { display: grid; grid-template-columns: repeat(2, 206px); gap: 16px; } .cells div { display: grid; place-items: center; height: 138px; padding: 0 22px; border-radius: 16px; background: #e6d8c3; --card: #e6d8c3; }`,
+  page(`${TOOL_CSS} .cells { display: grid; grid-template-columns: repeat(3, 186px); gap: 16px; } .cells div { display: grid; place-items: center; height: 138px; padding: 0 22px; border-radius: 16px; background: #e6d8c3; --card: #e6d8c3; }`,
     `<div class="panel"><div class="cells">${["resistor", "link", "timer", "pdf", "led", "qr"].map((i) => `<div class="tool-art">${ICONS[i]}</div>`).join("")}</div></div>
      <div class="copy">
        <div class="top"><span class="mono">${TOOLS.length} free tools</span></div>
-       <div class="mid"><h1 style="font-size:70px">Free tools for the bench <span class="gold">and the browser.</span></h1><p class="desc">Electronics calculators, PDFs, images, links and more. No signup.</p></div>
+       <div class="mid"><h1 style="font-size:58px">Free tools for the bench <span class="gold">and the browser.</span></h1><p class="desc">Electronics calculators, PDFs, images, links and more. No signup.</p></div>
        ${footer("/tools")}
      </div>`);
 
 const workCard = () => {
-  const shots = PROJECTS.slice(0, 3).map((p, i) => `<img src="${fileUrl("assets/work", p.img.split("?")[0])}" alt="" style="position:absolute;width:400px;height:250px;object-fit:cover;object-position:top;border-radius:14px;border:1.5px solid rgba(50,39,31,.16);left:${28 + i * 22}px;top:${46 + i * 88}px;box-shadow:0 18px 30px -20px rgba(50,39,31,.6)">`).join("");
+  const places = ["left:0;top:34px;transform:rotate(-4deg)", "right:0;top:34px;transform:rotate(4deg)", "left:120px;top:0"];
+  const shots = [1, 2, 0].map((n, i) => `<img src="${fileUrl("assets/work", PROJECTS[n].img.split("?")[0])}" alt="" style="position:absolute;width:${i === 2 ? 360 : 300}px;border-radius:10px;border:1px solid rgba(50,39,31,.16);box-shadow:0 24px 40px -22px rgba(50,39,31,.5);${places[i]}">`).join("");
   return page("",
-    `<div class="panel">${shots}</div>
+    `<div class="panel"><div style="position:relative;width:600px;height:270px">${shots}</div></div>
      <div class="copy">
        <div class="top"><span class="mono">${PROJECTS.length} projects</span></div>
-       <div class="mid"><h1 style="font-size:76px">Everything <span class="gold">I've built.</span></h1><p class="desc">Five products you can use today and three open source apps for Fedora Linux.</p></div>
+       <div class="mid"><h1 style="font-size:66px">Everything <span class="gold">I've built.</span></h1><p class="desc">Five products you can use today and three open source apps for Fedora Linux.</p></div>
        ${footer("/work")}
      </div>`);
 };
 
-const playbookCard = () =>
-  page("",
-    `<div class="panel" style="background-color:#e6d8c3"><img src="${fileUrl("assets/playbook/cover.webp")}" alt="" style="width:310px;border-radius:5px;transform:rotate(-3deg);box-shadow:0 34px 50px -26px rgba(50,39,31,.6)"></div>
-     <div class="copy">
-       <div class="top"><span class="mono">${PLAYBOOK.pages} page PDF, with code</span></div>
-       <div class="mid"><h1 style="font-size:66px">The Electronics <span class="gold">Homelab Playbook</span></h1><p class="desc">Set up your own lab in a weekend and finish six real projects. Starting from zero.</p></div>
-       ${footer("/playbook")}
-     </div>`);
+const playbookCard = () => {
+  const sheet = (name, style) => `<img src="${fileUrl(`assets/playbook/${name}.webp`)}" alt="" style="position:absolute;border-radius:5px;box-shadow:0 1px 3px rgba(50,39,31,.16),0 26px 44px -22px rgba(50,39,31,.55);${style}">`;
+  return page("body.mid-card { background: #e6d8c3; }",
+    `<div class="panel"><div style="position:relative;width:600px;height:372px">
+       ${sheet("night-light", "width:236px;left:8px;top:24px;transform:rotate(-5deg)")}
+       ${sheet("oscilloscope", "width:236px;right:8px;top:24px;transform:rotate(5deg)")}
+       ${sheet("cover", "width:262px;left:169px;top:0")}
+     </div></div>
+     <div class="copy"><h1 style="font-size:64px">The Electronics <span class="gold">Homelab Playbook</span></h1>
+       <p class="desc">Set up your own lab and finish six real projects.</p></div>`);
+};
 
 const logCard = () =>
   page(".l { width: 380px; } .l div { position: relative; padding: 0 0 26px 34px; font-size: 25px; font-weight: 500; letter-spacing: -.02em; } .l div::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: -14px; width: 1.5px; background: #b9a78f; } .l div:last-child::before { display: none; } .l div::after { content: ''; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; background: #f8f1e6; border: 1.5px solid #735f4e; } .l div:first-child::after { background: #9c4f26; border-color: #9c4f26; }",
-    `<div class="panel"><div class="l">${BUILD_LOG.slice(0, 6).map(([, t]) => `<div>${esc(t)}</div>`).join("")}</div></div>
+    `<div class="panel"><div class="l">${BUILD_LOG.slice(0, 5).map(([, t]) => `<div>${esc(t)}</div>`).join("")}</div></div>
      <div class="copy">
        <div class="top"><span class="mono">Newest first</span></div>
        <div class="mid"><h1 style="font-size:84px">Build <span class="gold">log</span></h1><p class="desc">The big launches, rebuilds and redesigns, and when they happened.</p></div>
