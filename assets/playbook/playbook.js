@@ -1,4 +1,4 @@
-// The clock next to the holiday price, the public reviews, and the review form.
+// The clock next to the holiday price, and the review form.
 
 /* ----------------------------------------------------------------- clock */
 
@@ -24,30 +24,7 @@ if (clocks.length) {
   tick();
 }
 
-/* --------------------------------------------------------------- reviews */
-
-const el = (tag, props = {}, ...kids) => {
-  const e = Object.assign(document.createElement(tag), props);
-  e.append(...kids);
-  return e;
-};
-const stars = (n) => {
-  const s = el("span", { className: "rv-rate", textContent: "★".repeat(n) + "☆".repeat(5 - n) });
-  s.setAttribute("role", "img");
-  s.setAttribute("aria-label", `${n} out of 5 stars`);
-  return s;
-};
-
-const list = document.getElementById("rv-list");
-if (list) {
-  fetch("/api/reviews").then((r) => (r.ok ? r.json() : null)).then((got) => {
-    if (!got?.count) return;
-    document.getElementById("rv-none").hidden = true;
-    document.getElementById("rv-sum").textContent = `${got.average} out of 5, from ${got.count} ${got.count === 1 ? "review" : "reviews"}. I check each one for spam before it goes up.`;
-    const day = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
-    list.replaceChildren(...got.reviews.map((r) => el("li", {}, stars(r.rating), el("p", { textContent: r.body }), el("span", { className: "rv-by", textContent: `${r.name}, ${day.format(new Date(r.created_at))}` }))));
-  }).catch(() => {});
-}
+/* ----------------------------------------------------------- review form */
 
 const form = document.getElementById("rv-form");
 if (form) {

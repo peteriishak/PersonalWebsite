@@ -7,19 +7,14 @@ export const NAV = [
 // The PDF sold on Whop. When the price changes, change it in Whop too: that is what people pay.
 export const PLAYBOOK = {
   name: "The Electronics Homelab Playbook", pages: 57, price: 15, sale: 4.99, until: "2027-01-08T00:00:00Z",
-  // Three pages at a time, a new set every two days (server/rotate.mjs). Only full, good looking pages.
-  previews: [
-    [["night-light", "Project 3: a light that turns on in the dark"], ["oscilloscope", "See what your multimeter can't"], ["breadboard", "Read a resistor, use a breadboard"]],
-    [["dimmer", "Project 4: fade a light and see how it works"], ["function-generator", "Send a signal you know into a circuit"], ["parts", "Eight parts and what they do"]],
-    [["project", "Project 1: the wiring and all the code"], ["lab-sizes", "Choose the lab that fits your home"], ["soldering", "Solder a joint that holds"]],
-    [["dashboard", "Project 6: your room's temperature on your phone"], ["arduino", "Get to know the Arduino"], ["desk", "Give every tool a place on the desk"]],
-  ],
+  refundDays: 30,
   faq: [
     ["What do I get?", "A 57 page PDF you can read on any device or print on A4, and a zip file with the code for every project."],
     ["What do I need to buy for the projects?", "An Arduino Uno starter kit covers five of the six. The last one also uses a Raspberry Pi. You need a computer too. The book tells you what to look for, and none of it is included in the price."],
     ["Do I need to know any math or code?", "You need to multiply and divide. The code for every project is complete and explained, so you can start by copying it and change it from there."],
     ["Do I need an oscilloscope or a function generator?", "No. All six projects work without them. They're in the book so you know what they do and when they're worth the money."],
     ["How do I get the file?", "You pay on Whop, a checkout for digital products. The seller there is called Larklaunch, which is one of my products. After you pay, you can read the PDF on Whop or download it."],
+    ["What if it isn't useful to me?", `Then you get your money back. Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> within 30 days of buying, from the email you used on Whop, and I'll refund the full price. You don't have to give a reason, but telling me what was missing helps me fix it.`],
     ["When does the price change?", "<!--sale-->It's $4.99 until the end of January 7, 2027 (midnight UTC). From January 8 it's $15.<!--/sale--><!--regular-->The holiday price ended on January 7, 2027. The playbook now costs $15.<!--/regular-->"],
     ["Something is wrong with my copy. What now?", `Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> and I'll sort it out.`],
   ],

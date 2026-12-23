@@ -6,7 +6,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
-import { rotate, turn } from "./rotate.mjs";
 import { onSale, pricing } from "./sale.mjs";
 
 const PUBLIC = new Set([
@@ -29,14 +28,12 @@ const load = (file) => {
   const stat = fs.statSync(file);
   const hit = cache.get(file);
   const sale = onSale();
-  const now = turn();
-  if (hit && hit.mtime === stat.mtimeMs && hit.sale === sale && hit.turn === now) return hit;
+  if (hit && hit.mtime === stat.mtimeMs && hit.sale === sale) return hit;
   let body = fs.readFileSync(file);
-  if (file.endsWith(".html")) body = Buffer.from(rotate(pricing(body.toString("utf8"), sale), now));
+  if (file.endsWith(".html")) body = Buffer.from(pricing(body.toString("utf8"), sale));
   const entry = {
     mtime: stat.mtimeMs,
     sale,
-    turn: now,
     body,
     type: TYPES[path.extname(file)] || "application/octet-stream",
     tag: createHash("sha256").update(body).digest("base64url").slice(0, 20),
