@@ -2,58 +2,141 @@
     <section class="surface-cream pb-top" id="top">
       <div class="wrap pb-hero">
         <div class="pb-pitch">
-          <h1 class="display">Build your own electronics lab at home.</h1>
-          <p class="page-lede">The Electronics Homelab Playbook takes you from an empty desk to a working bench and six finished projects. It's written for people who have never wired up a circuit.</p>
-          <div class="pb-buy">
-            {{price}}
-            <a class="btn-primary" href="{{buy}}" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
-            <p class="pb-small">{{pages}} page PDF and the code for every project. Pay once on Whop, plus tax where it applies.</p>
-            <p class="pb-small pb-promise">Not useful to you? Tell me within {{refundDays}} days and I'll refund you in full.</p>
+          <h1 class="display">Go from an empty desk to six working electronics projects.</h1>
+          <p class="page-lede">Lab From Scratch is a {{pages}} page guide for people who have never wired a circuit. You set up a small lab at home, learn your tools, and end with a web page that shows the temperature of your room.</p>
+          <div class="pb-actions">
+            <a class="btn-primary" href="#get" data-count="playbook-cta">Get the Playbook</a>
+            <a class="btn-second" href="/api/playbook/sample?at=top" download>Read a free sample</a>
           </div>
+          <p class="pb-small">Pay what you want, from {{min}}. You get the PDF and the code by email.</p>
         </div>
-        <img class="pb-cover" src="/assets/playbook/cover.webp" width="900" height="1274" alt="Cover of The Electronics Homelab Playbook by Peter Ishak" fetchpriority="high">
+        <img class="pb-cover" src="/assets/playbook/cover.webp?v=2" width="900" height="1273" alt="Cover of Lab From Scratch by Peter Ishak" fetchpriority="high">
       </div>
     </section>
 
-    <section class="section surface-white" aria-labelledby="pb-why">
+    <section class="section surface-white" id="projects" aria-labelledby="pb-projects">
       <div class="wrap">
-        <h2 class="statement" id="pb-why">The kit is easy to buy. Knowing what to do with it is the hard part.</h2>
-        <ul class="pb-three">
-          <li><h3>“What do I buy first?”</h3><p>Three stages, each with a checklist. You start with a kit and a multimeter, and you move up when a project needs it. The oscilloscope can wait.</p></li>
-          <li><h3>“Where do I put it all?”</h3><p>Three lab sizes, from a box under the bed to a full corner. A plan for the weekend tells you what to do on Saturday morning and what to test on Sunday.</p></li>
-          <li><h3>“Why doesn't it work?”</h3><p>Every project says what to check when nothing happens. One chapter teaches you to find a fault step by step, with a meter instead of guesses.</p></li>
+        <div class="pb-head">
+          <h2 class="display" id="pb-projects">The six things you'll build</h2>
+          <p>Each project adds one new idea to the one before. All of them come with a drawing, the full code, and a list of what to check when it doesn't work.</p>
+        </div>
+        <ol class="pb-projects">
+{{projects}}
+        </ol>
+        <p class="pb-small">Pictures 1 to 5 are drawings from the book. Picture 6 is the page the code makes, with example readings.</p>
+      </div>
+    </section>
+{{photos}}
+    <section class="section surface-cream" id="pages" aria-labelledby="pb-pages">
+      <div class="wrap">
+        <div class="pb-head">
+          <h2 class="display" id="pb-pages">See some of the pages</h2>
+          <p>Choose one to read it at full size. If you'd rather try before you buy, the <a href="/api/playbook/sample?at=pages" download>free sample</a> has everything you need to finish project 1.</p>
+        </div>
+        <ul class="pb-pages">
+{{previews}}
         </ul>
       </div>
+      <dialog class="pb-look" id="pb-look" aria-label="Page preview">
+        <form method="dialog"><button class="btn-primary" type="submit">Close</button></form>
+        <img src="data:," width="1100" height="1556" alt="">
+      </dialog>
     </section>
 
-    <section class="section surface-cream" aria-labelledby="pb-in">
+    <section class="section surface-white" id="inside" aria-labelledby="pb-in">
       <div class="wrap">
-        <h2 class="display" id="pb-in">What's in it</h2>
+        <h2 class="display" id="pb-in">What's inside</h2>
         <dl class="pb-parts">
-          <div><dt>Plan it</dt><dd>Pick a spot and a size. Set up the desk, power, light, clean air and storage in one weekend. Know what to buy now and what can wait.</dd></div>
+          <div><dt>Plan it</dt><dd>Pick a spot and a size, from a box under the bed to a full corner. Set up the desk, power, light, clean air and storage in one weekend. Know what to buy now and what can wait.</dd></div>
           <div><dt>Learn the basics</dt><dd>Voltage, current and resistance in one sitting. Then the parts: resistors, capacitors, diodes, LEDs, transistors, MOSFETs, regulators, and five chips worth knowing.</dd></div>
           <div><dt>Know your tools</dt><dd>Multimeter, Arduino, Raspberry Pi 5, bench supply, oscilloscope, function generator, soldering iron, mini grinder and hand tools. What each one is for, and the mistake everybody makes with it.</dd></div>
-          <div><dt>Build things</dt><dd>A blinking light, a button, a night light, a dimmer, a thermometer, and a web page that shows the temperature of your room. Each has a wiring picture and the full code.</dd></div>
-          <div><dt>Keep going</dt><dd>Finding faults, staying safe, looking after the lab, a plan for your first month, four books to read next, and pages you'll want open on the bench.</dd></div>
+          <div><dt>Build things</dt><dd>The six projects, step by step, with ideas for what to change once they work.</dd></div>
+          <div><dt>Keep going</dt><dd>Finding faults, staying safe, looking after the lab, a plan for your first month, four books to read next, and reference pages to keep open on the bench.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="section surface-white" aria-labelledby="pb-fit">
+    <section class="section surface-cream" id="need" aria-labelledby="pb-need">
       <div class="wrap">
-        <h2 class="display" id="pb-fit">Is it for you?</h2>
-        <div class="pb-fit">
-          <div><h3>Yes, if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You have a starter kit in a drawer and don't know what to do next.</li><li>You write software and want to build something you can touch.</li></ul></div>
-          <div><h3>Not really, if</h3><ul><li>You already design your own circuit boards.</li><li>You want deep theory. The book lists four that do that better.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
-        </div>
-        <div class="pb-author">
-          <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
-          <p><b>I'm Peter.</b> I trained as an electrical engineer and I build software. I wrote this the way I'd explain it to a friend who just bought their first Arduino. Want to see how I write before you pay? Read <a href="/blog/electronics-homelab/">my free guide on the blog</a>.</p>
+        <h2 class="display" id="pb-need">What you get, and what you need</h2>
+        <div class="pb-fit pb-need">
+          <div>
+            <h3>Included in the price</h3>
+            <ul>
+              <li>The book as a PDF: {{pages}} pages, for any device or to print on A4</li>
+              <li>A zip file with the code for all six projects</li>
+              <li>Shopping lists, so you know what to look for</li>
+            </ul>
+            <p class="pb-small">No hardware is included, and nothing is shipped.</p>
+          </div>
+          <div>
+            <h3>You buy or already have</h3>
+            <ul>
+              <li><b>For every project:</b> a computer, and an Arduino Uno with its USB cable</li>
+              <li><b>For projects 1 to 5:</b> a breadboard, jumper wires, an LED, a button, a light sensor, a TMP36 temperature sensor, and 470 Ω and 10 kΩ resistors. An Arduino starter kit has most of these in one box</li>
+              <li><b>For project 6:</b> a Raspberry Pi, or a laptop that runs Linux</li>
+              <li><b>Good to have:</b> a digital multimeter</li>
+            </ul>
+            <p class="pb-small">You don't need an oscilloscope, a bench supply or a soldering iron for any of them. The models I'd choose are in <a href="/picks/">my picks</a>.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section surface-cream" aria-labelledby="pb-faq">
+    <section class="section surface-white" id="who" aria-labelledby="pb-fit">
+      <div class="wrap">
+        <h2 class="display" id="pb-fit">Who it's for</h2>
+        <div class="pb-fit">
+          <div><h3>It's for you if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You have a starter kit in a drawer and don't know what to do next.</li><li>You write software and want to build something you can touch.</li></ul></div>
+          <div><h3>Skip it if</h3><ul><li>You already design your own circuit boards.</li><li>You want deep theory. The book lists four others that do that better.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
+        </div>
+        <div class="pb-author">
+          <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
+          <div>
+            <h3>Hi, I'm Peter Ishak.</h3>
+            <p>I'm an electrical engineer who builds software. On my own I've made <a href="/work/">five web products and three open source apps</a>, and I still run them. I wrote this book the way I'd explain it to a friend who just bought their first Arduino. If a circuit won't work, send me a photo of your wiring and I'll help you find out why.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-charcoal pb-get" id="get" aria-labelledby="pb-get-title">
+      <div class="wrap pb-order">
+        <div>
+          <h2 class="display" id="pb-get-title">Clear the desk. Start this weekend.</h2>
+          <ul class="pb-list">
+            <li>Lab From Scratch, a {{pages}} page PDF</li>
+            <li>The code for all six projects</li>
+            <li>Sent to your email a minute or two after you pay</li>
+            <li>Yours to keep, on every device you own</li>
+            <li>Full refund within {{refundDays}} days if it isn't useful to you</li>
+          </ul>
+        </div>
+        <div class="pb-card surface-white">
+          <form id="pb-form" method="post" action="/api/playbook/checkout">
+            <div class="pb-tag"><b>{{min}}+</b><span>Pay what you want</span></div>
+            <label for="pb-amount">Name a fair price</label>
+            <div class="pb-choices" role="group" aria-label="Suggested prices">{{choices}}</div>
+            <div class="pb-money"><span aria-hidden="true">$</span><input id="pb-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="8" value="{{suggested}}" required aria-describedby="pb-note pb-status"><span aria-hidden="true">USD</span></div>
+            <p class="pb-small" id="pb-note">The minimum is {{min}}. If you can pay a little more, it helps me write the next one.</p>
+            <button class="btn-primary" type="submit" data-count="playbook-cta" data-count-name="Get the Playbook">Get the Playbook<span id="pb-for"></span></button>
+            <p class="pb-status" id="pb-status" role="alert"></p>
+            <p class="pb-small">Sold by Peter Ishak. Whop handles the payment. It can show the price in your own currency, and adds tax where it applies.</p>
+          </form>
+          <div id="pb-pay" tabindex="-1" hidden>
+            <div class="pb-chosen"><p>Lab From Scratch <b id="pb-price"></b></p><button type="button" class="pb-change" id="pb-change">Change price</button></div>
+            <div id="pb-checkout"><p class="pb-small" id="pb-wait">Opening the checkout…</p></div>
+            <p class="pb-small">Sold by Peter Ishak, paid through Whop. Trouble paying here? <a id="pb-hosted" href="https://whop.com/">Pay on Whop's page</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap pb-free">
+        <p><b>Not ready to pay?</b> Finish project 1 with the free sample. It downloads right away, and I don't ask for your email.</p>
+        <a class="btn-second" href="/api/playbook/sample?at=price" download>Download the free sample</a>
+      </div>
+    </section>
+
+    <section class="section surface-cream" id="questions" aria-labelledby="pb-faq">
       <div class="wrap pb-ask">
         <h2 class="display" id="pb-faq">Questions</h2>
         <div>
@@ -61,16 +144,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section surface-charcoal pb-end" aria-labelledby="pb-end-title">
-      <div class="wrap">
-        <h2 class="display" id="pb-end-title">Clear the desk. Start this weekend.</h2>
-        <div class="pb-buy">
-          {{price}}
-          <a class="btn-primary" href="{{buy}}" data-go="playbook" target="_blank" rel="noopener">Get the playbook</a>
-          <p class="pb-small pb-promise">Full refund within {{refundDays}} days if it isn't useful to you.</p>
-        </div>
-      </div>
-    </section>
 {{newsletter}}
+    <div class="pb-bar surface-white" id="pb-bar" hidden><span>From {{min}}</span><a class="btn-primary" href="#get" data-count="playbook-cta" data-count-name="Get the Playbook, bottom bar">Get the Playbook</a></div>
   </main>

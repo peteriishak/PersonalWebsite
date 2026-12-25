@@ -60,7 +60,8 @@ Without a database everything works except newsletter sign-ups, the subscriber p
 | `DATABASE_URL` | Postgres for the newsletter and the reviews |
 | `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
 | `ADMIN_PASSWORD` | Password for `/admin/` |
-| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | Reading playbook sales once a minute, and the PDF and code that buyers get |
+| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and code that buyers get |
+| `WHOP_OLD_API_KEY`, `WHOP_OLD_ACCOUNT_ID` | Optional. The account that sold the book until December 2026, only read so that refunds of old sales show up |
 | `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `LarkLabs <support@example.com>` |
 | `POSTHOG_API_KEY` | Personal API key with Query Read access, for the analytics tab |
 | `SITE_ENV` | `production` on the live site. Click tracking only reports there |
@@ -80,11 +81,22 @@ The build log page lists only the biggest launches and redesigns, newest first.
 
 ## The playbook
 
-`/playbook/` sells a PDF through Whop. The PDF itself is not in this repository. Its price and text are in
-`PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`. Pages hold the holiday price and the normal price
-between `<!--sale-->` and `<!--regular-->` marks, and `server/sale.mjs` sends the right one, so it changes on time
-without a deploy. Set `SALE_ENDS` to a past date to see the other one. Reviews sent from
-`/playbook/review/` are read in `/admin/` and are not shown on the site.
+`/playbook/` sells Lab From Scratch, a PDF, through Whop. The full PDF is not in this repository. The text, projects,
+page previews and questions are in `PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`.
+
+Buyers choose the price. The lowest price, the highest one and the suggested ones are in `server/price.mjs`; run
+`npm run build` after changing them. `POST /api/playbook/checkout` checks the price, makes a Whop checkout for exactly that
+amount, and the page shows it in place. If that can't load, or without JavaScript, the buyer goes to Whop's own page. Whop
+sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
+
+The free sample is `assets/playbook/lab-from-scratch-sample.pdf`, sent by `/api/playbook/sample` so that it is counted. The
+sample, the cover, the page previews and the project pictures are made from the book by its own `source/web.py`.
+
+To show photos of finished projects, put them in `assets/playbook/photos/` and list them in `PLAYBOOK.photos`. The section
+appears when there is at least one.
+
+`/admin/#sales` shows visitors, presses on Get the Playbook, checkouts opened, sales, free samples, the average price, what
+people chose and the revenue per visitor. Reviews sent from `/playbook/review/` are read in `/admin/` and are not shown on the site.
 
 ## Link tracking
 

@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
-import { getLink } from "../server/links.mjs";
+import { CHOICES, MIN, SUGGESTED, dollars } from "../server/price.mjs";
 import { BUILD_LOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,14 +55,14 @@ const shared = (html) => {
 
 /* --------------------------------------------------------- page template */
 
-const page = ({ url, title, description, og, ogAlt, ld, active, main, styles = "", scripts = "" }) => `<!doctype html>
+const page = ({ url, title, description, og, ogAlt, ld, active, main, robots, styles = "", scripts = "" }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} | Peter Ishak</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="author" content="Peter Ishak">
+  <meta name="author" content="Peter Ishak">${robots ? `\n  <meta name="robots" content="${robots}">` : ""}
   <meta name="theme-color" content="#F1E7D8">
   <link rel="canonical" href="https://peterishak.dev${url}">
 
@@ -242,39 +242,55 @@ ${newsletter(`tools-${t.slug}`).trimEnd()}
 
 /* -------------------------------------------------------------- playbook */
 
-// Both prices are written into the page. server/sale.mjs sends the one that is true on the day.
-const sale = (during, after) => `<!--sale-->${during}<!--/sale--><!--regular-->${after}<!--/regular-->`;
-const clock = `<div class="pb-clock" data-until="${PLAYBOOK.until}" role="timer" aria-label="Time left at the holiday price" hidden>
-              ${[["d", "days"], ["h", "hours"], ["m", "minutes"], ["s", "seconds"]].map(([u, n]) => `<span><b data-u="${u}">0</b>${n}</span>`).join("")}
-            </div>`;
-const bookTitle = "Electronics Homelab Playbook: Build Your First Lab";
-const bookText = `A ${PLAYBOOK.pages} page guide for beginners. Set up an electronics lab at home in a weekend, learn your tools and finish six projects, with wiring pictures and full code.`;
+const bookTitle = `${PLAYBOOK.name}: Build an Electronics Lab at Home`;
+const bookText = `A ${PLAYBOOK.pages} page guide for beginners. Set up an electronics lab at home, learn your tools and finish six projects with drawings and full code. Pay what you want from ${dollars(MIN)}.`;
 const bookFiles = {
   styles: `  <link rel="stylesheet" href="/assets/playbook/playbook.css">\n`,
   scripts: `  <script type="module" src="/assets/playbook/playbook.js"></script>\n`,
   og: keepVersion("playbook/index.html", "playbook.png"), ogAlt: `${PLAYBOOK.name} by Peter Ishak`,
 };
+const photos = PLAYBOOK.photos.map((p) => `          <li><figure><img src="/assets/playbook/photos/${p.img}" width="${p.size[0]}" height="${p.size[1]}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join("\n");
 write("playbook/index.html", page({
   url: "/playbook/", active: "/playbook/", title: bookTitle, description: bookText, ...bookFiles,
   ld: {
-    "@context": "https://schema.org", "@type": ["Product", "Book"], name: PLAYBOOK.name, url: "https://peterishak.dev/playbook/", description: bookText,
-    image: "https://peterishak.dev/assets/playbook/cover.webp", author: person, brand: { "@type": "Brand", name: "Peter Ishak" },
+    "@context": "https://schema.org", "@type": ["Product", "Book"], name: PLAYBOOK.name, alternateName: PLAYBOOK.oldName, url: "https://peterishak.dev/playbook/", description: bookText,
+    image: "https://peterishak.dev/assets/playbook/cover.webp?v=2", author: person, brand: { "@type": "Brand", name: "Peter Ishak" },
     bookFormat: "https://schema.org/EBook", numberOfPages: PLAYBOOK.pages, inLanguage: "en",
-    offers: { "@type": "Offer", price: "@@price", priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://peterishak.dev/playbook/" },
+    offers: {
+      "@type": "Offer", price: String(MIN / 100), priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://peterishak.dev/playbook/", seller: person,
+      priceSpecification: { "@type": "PriceSpecification", minPrice: String(MIN / 100), priceCurrency: "USD" },
+    },
     breadcrumb: crumbs(["Playbook", "/playbook/"]),
   },
   main: fill(read("partials/playbook.html"), {
-    price: sale(`<p class="pb-price"><b>$${PLAYBOOK.sale}</b> <span>holiday price until January 7, then $${PLAYBOOK.price}</span></p>
-            ${clock}`, `<p class="pb-price"><b>$${PLAYBOOK.price}</b></p>`),
-    buy: getLink("playbook").url, pages: String(PLAYBOOK.pages), refundDays: String(PLAYBOOK.refundDays), newsletter: newsletter("playbook").trimEnd(),
+    pages: String(PLAYBOOK.pages), refundDays: String(PLAYBOOK.refundDays), min: dollars(MIN), suggested: String(SUGGESTED / 100), newsletter: newsletter("playbook").trimEnd(),
+    choices: CHOICES.map((c) => `<button type="button" data-amount="${c / 100}" aria-pressed="${c === SUGGESTED}">${dollars(c)}</button>`).join(""),
+    projects: PLAYBOOK.projects.map((p) => `          <li><img src="/assets/playbook/projects/${p.img}.webp" width="960" height="480" alt="${esc(p.alt)}" loading="lazy"><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="pb-learn">You learn: ${esc(p.learn)}</p></div></li>`).join("\n"),
+    previews: PLAYBOOK.previews.map((p) => `          <li><a href="/assets/playbook/pages/${p.img}.webp" target="_blank" data-look="${esc(p.name)}, page ${p.page}"><img src="/assets/playbook/pages/${p.img}.webp" width="1100" height="1556" alt="" loading="lazy"><span>${esc(p.name)}<small>Page ${p.page}</small></span></a></li>`).join("\n"),
+    photos: photos ? `
+    <section class="section surface-cream" id="photos" aria-labelledby="pb-photos">
+      <div class="wrap">
+        <h2 class="display" id="pb-photos">Built and working</h2>
+        <ul class="pb-photos">
+${photos}
+        </ul>
+      </div>
+    </section>
+` : "",
     faq: PLAYBOOK.faq.map(([q, a]) => `          <details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("\n"),
   }),
-}).replace('"@@price"', sale(`"${PLAYBOOK.sale}", "priceValidUntil": "2027-01-07"`, `"${PLAYBOOK.price}"`)));
+}));
+
+write("playbook/thanks/index.html", page({
+  url: "/playbook/thanks/", active: "/playbook/", title: "Thank You", description: `Your copy of ${PLAYBOOK.name} is on its way by email.`, ...bookFiles, robots: "noindex, nofollow",
+  ld: { "@context": "https://schema.org", "@type": "WebPage", name: "Thank you", url: "https://peterishak.dev/playbook/thanks/" },
+  main: read("partials/playbook-thanks.html"),
+}));
 
 write("playbook/review/index.html", page({
-  url: "/playbook/review/", active: "/playbook/", title: "Review the Homelab Playbook",
-  description: "Read The Electronics Homelab Playbook? Tell me what helped, where you got stuck and what to fix.", ...bookFiles,
-  ld: { "@context": "https://schema.org", "@type": "WebPage", name: "Review the Homelab Playbook", url: "https://peterishak.dev/playbook/review/", breadcrumb: crumbs(["Playbook", "/playbook/"], ["Review", "/playbook/review/"]) },
+  url: "/playbook/review/", active: "/playbook/", title: `Review ${PLAYBOOK.name}`,
+  description: `Read ${PLAYBOOK.name}? Tell me what helped, where you got stuck and what to fix.`, ...bookFiles,
+  ld: { "@context": "https://schema.org", "@type": "WebPage", name: `Review ${PLAYBOOK.name}`, url: "https://peterishak.dev/playbook/review/", breadcrumb: crumbs(["Playbook", "/playbook/"], ["Review", "/playbook/review/"]) },
   main: fill(read("partials/playbook-review.html"), {
     stars: [1, 2, 3, 4, 5].map((n) => `            <label><input type="radio" name="rating" value="${n}" aria-label="${n} ${n === 1 ? "star" : "stars"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z"/></svg></label>`).join("\n"),
   }),
@@ -285,7 +301,7 @@ write("playbook/review/index.html", page({
 const moments = BUILD_LOG.map(([date, title, text, tag]) => `        <li><time datetime="${date}">${month(date)}</time><div class="log-text"><h2>${esc(title)}</h2><p>${text}</p></div><span class="log-tag">${esc(tag)}</span></li>`);
 write("build-log/index.html", page({
   url: "/build-log/", active: "/build-log/", title: "Build Log: What I Launched and When",
-  description: "The big launches, rebuilds and redesigns by Peter Ishak, newest first: LarkLaunch, SignalBee, LarkBeat, Roadmapit and the Homelab Playbook.",
+  description: "The big launches, rebuilds and redesigns by Peter Ishak, newest first: LarkLaunch, SignalBee, LarkBeat, Roadmapit and Lab From Scratch.",
   og: keepVersion("build-log/index.html", "build-log.png"), ogAlt: "Build log by Peter Ishak",
   ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Build log", url: "https://peterishak.dev/build-log/", author: person, breadcrumb: crumbs(["Build log", "/build-log/"]) },
   main: `  <main id="main" class="surface-cream">

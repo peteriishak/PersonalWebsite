@@ -6,8 +6,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
-import { onSale, pricing } from "./sale.mjs";
-
 const PUBLIC = new Set([
   "index.html", "404.html", "styles.css", "site.css", "script.js", "track.js", "robots.txt", "sitemap.xml",
   "pages-sitemap.xml", "assets", "picks", "blog", "me", "work", "tools", "admin", "newsletter",
@@ -18,7 +16,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png",
   ".jpg": "image/jpeg", ".woff2": "font/woff2", ".xml": "application/xml; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf",
 };
 const COMPRESS = /^(text\/|image\/svg|application\/xml)/;
 
@@ -27,13 +25,10 @@ const cache = new Map();
 const load = (file) => {
   const stat = fs.statSync(file);
   const hit = cache.get(file);
-  const sale = onSale();
-  if (hit && hit.mtime === stat.mtimeMs && hit.sale === sale) return hit;
-  let body = fs.readFileSync(file);
-  if (file.endsWith(".html")) body = Buffer.from(pricing(body.toString("utf8"), sale));
+  if (hit && hit.mtime === stat.mtimeMs) return hit;
+  const body = fs.readFileSync(file);
   const entry = {
     mtime: stat.mtimeMs,
-    sale,
     body,
     type: TYPES[path.extname(file)] || "application/octet-stream",
     tag: createHash("sha256").update(body).digest("base64url").slice(0, 20),

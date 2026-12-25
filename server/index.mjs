@@ -19,6 +19,7 @@ const { default: linkPreview } = await import("./routes/link-preview.mjs");
 const newsletter = await import("./routes/newsletter.mjs");
 const { default: reviews } = await import("./routes/reviews.mjs");
 const { default: playbookFiles } = await import("./routes/playbook-files.mjs");
+const { checkout, sample } = await import("./routes/checkout.mjs");
 const { default: admin } = await import("./routes/admin.mjs");
 
 const { resumeSending } = await import("./mail.mjs");
@@ -62,6 +63,8 @@ const handle = async (req, res) => {
     if (pathname === "/api/newsletter") return newsletter.subscribe(req, res);
     if (pathname === "/api/reviews") return reviews(req, res);
     if (pathname === "/api/unsubscribe") return newsletter.unsubscribe(req, res);
+    if (pathname === "/api/playbook/checkout") return checkout(req, res);
+    if (pathname === "/api/playbook/sample") return sample(req, res);
     if (/^\/api\/playbook\/(pdf|code)$/.test(pathname)) return playbookFiles(req, res, pathname.split("/")[3]);
     if (pathname.startsWith("/api/admin/")) return admin(req, res, pathname.slice("/api/admin/".length));
     return json(res, 404, { error: "Not found." });

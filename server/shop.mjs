@@ -1,15 +1,19 @@
 // Playbook sales and the emails buyers get. Once a minute it copies new sales from Whop, sends the
 // emails that are due, and asks Resend what happened to the recent ones.
 //
-//   WHOP_API_KEY, WHOP_ACCOUNT_ID   reading sales, and the PDF and code that go out
+//   WHOP_API_KEY, WHOP_ACCOUNT_ID   the Peter Ishak account: checkouts, sales, and the PDF and code that go out
+//   WHOP_OLD_API_KEY, WHOP_OLD_ACCOUNT_ID   the LarkLaunch account, where the book was sold until December 2026.
+//                                   Only read, so that a refund of an old sale is still noticed. Can be left out.
 //   RESEND_API_KEY, SHOP_FROM       sending, for example: LarkLabs <support@example.com>
 
 import { query } from "./db.mjs";
 import { SITE, lastEvent, layout, post, toHtml, toText } from "./mail.mjs";
 
 const API = process.env.WHOP_API_URL || "https://api.whop.com/api/v1";
-const PRODUCT = "prod_LzwZN6noiOoiL";
-const LESSON = "lesn_5DeqjrWweZraq";
+const BOOK = "Lab From Scratch";
+const PRODUCT = "prod_0ZuHkLJHWmnEx";
+const LESSON = "lesn_ZuvKUPKpLhvkH";
+const OLD_PRODUCT = "prod_LzwZN6noiOoiL";
 const EVERY = Number(process.env.SHOP_EVERY_MS) || 60000;
 const CHECK_AFTER = Number(process.env.SHOP_CHECK_AFTER_S ?? 20);
 const REPLY_TO = "peterishak.dev@gmail.com";
@@ -18,17 +22,18 @@ export const salesConnected = () => Boolean(process.env.WHOP_API_KEY && process.
 export const canMailBuyers = () => Boolean(process.env.RESEND_API_KEY && process.env.SHOP_FROM);
 export const state = { syncedAt: null, error: null };
 
-const whop = async (path) => {
+const whop = async (path, body, key = process.env.WHOP_API_KEY) => {
   const res = await fetch(API + path, {
-    headers: { authorization: `Bearer ${process.env.WHOP_API_KEY}` }, signal: AbortSignal.timeout(20000),
+    headers: { authorization: `Bearer ${key}`, ...(body ? { "content-type": "application/json", "api-version-date": "2026-12-23" } : {}) },
+    ...(body ? { method: "POST", body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) throw new Error(`Whop answered ${res.status}`);
+  if (!res.ok) throw new Error(`Whop answered ${res.status}${body ? `: ${(await res.text()).slice(0, 300)}` : ""}`);
   return res.json();
 };
 
 /* ---------------------------------------------------------------- sales */
 
-const cents = (money) => Math.round(Number(money?.amount || 0) * 100);
+const cents = (money) => Math.round(Number(money?.amount ?? money ?? 0) * 100) || 0;
 const device = (ua) => (!ua ? null : /ipad|tablet/i.test(ua) ? "Tablet" : /mobi|iphone|android/i.test(ua) ? "Mobile" : "Desktop");
 
 /** Keeps only what the admin panel shows. Addresses, card details and IPs stay at Whop. */
@@ -38,30 +43,40 @@ export const toOrder = (p) => {
     p.id, p.user?.name || p.billing_address?.name || null, p.customer_email || null, cents(p.usd_total), cents(p.amount_after_fees), refunded,
     p.dispute_created_at ? "disputed" : refunded > 0 && refunded >= cents(p.usd_total) ? "refunded" : "paid",
     p.billing_address?.country || p.payment_instrument?.card?.issuing_country || null, device(p.user_agent), p.paid_at,
+    p.subtotal == null ? null : cents(p.subtotal),
   ];
 };
 
-let syncing;
 /** Reads every page, so a refund of an old sale is noticed too. */
+const readSales = async (account, product, key) => {
+  let after = "";
+  for (let page = 0; page < 100; page += 1) {
+    const got = await whop(`/payments?account_id=${encodeURIComponent(account)}&product_id=${product}&first=50${after}`, null, key);
+    for (const p of got.data) {
+      if (p.product_id !== product || !p.paid_at) continue;
+      await query(
+        `insert into orders (id, name, email, amount_cents, net_cents, refunded_cents, status, country, device, paid_at, price_cents)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         on conflict (id) do update set name = excluded.name, email = excluded.email, amount_cents = excluded.amount_cents,
+           net_cents = excluded.net_cents, refunded_cents = excluded.refunded_cents, status = excluded.status,
+           country = excluded.country, device = excluded.device, price_cents = excluded.price_cents, updated_at = now()`,
+        toOrder(p)
+      );
+    }
+    if (!got.page_info?.has_next_page || !got.page_info.end_cursor) break;
+    after = `&after=${encodeURIComponent(got.page_info.end_cursor)}`;
+  }
+};
+
+let syncing;
+/** New sales first, so trouble with the old account never holds them up. */
 export const syncSales = () => {
   syncing ||= (async () => {
+    const { WHOP_API_KEY, WHOP_ACCOUNT_ID, WHOP_OLD_API_KEY, WHOP_OLD_ACCOUNT_ID } = process.env;
     try {
-      let after = "";
-      for (let page = 0; page < 100; page += 1) {
-        const got = await whop(`/payments?account_id=${encodeURIComponent(process.env.WHOP_ACCOUNT_ID)}&product_id=${PRODUCT}&first=50${after}`);
-        for (const p of got.data) {
-          if (p.product_id !== PRODUCT || !p.paid_at) continue;
-          await query(
-            `insert into orders (id, name, email, amount_cents, net_cents, refunded_cents, status, country, device, paid_at)
-             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-             on conflict (id) do update set name = excluded.name, email = excluded.email, amount_cents = excluded.amount_cents,
-               net_cents = excluded.net_cents, refunded_cents = excluded.refunded_cents, status = excluded.status,
-               country = excluded.country, device = excluded.device, updated_at = now()`,
-            toOrder(p)
-          );
-        }
-        if (!got.page_info?.has_next_page || !got.page_info.end_cursor) break;
-        after = `&after=${encodeURIComponent(got.page_info.end_cursor)}`;
+      await readSales(WHOP_ACCOUNT_ID, PRODUCT, WHOP_API_KEY);
+      if (WHOP_OLD_API_KEY && WHOP_OLD_ACCOUNT_ID) {
+        await readSales(WHOP_OLD_ACCOUNT_ID, OLD_PRODUCT, WHOP_OLD_API_KEY).catch((err) => { throw new Error(`Old account: ${err.message}`); });
       }
       Object.assign(state, { syncedAt: new Date().toISOString(), error: null });
     } catch (err) {
@@ -74,11 +89,37 @@ export const syncSales = () => {
   return syncing;
 };
 
+/* ------------------------------------------------------------- checkout */
+
+const made = new Map();
+
+/** A checkout for one price. Buyers who choose the same price share it, so Whop doesn't fill up with copies. */
+export const createCheckout = async (amount) => {
+  const hit = made.get(amount);
+  if (hit && Date.now() - hit.at < 6 * 3600000) return hit;
+  const got = await whop("/checkout_configurations", {
+    account_id: process.env.WHOP_ACCOUNT_ID, mode: "payment", redirect_url: `${SITE}/playbook/thanks/`,
+    metadata: { source: "peterishak.dev", price_cents: String(amount) },
+    variant: {
+      product_id: PRODUCT, title: BOOK, billing_type: "one_time", release_method: "buy_now", visibility: "hidden",
+      currency: "usd", initial_price: amount / 100, unlimited_stock: true,
+    },
+  });
+  const url = new URL(got.purchase_url || "", "https://whop.com");
+  if (!got.id || !got.purchase_url || url.protocol !== "https:" || !/(^|\.)whop\.com$/.test(url.hostname)) throw new Error("Whop sent no checkout address");
+  // The buyer must be charged what the button said
+  if (got.variant && Math.round(got.variant.initial_price * 100) !== amount) throw new Error("Whop made a checkout with another price");
+  const entry = { id: got.id, url: url.href, at: Date.now() };
+  if (made.size > 500) made.clear();
+  made.set(amount, entry);
+  return entry;
+};
+
 /* ------------------------------------------------------- the PDF and code */
 
 const FILES = {
-  pdf: { name: "The Electronics Homelab Playbook.pdf", type: "application/pdf", starts: "%PDF" },
-  code: { name: "playbook-code.zip", type: "application/zip", starts: "PK" },
+  pdf: { name: `${BOOK}.pdf`, type: "application/pdf", starts: "%PDF" },
+  code: { name: "lab-from-scratch-code.zip", type: "application/zip", starts: "PK" },
 };
 const kept = new Map();
 
@@ -123,7 +164,7 @@ export const fill = (text, order) => {
   return text.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
 };
 
-const FOOTER = "You get this because you bought The Electronics Homelab Playbook.";
+const FOOTER = `You get this because you bought ${BOOK}.`;
 export const buyerHtml = (body) => layout(toHtml(body), FOOTER);
 
 export const sendBuyerMail = async ({ to, subject, body, attachPdf }, key) => {

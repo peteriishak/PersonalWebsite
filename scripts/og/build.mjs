@@ -458,12 +458,12 @@ const playbookCard = () => {
   const sheet = (name, style) => `<img src="${fileUrl(`assets/playbook/${name}.webp`)}" alt="" style="position:absolute;border-radius:5px;box-shadow:0 1px 3px rgba(50,39,31,.16),0 26px 44px -22px rgba(50,39,31,.55);${style}">`;
   return page("body.mid-card { background: #e6d8c3; }",
     `<div class="panel"><div style="position:relative;width:600px;height:372px">
-       ${sheet("night-light", "width:236px;left:8px;top:24px;transform:rotate(-5deg)")}
-       ${sheet("oscilloscope", "width:236px;right:8px;top:24px;transform:rotate(5deg)")}
+       ${sheet("pages/night-light", "width:236px;left:8px;top:24px;transform:rotate(-5deg)")}
+       ${sheet("pages/oscilloscope", "width:236px;right:8px;top:24px;transform:rotate(5deg)")}
        ${sheet("cover", "width:262px;left:169px;top:0")}
      </div></div>
-     <div class="copy"><h1 style="font-size:64px">The Electronics <span class="gold">Homelab Playbook</span></h1>
-       <p class="desc">Set up your own lab and finish six real projects.</p></div>`);
+     <div class="copy"><h1 style="font-size:86px">Lab From <span class="gold">Scratch</span></h1>
+       <p class="desc">Build an electronics lab at home and finish six real projects.</p></div>`);
 };
 
 const logCard = () =>

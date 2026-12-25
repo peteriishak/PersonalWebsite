@@ -5,24 +5,48 @@ export const NAV = [
 ];
 
 // The PDF sold on Whop. When the price changes, change it in Whop too: that is what people pay.
+const MAIL = `<a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>`;
+
+// Prices are in server/price.mjs. The pictures come from the book itself: python3 source/web.py in its own folder.
 export const PLAYBOOK = {
-  name: "The Electronics Homelab Playbook", pages: 57, price: 15, sale: 4.99, until: "2027-01-08T00:00:00Z",
-  refundDays: 30,
+  name: "Lab From Scratch", oldName: "The Electronics Homelab Playbook", pages: 57, refundDays: 30,
+
+  projects: [
+    { img: "1-blink", name: "Blinking light", text: "Wire an LED, upload your first program, and change how it blinks.", learn: "Outputs and wiring", alt: "Wiring drawing: an Arduino Uno, a breadboard, an LED and a resistor" },
+    { img: "2-button", name: "Light with a button", text: "Press a button and the LED reacts. Your code now listens as well as talks.", learn: "Inputs", alt: "Wiring drawing: an LED and a push button on a breadboard" },
+    { img: "3-night-light", name: "Night light", text: "It turns itself on when the room gets dark, and it doesn't flicker at dusk.", learn: "Light sensors", alt: "Wiring drawing: a light sensor, a resistor and an LED on a breadboard" },
+    { img: "4-dimmer", name: "Dimmer", text: "Fade an LED smoothly from a pin that only knows on and off.", learn: "How a pin makes half brightness", alt: "Drawing of the signal on the pin at 25, 50 and 75 percent brightness" },
+    { img: "5-thermometer", name: "Thermometer", text: "Read the temperature of your room, in real degrees, on your screen.", learn: "Measuring", alt: "Wiring drawing: a TMP36 temperature sensor connected to an Arduino Uno" },
+    { img: "6-dashboard", name: "Web page for your room", text: "Open a page on your phone and see the last 24 hours as a graph.", learn: "Arduino and Raspberry Pi together", alt: "The page from project 6 showing 19.6 degrees and a graph of the last 24 hours, with example readings" },
+  ],
+
+  // Photos of the finished projects. The section stays off the page until there is one here. Save each photo
+  // as a WebP, 1200 pixels wide, in assets/playbook/photos/ and add a line like this:
+  //   { img: "night-light.webp", size: [1200, 900], alt: "The night light glowing on my desk", caption: "Project 3, the night light" },
+  photos: [],
+
+  previews: [
+    { img: "project-1", page: 37, name: "Project 1, step by step" },
+    { img: "night-light", page: 40, name: "Project 3, the night light" },
+    { img: "breadboard", page: 17, name: "How a breadboard works" },
+    { img: "lab-sizes", page: 6, name: "Three sizes of lab" },
+    { img: "oscilloscope", page: 26, name: "What an oscilloscope shows" },
+    { img: "soldering", page: 31, name: "Soldering a good joint" },
+  ],
+
   faq: [
-    ["What do I get?", "A 57 page PDF you can read on any device or print on A4, and a zip file with the code for every project."],
-    ["What do I need to buy for the projects?", "An Arduino Uno starter kit covers five of the six. The last one also uses a Raspberry Pi. You need a computer too. The book tells you what to look for, and none of it is included in the price."],
+    ["How do I get my copy?", "By email, a minute or two after you pay. The PDF is attached, and there are links to download the PDF and the code. The files are yours to keep. Nothing is shipped."],
     ["Do I need to know any math or code?", "You need to multiply and divide. The code for every project is complete and explained, so you can start by copying it and change it from there."],
-    ["Do I need an oscilloscope or a function generator?", "No. All six projects work without them. They're in the book so you know what they do and when they're worth the money."],
-    ["How do I get the file?", "You pay on Whop, a checkout for digital products. The seller there is called Larklaunch, which is one of my products. After you pay, you can read the PDF on Whop or download it."],
-    ["What if it isn't useful to me?", `Then you get your money back. Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> within 30 days of buying, from the email you used on Whop, and I'll refund the full price. You don't have to give a reason, but telling me what was missing helps me fix it.`],
-    ["When does the price change?", "<!--sale-->It's $4.99 until the end of January 7, 2027 (midnight UTC). From January 8 it's $15.<!--/sale--><!--regular-->The holiday price ended on January 7, 2027. The playbook now costs $15.<!--/regular-->"],
-    ["Something is wrong with my copy. What now?", `Write to <a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a> and I'll sort it out.`],
+    ["How much should I pay?", "Whatever feels fair, from $5. Everyone gets the same files."],
+    ["Who am I paying?", "Me, Peter Ishak. Whop handles the payment and sends you the receipt."],
+    ["What if it isn't useful to me?", `Write to ${MAIL} within 30 days of buying, from the email you paid with, and I'll refund the full price. You don't have to give a reason.`],
+    ["Is this The Electronics Homelab Playbook?", `Yes. It has a new name and a new cover, and the lessons and projects are the same. If you already bought it, you don't need to buy it again. Write to ${MAIL} if you'd like the new edition.`],
   ],
 };
 
 // The /build-log/ page, newest first. Only launches, rebuilds and redesigns belong here.
 export const BUILD_LOG = [
-  ["2026-12", "The Electronics Homelab Playbook", `57 pages that take you <a href="/playbook/">from an empty desk to six finished projects</a>.`, "Writing"],
+  ["2026-12", "Lab From Scratch, my first book", `57 pages that take you <a href="/playbook/">from an empty desk to six finished projects</a>.`, "Writing"],
   ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server.", "This site"],
   ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`, "Writing"],
   ["2026-12", "A new look for LarkLaunch", "New brand, new fonts and a calmer sign-in page.", "LarkLaunch"],

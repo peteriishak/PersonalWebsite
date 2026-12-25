@@ -41,6 +41,7 @@
     if (url.protocol === "mailto:") return { link: "email", name: "Email", kind: "email", destination: "Email" };
     if (!/^https?:$/.test(url.protocol)) return null;
     if (url.origin === location.origin) {
+      if (url.pathname.startsWith("/api/")) return null; // the server counts these
       if (url.pathname === location.pathname) return null;
       const path = url.pathname;
       return { link: `page-${slugify(path) || "home"}`, name: path === "/" ? "Home page" : path, kind: "internal", destination: path };
@@ -55,9 +56,14 @@
 
   const onClick = (e) => {
     if (e.type === "auxclick" && e.button !== 1) return;
-    const el = e.target.closest?.("a[href], button[data-copy-link]");
+    const el = e.target.closest?.("a[href], button[data-copy-link], button[data-count]");
     if (!el) return;
     const at = placement(el);
+
+    if (el.dataset.count) {
+      count({ link: el.dataset.count, name: el.dataset.countName || label(el), kind: "internal", destination: "On this page", placement: at });
+      return;
+    }
 
     if (el.dataset.go) {
       const real = el.getAttribute("href");

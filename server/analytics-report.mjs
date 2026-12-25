@@ -2,7 +2,7 @@
 // chosen period, so the page can compare it with the one before.
 
 import { json } from "./http.mjs";
-import { LINKS, pageName } from "./links.mjs";
+import { COUNTED, LINKS, pageName } from "./links.mjs";
 
 const PROJECT = process.env.POSTHOG_PROJECT_ID || "756507";
 const API = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
@@ -97,9 +97,10 @@ const load = async (days, tz) => {
     days,
     today: new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date()),
     truncated: clicks.length === MAX_ROWS || views.length === MAX_ROWS,
-    links: Object.entries(LINKS).map(([slug, l]) => ({
-      link: slug, name: l.name, destination: new URL(l.url).hostname.replace(/^www\./, ""),
-    })),
+    links: [
+      ...Object.entries(LINKS).map(([slug, l]) => ({ link: slug, name: l.name, destination: new URL(l.url).hostname.replace(/^www\./, "") })),
+      ...Object.entries(COUNTED).map(([slug, l]) => ({ link: slug, ...l })),
+    ],
     clicks: clicks.map(([at, link, name, kind, destination, page, placement, country, device, utm, domain, id]) => ({
       at, link, name, kind, destination, page, placement, device,
       country: country || homes.get(id) || null, source: source(utm, domain, id), person: person(id),

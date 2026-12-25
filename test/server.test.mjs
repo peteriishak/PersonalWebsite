@@ -8,7 +8,7 @@ import { after, before, test } from "node:test";
 
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
-import { onSale, pricing } from "../server/sale.mjs";
+import { MIN, dollars, parseAmount } from "../server/price.mjs";
 import { fill, firstName, toOrder } from "../server/shop.mjs";
 
 const PORT = 5391;
@@ -18,13 +18,17 @@ const mails = [];
 const buyerMails = [];
 const events = {};
 let failNext = 0;
-const PRODUCT = "prod_LzwZN6noiOoiL";
+const PRODUCT = "prod_0ZuHkLJHWmnEx";
+const OLD_PRODUCT = "prod_LzwZN6noiOoiL";
 const usd = (amount) => ({ currency: "usd", amount });
 const payment = (id, extra = {}) => ({
   id, product_id: PRODUCT, status: "paid", user: { name: "sam lee" }, customer_email: `${id}@example.com`, usd_total: usd("4.99"), amount_after_fees: usd("4.40"),
   refunded_amount: usd("0.00"), billing_address: { country: "AU", line1: "1 Private Street" }, user_agent: "Mozilla/5.0 (iPhone)", ip_address: "203.0.113.9", paid_at: new Date().toISOString(), ...extra,
 });
 let payments = [];
+let oldPayments = [];
+const checkouts = [];
+let whopDown = false;
 let whop;
 let server;
 let resend;
@@ -55,21 +59,37 @@ before(async () => {
     const url = new URL(req.url, "http://whop.local");
     if (url.pathname === "/book.pdf") return res.end("%PDF-1.7 the book");
     if (url.pathname === "/code.zip") return res.end("PK the code");
-    if (req.headers.authorization !== "Bearer whop-key") return res.writeHead(401).end();
+    const old = req.headers.authorization === "Bearer old-key";
+    // The old account may only be read, and each key only sees its own account
+    if (old && (req.method !== "GET" || url.pathname !== "/payments")) return res.writeHead(403).end();
+    if (!old && req.headers.authorization !== "Bearer whop-key") return res.writeHead(401).end();
+    if (url.pathname === "/payments" && (url.searchParams.get("account_id") !== (old ? "biz_old" : "biz_test") || url.searchParams.get("product_id") !== (old ? OLD_PRODUCT : PRODUCT))) return res.writeHead(403).end();
+    if (req.method === "POST" && url.pathname === "/checkout_configurations") {
+      let s = "";
+      req.on("data", (c) => { s += c; });
+      req.on("end", () => {
+        if (whopDown) return res.writeHead(500).end("down");
+        const got = JSON.parse(s);
+        checkouts.push(got);
+        res.end(JSON.stringify({ id: `ch_${checkouts.length}`, purchase_url: `https://whop.com/checkout/ch_${checkouts.length}`, variant: { initial_price: got.variant.initial_price } }));
+      });
+      return;
+    }
     if (url.pathname.startsWith("/course_lessons/")) {
       const at = `http://127.0.0.1:${whop.address().port}`;
       return res.end(JSON.stringify({ attachments: [{ content_type: "application/pdf", url: `${at}/book.pdf` }, { content_type: "application/zip", url: `${at}/code.zip` }] }));
     }
     // Two per page, to prove that every page is read
     const from = Number(url.searchParams.get("after") || 0);
-    res.end(JSON.stringify({ data: payments.slice(from, from + 2), page_info: { has_next_page: from + 2 < payments.length, end_cursor: String(from + 2) } }));
+    const list = old ? oldPayments : payments;
+    res.end(JSON.stringify({ data: list.slice(from, from + 2), page_info: { has_next_page: from + 2 < list.length, end_cursor: String(from + 2) } }));
   });
   await new Promise((r) => whop.listen(0, "127.0.0.1", r));
   server = spawn(process.execPath, ["server/index.mjs"], {
     env: {
       PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
-      SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
+      SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_OLD_API_KEY: "old-key", WHOP_OLD_ACCOUNT_ID: "biz_old", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
     },
     stdio: ["ignore", "pipe", "inherit"],
@@ -79,7 +99,7 @@ before(async () => {
 after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); });
 
 test("pages load and private files don't", async () => {
-  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
+  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
   for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/partials/footer.html", "/%00", "/%zz"]) {
     const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: p }, done));
     assert.equal(res.statusCode, 404, p);
@@ -140,23 +160,58 @@ test("admin needs a password and locks out guessing", async () => {
   assert.equal((await call("/api/admin/session", "POST", { password: "test password" }, from("8.8.4.4"))).status, 429);
 });
 
-test("pages show one price, never both", async () => {
-  const both = "a <!--sale-->$4.99<!--/sale--><!--regular-->$15<!--/regular--> b <!--sale-->x<!--/sale-->";
-  assert.equal(pricing(both, true), "a $4.99 b x");
-  assert.equal(pricing(both, false), "a $15 b ");
+test("pages show pay what you want, with no old price, name or countdown", async () => {
   for (const p of ["/", "/me/", "/playbook/", "/blog/electronics-homelab/"]) {
     const html = await (await call(p)).text();
-    assert.ok(!/<!--\/?(sale|regular)-->/.test(html), p);
-    assert.equal(html.includes("$4.99"), onSale(), p);
+    assert.ok(!/<!--\/?(sale|regular)-->|\$4\.99|holiday price|data-until|\{\{/.test(html), p);
+    assert.ok(html.includes("Lab From Scratch") && html.includes("Pay what you want"), p);
     for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(ld);
   }
-  assert.equal(new URL((await call("/go/playbook?at=hero")).headers.get("location")).host, "whop.com");
+  // The old name stays in one answer, for people who bought it or saw it before
+  const book = await (await call("/playbook/")).text();
+  assert.equal(book.replace(/<head>[\s\S]*<\/head>/, "").match(/Homelab Playbook/g).length, 1);
+  assert.match(book, /within 30 days/);
+  assert.ok(!book.includes("id=\"photos\""), "no photo section without photos");
+  assert.equal((await call("/go/playbook?at=hero")).headers.get("location"), "/playbook/#get");
 });
 
-test("the playbook page promises the refund and has no previews or reviews", async () => {
-  const html = await (await call("/playbook/")).text();
-  assert.equal(html.match(/within 30 days/g).length, 3);
-  assert.ok(!/id="(pb-look|reviews)"|\{\{/.test(html));
+test("prices are read the way people type them", () => {
+  for (const [typed, cents] of [["5", 500], ["$10", 1000], [" 7.5 ", 750], ["7,50", 750], [12.34, 1234], ["", null], ["abc", null], ["-5", null], ["1e3", null], ["5.999", null], [null, null], [{}, null]]) assert.equal(parseAmount(typed), cents, String(typed));
+  assert.equal(dollars(500), "$5");
+  assert.equal(dollars(1250), "$12.50");
+  assert.equal(MIN, 500);
+});
+
+test("the checkout charges what the buyer chose, and never less than $5", async () => {
+  const buy = (amount, ip = "5.0.0.1") => call("/api/playbook/checkout", "POST", { amount }, from(ip));
+  for (const bad of ["4.99", "0", "", "-10", "501", "free"]) assert.equal((await buy(bad)).status, 400, bad);
+  assert.equal(checkouts.length, 0, "nothing reached Whop");
+  assert.equal((await call("/api/playbook/checkout", "POST", { amount: "10" }, { "sec-fetch-site": "cross-site" })).status, 403);
+  assert.equal((await call("/api/playbook/checkout")).status, 405);
+
+  whopDown = true;
+  assert.equal((await buy("10")).status, 502);
+  whopDown = false;
+  const got = await (await buy("$12.50")).json();
+  assert.deepEqual([got.price, got.url], ["$12.50", "https://whop.com/checkout/ch_1"]);
+  const sent = checkouts[0];
+  assert.deepEqual([sent.variant.initial_price, sent.variant.currency, sent.variant.billing_type, sent.variant.product_id, sent.redirect_url], [12.5, "usd", "one_time", PRODUCT, "https://peterishak.dev/playbook/thanks/"]);
+  await buy("12.5", "5.0.0.2");
+  assert.equal(checkouts.length, 1, "the same price is reused");
+
+  const plain = await fetch(`${BASE}/api/playbook/checkout`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded", ...from("5.0.0.3") }, body: "amount=5" });
+  assert.equal(plain.status, 303);
+  assert.equal(plain.headers.get("location"), "https://whop.com/checkout/ch_2");
+  const flood = [];
+  for (let i = 0; i < 21; i += 1) flood.push((await buy("5", "5.0.0.4")).status);
+  assert.equal(flood.at(-1), 429);
+});
+
+test("the free sample needs nothing, and is not the whole book", async () => {
+  const res = await call("/api/playbook/sample?at=top");
+  assert.match(res.headers.get("content-disposition"), /free sample\.pdf"$/);
+  const body = Buffer.from(await res.arrayBuffer());
+  assert.ok(body.subarray(0, 4).toString() === "%PDF" && body.length < 1000000);
 });
 
 test("buyer emails use safe names, and orders leave private details out", () => {
@@ -164,6 +219,9 @@ test("buyer emails use safe names, and orders leave private details out", () => 
   assert.equal(fill("Hi {first_name} {unknown}", { name: "sam", token: "t" }), "Hi Sam {unknown}");
   const row = toOrder(payment("pay_1", { usd_total: usd("4.99"), refunded_amount: usd("4.99") }));
   assert.deepEqual(row.slice(0, 9), ["pay_1", "sam lee", "pay_1@example.com", 499, 440, 499, "refunded", "AU", "Mobile"]);
+  assert.equal(row[10], null);
+  assert.equal(toOrder(payment("pay_2", { usd_total: usd("12.10"), subtotal: usd("10.00") }))[10], 1000);
+  assert.equal(toOrder(payment("pay_3", { subtotal: 7.5 }))[10], 750);
   assert.ok(!JSON.stringify(row).includes("Private") && !JSON.stringify(row).includes("203.0"));
   const html = toHtml("# Hi\n\n[Get it](https://e.com/a?b=1&c=2)\n\n1. one\n2. two");
   assert.ok(html.includes("<h1") && html.includes("border-radius:99px") && html.includes('href="https://e.com/a?b=1&amp;c=2"') && html.includes("<ol"));
@@ -180,15 +238,18 @@ test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: 
 
   failNext = 0;
   payments = [
-    payment("pay_new"), payment("pay_two", { user: { name: "Ana" } }), payment("pay_other", { product_id: "prod_other" }), payment("pay_unpaid", { paid_at: null }),
-    // Bought before automatic emails were turned on
-    payment("pay_old", { paid_at: "2026-12-22T00:38:10Z" }), payment("pay_noemail", { customer_email: null }),
+    payment("pay_new", { subtotal: usd("4.50") }), payment("pay_two", { user: { name: "Ana" } }), payment("pay_other", { product_id: "prod_other" }), payment("pay_unpaid", { paid_at: null }),
+    payment("pay_noemail", { customer_email: null }),
   ];
+  // Bought in the old account, before automatic emails were turned on
+  oldPayments = [payment("pay_old", { product_id: OLD_PRODUCT, paid_at: "2026-12-22T00:38:10Z" })];
   await until("two emails", () => buyerMails.length >= 2);
   await new Promise((r) => setTimeout(r, 700));
   assert.deepEqual(buyerMails.map((m) => m.to[0]).sort(), ["pay_new@example.com", "pay_two@example.com"]);
   const mail = buyerMails.find((m) => m.to[0] === "pay_new@example.com");
-  assert.match(mail.html, /Thank you for buying[\s\S]*Hi Sam,/);
+  assert.match(mail.html, /Thank you for buying Lab From Scratch[\s\S]*Hi Sam,/);
+  assert.equal(mail.subject, "Thank you! Lab From Scratch is here");
+  assert.ok(!mail.text.includes("Homelab"));
   assert.ok(!/\{\w+\}/.test(mail.html + mail.text + mail.subject), "every blank is filled in");
   assert.equal(Buffer.from(mail.attachments[0].content, "base64").toString(), "%PDF-1.7 the book");
   assert.equal(mail.reply_to, "peterishak.dev@gmail.com");
@@ -196,11 +257,12 @@ test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: 
   let sales = await get("sales");
   assert.deepEqual(sales.orders.map((o) => o.id).sort(), ["pay_new", "pay_noemail", "pay_old", "pay_two"]);
   assert.ok(!JSON.stringify(sales).includes("token"));
+  assert.equal(sales.orders.find((o) => o.id === "pay_new").price_cents, 450);
 
   const link = (kind) => { const u = new URL(new RegExp(`https://peterishak\\.dev(/api/playbook/${kind}\\?t=[0-9a-f-]+)`).exec(mail.text)[0]); return u.pathname + u.search; };
   const ua = { ...from("3.0.0.1"), "user-agent": "Mozilla/5.0 Firefox/140.0" };
   const pdf = await call(link("pdf"), "GET", null, ua);
-  assert.equal(pdf.headers.get("content-disposition"), 'attachment; filename="The Electronics Homelab Playbook.pdf"');
+  assert.equal(pdf.headers.get("content-disposition"), 'attachment; filename="Lab From Scratch.pdf"');
   assert.equal(await pdf.text(), "%PDF-1.7 the book");
   assert.equal(await (await call(link("code"), "GET", null, ua)).text(), "PK the code");
   await call(link("pdf"), "GET", null, { ...ua, "user-agent": "SomeScanner bot" });
@@ -238,7 +300,11 @@ test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: 
   assert.equal((await call(link("pdf"), "GET", null, ua)).status, 404);
   assert.equal(buyerMails.length, count, "nothing else was sent");
   assert.match(await (await call("/api/admin/sales.csv", "GET", null, h)).text(), /"pay_new"/);
+
+  oldPayments = [{ ...oldPayments[0], refunded_amount: usd("4.99") }];
+  await until("the refund in the old account", async () => (await get("sales")).orders.find((o) => o.id === "pay_old").status === "refunded");
   payments = [];
+  oldPayments = [];
 });
 
 test("reviews wait for approval", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {

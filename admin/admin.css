@@ -156,3 +156,6 @@ a.panel-tile:hover { border-color: var(--accent); }
 @media (max-width: 860px) { .panel-two { grid-template-columns: minmax(0, 1fr); } }
 .panel-table .num + :not(.num) { padding-left: 14px; }
 #view-overview .panel-grid { align-items: start; }
+
+/* An odd last card fills its row */
+#view-sales .panel-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }

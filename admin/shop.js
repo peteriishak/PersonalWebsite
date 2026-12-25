@@ -77,6 +77,8 @@ export const loadOverview = guard("ov-error", async () => {
 let shop = null;
 let days = 30;
 let metric = "revenue";
+// Sales from before this moment had a fixed price
+const PAY_WHAT_YOU_WANT = "2026-12-25T19:45:00Z";
 const METRICS = {
   revenue: { name: "Revenue", of: (rows) => sum(rows, kept), show: money },
   net: { name: "After fees", of: (rows) => sum(rows, net), show: money },
@@ -91,6 +93,11 @@ const period = () => {
   const start = days ? shift(end, 1 - days) : [first, shift(end, -6)].sort()[0];
   return { start, end, rows: between(shop.orders, start, end), old: days ? between(shop.orders, shift(start, -days), shift(start, -1)) : [] };
 };
+
+// What the buyer chose, before tax. Older orders may only have the total.
+const chosen = (o) => o.price_cents ?? o.amount_cents;
+const CHOICES = [500, 1000, 1500];
+const PRICES = [...CHOICES.map((c) => [`$${c / 100}`, (o) => chosen(o) === c]), ["Custom amount", (o) => !CHOICES.includes(chosen(o)) && o.paid_at >= PAY_WHAT_YOU_WANT], ["Old fixed price", (o) => !CHOICES.includes(chosen(o)) && o.paid_at < PAY_WHAT_YOU_WANT]];
 
 const drawSales = () => {
   const p = period();
@@ -163,15 +170,27 @@ const drawFunnel = async (p) => {
   if (mine !== funnels) return;
   const start = shift(d.today, 1 - range);
   const views = d.views.filter((v) => v.page === "playbook" && v.day >= start);
-  const clicks = d.clicks.filter((c) => c.link === "playbook" && c.at.slice(0, 10) >= start);
+  const on = (link) => d.clicks.filter((c) => c.link === link && c.at.slice(0, 10) >= start);
+  const clicks = on("playbook");
+  const wanted = countPeople(on("playbook-cta"));
+  const samples = countPeople(on("playbook-sample"));
   const sold = p.rows.filter((o) => dayOf(o.paid_at) >= start);
   const [seen, opened] = [countPeople(views), countPeople(clicks)];
   const of = (n, all, words) => (all && n <= all ? `${num.format(n)}, ${Math.round((n / all) * 100)}% ${words}` : num.format(n));
   barList("sa-funnel", [
     ["Looked at the playbook page", seen],
+    ["Pressed Get the Playbook", wanted, of(wanted, seen, "of visitors")],
     ["Opened the checkout", opened, of(opened, seen, "of visitors")],
     ["Bought it", sold.length, of(sold.length, seen, "of visitors")],
+    ["Took the free sample", samples, of(samples, seen, "of visitors")],
   ]);
+  const all = samples + sold.length;
+  barList("sa-prices", [["Free sample, $0", samples], ...PRICES.map(([name, is]) => [name, sold.filter(is).length])]
+    .filter(([name, n]) => n || name !== "Old fixed price").map(([name, n]) => [name, n, all ? `${num.format(n)}, ${Math.round((n / all) * 100)}%` : "0"]));
+  $("sa-average").textContent = [
+    sold.length ? `Average price paid: ${money(Math.round(sum(sold, chosen) / sold.length))}.` : "No sales in this period.",
+    seen ? `Revenue per visitor: ${money(Math.round(sum(sold, kept) / seen))}.` : "",
+  ].join(" ").trim();
   const top = (rows, key) => [...groupBy(rows, key)].map(([k, list]) => [k, countPeople(list)]).sort((a, b) => b[1] - a[1]).slice(0, 8);
   barList("sa-sources", top(clicks, (c) => c.source), { empty: "Nobody opened the checkout in this period." });
 

@@ -11,8 +11,9 @@ export default async function handler(req, res) {
 
   res.setHeader("Cache-Control", "no-store");
   if (!link) {
+    // Old links to the checkout go to the page where the price is chosen
     res.statusCode = 302;
-    res.setHeader("Location", "/");
+    res.setHeader("Location", slug === "playbook" ? "/playbook/#get" : "/");
     return res.end();
   }
 

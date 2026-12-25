@@ -11,7 +11,6 @@ export const LINKS = {
   larkbeat: { name: "LarkBeat", url: "https://larkbeat.com" },
   larkveo: { name: "LarkVeo", url: "https://larkveo.com" },
   roadmapit: { name: "Roadmapit", url: "https://roadmapit.xyz" },
-  playbook: { name: "Playbook checkout", url: "https://whop.com/checkout/plan_0kAviAB55hA6X" },
 
   larkaura: { name: "LarkAura", url: "https://github.com/peteriishak/LarkAura" },
   diskwise: { name: "Diskwise", url: "https://github.com/peteriishak/Diskwise" },
@@ -41,6 +40,13 @@ export const LINKS = {
   kicad: { name: "KiCad", url: "https://www.kicad.org/" },
   platformio: { name: "PlatformIO", url: "https://platformio.org/" },
   pulseview: { name: "PulseView", url: "https://sigrok.org/wiki/PulseView" },
+};
+
+// Counted under these names, but not reached through /go/: the price form and the free sample on /playbook/.
+export const COUNTED = {
+  playbook: { name: "Playbook checkout", destination: "whop.com" },
+  "playbook-cta": { name: "Get the Playbook button", destination: "Price form" },
+  "playbook-sample": { name: "Free sample", destination: "PDF" },
 };
 
 export const getLink = (slug) => (Object.hasOwn(LINKS, slug) ? LINKS[slug] : null);
