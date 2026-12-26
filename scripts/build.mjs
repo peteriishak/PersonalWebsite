@@ -243,7 +243,7 @@ ${newsletter(`tools-${t.slug}`).trimEnd()}
 /* -------------------------------------------------------------- playbook */
 
 const bookTitle = `${PLAYBOOK.name}: Build an Electronics Lab at Home`;
-const bookText = `A ${PLAYBOOK.pages} page guide for beginners. Set up an electronics lab at home, learn your tools and finish six projects with drawings and full code. Pay what you want from ${dollars(MIN)}.`;
+const bookText = `A ${PLAYBOOK.pages} page guide for beginners. Which tools and parts an electronics lab at home needs, from a small desk to a full bench, and three projects to build. Pay what you want from ${dollars(MIN)}.`;
 const bookFiles = {
   styles: `  <link rel="stylesheet" href="/assets/playbook/playbook.css">\n`,
   scripts: `  <script type="module" src="/assets/playbook/playbook.js"></script>\n`,
@@ -254,7 +254,7 @@ write("playbook/index.html", page({
   url: "/playbook/", active: "/playbook/", title: bookTitle, description: bookText, ...bookFiles,
   ld: {
     "@context": "https://schema.org", "@type": ["Product", "Book"], name: PLAYBOOK.name, alternateName: PLAYBOOK.oldName, url: "https://peterishak.dev/playbook/", description: bookText,
-    image: "https://peterishak.dev/assets/playbook/cover.webp?v=2", author: person, brand: { "@type": "Brand", name: "Peter Ishak" },
+    image: "https://peterishak.dev/assets/playbook/cover.webp?v=3", author: person, brand: { "@type": "Brand", name: "Peter Ishak" },
     bookFormat: "https://schema.org/EBook", numberOfPages: PLAYBOOK.pages, inLanguage: "en",
     offers: {
       "@type": "Offer", price: String(MIN / 100), priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://peterishak.dev/playbook/", seller: person,
@@ -265,7 +265,9 @@ write("playbook/index.html", page({
   main: fill(read("partials/playbook.html"), {
     pages: String(PLAYBOOK.pages), refundDays: String(PLAYBOOK.refundDays), min: dollars(MIN), suggested: String(SUGGESTED / 100), newsletter: newsletter("playbook").trimEnd(),
     choices: CHOICES.map((c) => `<button type="button" data-amount="${c / 100}" aria-pressed="${c === SUGGESTED}">${dollars(c)}</button>`).join(""),
-    projects: PLAYBOOK.projects.map((p) => `          <li><img src="/assets/playbook/projects/${p.img}.webp" width="960" height="480" alt="${esc(p.alt)}" loading="lazy"><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="pb-learn">You learn: ${esc(p.learn)}</p></div></li>`).join("\n"),
+    levels: PLAYBOOK.levels.map((l) => `          <li><img src="/assets/playbook/levels/${l.img}.webp" width="1200" height="800" alt="${esc(l.alt)}" loading="lazy"><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p></li>`).join("\n"),
+    shelf: PLAYBOOK.shelf.map(([img, name]) => `          <li><img src="/assets/lab/${img}.webp" width="960" height="720" alt="" loading="lazy"><span>${esc(name)}</span></li>`).join("\n"),
+    projects: PLAYBOOK.projects.map((p) => `          <li><img src="/assets/playbook/projects/${p.img}.webp" width="1600" height="${p.img === "nibble" ? 1067 : 978}" alt="${esc(p.alt)}" loading="lazy"><div><p class="pb-level">${esc(p.level)}</p><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul>${p.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div></li>`).join("\n"),
     previews: PLAYBOOK.previews.map((p) => `          <li><a href="/assets/playbook/pages/${p.img}.webp" target="_blank" data-look="${esc(p.name)}, page ${p.page}"><img src="/assets/playbook/pages/${p.img}.webp" width="1100" height="1556" alt="" loading="lazy"><span>${esc(p.name)}<small>Page ${p.page}</small></span></a></li>`).join("\n"),
     photos: photos ? `
     <section class="section surface-cream" id="photos" aria-labelledby="pb-photos">

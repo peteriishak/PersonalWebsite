@@ -114,7 +114,8 @@ for (const m of picksHtml.matchAll(/<li class="pick-card" id="([\w-]+)" data-cat
     desc: decode(match(/<p>([\s\S]*?)<\/p>/, body)),
     inStack: body.includes("pc-badge"),
     logo: match(/<span class="logo-tile"><svg[^>]*><use href="#([\w-]+)"/, body),
-    visual: match(/<div class="pc-visual"[^>]*>\s*(<svg[\s\S]*?<\/svg>)\s*<\/div>/, body),
+    visual: match(/<div class="pc-visual[^"]*"[^>]*>\s*(<svg[\s\S]*?<\/svg>)\s*<\/div>/, body),
+    photo: match(/<div class="pc-visual[^"]*"[^>]*>\s*<img src="\/([^"]+)"/, body),
     cover: match(/<div class="book-cover (cover-\w+)"/, body),
   });
 }
@@ -241,11 +242,13 @@ const page = (css, body) =>
 const coverHtml = (p, style = "") =>
   `<div class="cover ${p.cover || "cover-cream"}" style="${style}"><span class="ca">${esc(p.author)}</span><span class="ct">${esc(p.title)}</span><i class="cm"></i></div>`;
 
-const artHtml = (p, width) => `<div class="art" style="width:${width}px">${p.visual.replace("<svg ", '<svg width="100%" ')}</div>`;
+const artHtml = (p, width) => p.photo
+  ? `<img src="${fileUrl(p.photo)}" alt="" style="display:block;width:${width}px;border-radius:20px">`
+  : `<div class="art" style="width:${width}px">${p.visual.replace("<svg ", '<svg width="100%" ')}</div>`;
 
 const pickVisual = (p) => {
   if (p.category === "software" && p.logo) return `<div class="tile">${symbolSvg(p.logo)}</div>`;
-  if (p.category === "hardware" && p.visual) return artHtml(p, 452);
+  if (p.category === "hardware" && (p.visual || p.photo)) return artHtml(p, 452);
   if (p.category === "books") return coverHtml(p, "transform: rotate(-3deg)");
   return "";
 };
@@ -328,7 +331,7 @@ const groupCard = (g, index) => {
 };
 
 const picksCard = () => {
-  const by = (s) => picks.find((p) => p.category === s && (p.logo || p.visual || p.cover));
+  const by = (s) => picks.find((p) => p.category === s && (p.logo || p.visual || p.photo || p.cover));
   const soft = by("software");
   const hard = by("hardware");
   const book = by("books");
@@ -458,12 +461,12 @@ const playbookCard = () => {
   const sheet = (name, style) => `<img src="${fileUrl(`assets/playbook/${name}.webp`)}" alt="" style="position:absolute;border-radius:5px;box-shadow:0 1px 3px rgba(50,39,31,.16),0 26px 44px -22px rgba(50,39,31,.55);${style}">`;
   return page("body.mid-card { background: #e6d8c3; }",
     `<div class="panel"><div style="position:relative;width:600px;height:372px">
-       ${sheet("pages/night-light", "width:236px;left:8px;top:24px;transform:rotate(-5deg)")}
-       ${sheet("pages/oscilloscope", "width:236px;right:8px;top:24px;transform:rotate(5deg)")}
+       ${sheet("pages/components", "width:236px;left:8px;top:24px;transform:rotate(-5deg)")}
+       ${sheet("pages/nibble", "width:236px;right:8px;top:24px;transform:rotate(5deg)")}
        ${sheet("cover", "width:262px;left:169px;top:0")}
      </div></div>
      <div class="copy"><h1 style="font-size:86px">Lab From <span class="gold">Scratch</span></h1>
-       <p class="desc">Build an electronics lab at home and finish six real projects.</p></div>`);
+       <p class="desc">Build an electronics lab at home, from the first wire to a small computer.</p></div>`);
 };
 
 const logCard = () =>

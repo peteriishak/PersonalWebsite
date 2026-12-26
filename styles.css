@@ -2399,8 +2399,21 @@ html:not(.js) .pick-card:target .pick-link,
   transition: transform 0.6s var(--ease-out);
 }
 
-.pick-link:hover .pc-visual svg {
+.pick-link:hover .pc-visual svg,
+.pick-link:hover .pc-photo img {
   transform: scale(1.04);
+}
+
+/* The same picture set as the book and the lab guide */
+.pc-photo {
+  background: #f3e3ca;
+}
+
+.pc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
 }
 
 .pc-visual .a-stroke { stroke: var(--accent); }

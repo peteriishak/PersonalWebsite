@@ -2,31 +2,78 @@
     <section class="surface-cream pb-top" id="top">
       <div class="wrap pb-hero">
         <div class="pb-pitch">
-          <h1 class="display">Go from an empty desk to six working electronics projects.</h1>
-          <p class="page-lede">Lab From Scratch is a {{pages}} page guide for people who have never wired a circuit. You set up a small lab at home, learn your tools, and end with a web page that shows the temperature of your room.</p>
+          <h1 class="display">Build your own electronics lab, from the first wire up.</h1>
+          <p class="page-lede">Lab From Scratch is a {{pages}} page guide for people who have never wired a circuit. It shows you which tools and parts you need, from a small desk to a full bench, and then you build three projects with them.</p>
           <div class="pb-actions">
             <a class="btn-primary" href="#get" data-count="playbook-cta">Get the Playbook</a>
             <a class="btn-second" href="/api/playbook/sample?at=top" download>Read a free sample</a>
           </div>
-          <p class="pb-small">Pay what you want, from {{min}}. You get the PDF and the code by email.</p>
+          <p class="pb-small">Pay what you want, from {{min}}. You get the PDF and the prompts by email.</p>
         </div>
-        <img class="pb-cover" src="/assets/playbook/cover.webp?v=2" width="900" height="1273" alt="Cover of Lab From Scratch by Peter Ishak" fetchpriority="high">
+        <img class="pb-cover" src="/assets/playbook/cover.webp?v=3" width="900" height="1273" alt="Cover of Lab From Scratch by Peter Ishak: a sunny workbench with an oscilloscope, a power supply, a plant and a small computer on breadboards" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section surface-white" id="levels" aria-labelledby="pb-levels">
+      <div class="wrap">
+        <div class="pb-head">
+          <h2 class="display" id="pb-levels">One desk, three levels</h2>
+          <p>Start with what fits on a small desk. Move up when a project needs it, not when you see a sale.</p>
+        </div>
+        <ol class="pb-levels">
+{{levels}}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section surface-cream" id="shelf" aria-labelledby="pb-shelf">
+      <div class="wrap">
+        <div class="pb-head">
+          <h2 class="display" id="pb-shelf">Know every tool and part</h2>
+          <p>Each tool gets its own page: when you need it, what to look for, and the mistake everybody makes. Each part gets a picture, so you can recognize it in a drawer.</p>
+        </div>
+        <ul class="pb-shelf">
+{{shelf}}
+        </ul>
       </div>
     </section>
 
     <section class="section surface-white" id="projects" aria-labelledby="pb-projects">
       <div class="wrap">
         <div class="pb-head">
-          <h2 class="display" id="pb-projects">The six things you'll build</h2>
-          <p>Each project adds one new idea to the one before. All of them come with a drawing, the full code, and a list of what to check when it doesn't work.</p>
+          <h2 class="display" id="pb-projects">Three projects, from easy to hard</h2>
+          <p>Each one has a picture from above, a table that says which hole every wire goes in, and a list of what to check when it doesn't work.</p>
         </div>
         <ol class="pb-projects">
 {{projects}}
         </ol>
-        <p class="pb-small">Pictures 1 to 5 are drawings from the book. Picture 6 is the page the code makes, with example readings.</p>
+        <p class="pb-small">All the pictures are made on a computer for the book. They aren't photos.</p>
       </div>
     </section>
 {{photos}}
+    <section class="section surface-charcoal" id="agent" aria-labelledby="pb-agent">
+      <div class="wrap pb-agent">
+        <div>
+          <h2 class="display" id="pb-agent">You wire it. An AI agent writes the code.</h2>
+          <p>This is a book about hardware, so it doesn't teach programming. Every project comes with a prompt that you paste into Claude, ChatGPT or any other agent. It lists each pin, says what the program should do, and asks for the tests too.</p>
+          <p>When a circuit stays dark, there's a second prompt that turns your measurements into the next thing to check.</p>
+        </div>
+        <pre class="pb-prompt" tabindex="0" aria-label="Part of the prompt for project 1">You are helping a beginner program an Arduino Uno.
+Write one complete sketch for a night light.
+
+<b>THE CIRCUIT (already built, don't change it)</b>
+- Pin 9: an LED, through a 470 ohm resistor to ground.
+- Pin A0: a voltage divider. More light gives a
+  higher number.
+
+<b>WHAT IT SHOULD DO</b>
+1. When the room gets dark, fade the LED up over
+   about one second. When it gets light, fade it down.
+2. Use two limits, not one, so the LED never
+   flickers at dusk.</pre>
+      </div>
+    </section>
+
     <section class="section surface-cream" id="pages" aria-labelledby="pb-pages">
       <div class="wrap">
         <div class="pb-head">
@@ -43,20 +90,7 @@
       </dialog>
     </section>
 
-    <section class="section surface-white" id="inside" aria-labelledby="pb-in">
-      <div class="wrap">
-        <h2 class="display" id="pb-in">What's inside</h2>
-        <dl class="pb-parts">
-          <div><dt>Plan it</dt><dd>Pick a spot and a size, from a box under the bed to a full corner. Set up the desk, power, light, clean air and storage in one weekend. Know what to buy now and what can wait.</dd></div>
-          <div><dt>Learn the basics</dt><dd>Voltage, current and resistance in one sitting. Then the parts: resistors, capacitors, diodes, LEDs, transistors, MOSFETs, regulators, and five chips worth knowing.</dd></div>
-          <div><dt>Know your tools</dt><dd>Multimeter, Arduino, Raspberry Pi 5, bench supply, oscilloscope, function generator, soldering iron, mini grinder and hand tools. What each one is for, and the mistake everybody makes with it.</dd></div>
-          <div><dt>Build things</dt><dd>The six projects, step by step, with ideas for what to change once they work.</dd></div>
-          <div><dt>Keep going</dt><dd>Finding faults, staying safe, looking after the lab, a plan for your first month, four books to read next, and reference pages to keep open on the bench.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section surface-cream" id="need" aria-labelledby="pb-need">
+    <section class="section surface-white" id="need" aria-labelledby="pb-need">
       <div class="wrap">
         <h2 class="display" id="pb-need">What you get, and what you need</h2>
         <div class="pb-fit pb-need">
@@ -64,8 +98,8 @@
             <h3>Included in the price</h3>
             <ul>
               <li>The book as a PDF: {{pages}} pages, for any device or to print on A4</li>
-              <li>A zip file with the code for all six projects</li>
-              <li>Shopping lists, so you know what to look for</li>
+              <li>The prompts for all three projects as text files, ready to paste</li>
+              <li>Shopping lists for each level of the lab and each project</li>
             </ul>
             <p class="pb-small">No hardware is included, and nothing is shipped.</p>
           </div>
@@ -73,22 +107,22 @@
             <h3>You buy or already have</h3>
             <ul>
               <li><b>For every project:</b> a computer, and an Arduino Uno with its USB cable</li>
-              <li><b>For projects 1 to 5:</b> a breadboard, jumper wires, an LED, a button, a light sensor, a TMP36 temperature sensor, and 470 Ω and 10 kΩ resistors. An Arduino starter kit has most of these in one box</li>
-              <li><b>For project 6:</b> a Raspberry Pi, or a laptop that runs Linux</li>
-              <li><b>Good to have:</b> a digital multimeter</li>
+              <li><b>For the night light:</b> a breadboard, jumper wires, an LED, a light sensor and two resistors. An Arduino starter kit has these</li>
+              <li><b>For the room monitor:</b> a small OLED screen, a TMP36 temperature sensor, a button and a buzzer</li>
+              <li><b>For Nibble:</b> three large breadboards, nine common chips, 18 LEDs, a digit display and about 10 meters of wire</li>
             </ul>
-            <p class="pb-small">You don't need an oscilloscope, a bench supply or a soldering iron for any of them. The models I'd choose are in <a href="/picks/">my picks</a>.</p>
+            <p class="pb-small">None of them needs an oscilloscope or a soldering iron. The models I'd choose are in <a href="/picks/">my picks</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section surface-white" id="who" aria-labelledby="pb-fit">
+    <section class="section surface-cream" id="who" aria-labelledby="pb-fit">
       <div class="wrap">
         <h2 class="display" id="pb-fit">Who it's for</h2>
         <div class="pb-fit">
-          <div><h3>It's for you if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You have a starter kit in a drawer and don't know what to do next.</li><li>You write software and want to build something you can touch.</li></ul></div>
-          <div><h3>Skip it if</h3><ul><li>You already design your own circuit boards.</li><li>You want deep theory. The book lists four others that do that better.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
+          <div><h3>It's for you if</h3><ul><li>You're new to electronics, or you tried once and stopped.</li><li>You want a homelab, and don't know what to buy first.</li><li>You write software and want to build something you can touch.</li></ul></div>
+          <div><h3>Skip it if</h3><ul><li>You already design your own circuit boards.</li><li>You want to learn programming, or deep theory. This book is about the lab and the hardware.</li><li>You plan to work on mains wiring. Everything here runs on low voltage.</li></ul></div>
         </div>
         <div class="pb-author">
           <img src="/assets/me/avatar.webp?v=2" width="400" height="400" alt="Portrait of Peter Ishak" loading="lazy">
@@ -106,7 +140,7 @@
           <h2 class="display" id="pb-get-title">Clear the desk. Start this weekend.</h2>
           <ul class="pb-list">
             <li>Lab From Scratch, a {{pages}} page PDF</li>
-            <li>The code for all six projects</li>
+            <li>The prompts for all three projects</li>
             <li>Sent to your email a minute or two after you pay</li>
             <li>Yours to keep, on every device you own</li>
             <li>Full refund within {{refundDays}} days if it isn't useful to you</li>
@@ -136,7 +170,7 @@
       </div>
     </section>
 
-    <section class="section surface-cream" id="questions" aria-labelledby="pb-faq">
+    <section class="section surface-white" id="questions" aria-labelledby="pb-faq">
       <div class="wrap pb-ask">
         <h2 class="display" id="pb-faq">Questions</h2>
         <div>

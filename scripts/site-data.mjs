@@ -9,44 +9,59 @@ const MAIL = `<a href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com
 
 // Prices are in server/price.mjs. The pictures come from the book itself: python3 source/web.py in its own folder.
 export const PLAYBOOK = {
-  name: "Lab From Scratch", oldName: "The Electronics Homelab Playbook", pages: 57, refundDays: 30,
+  name: "Lab From Scratch", oldName: "The Electronics Homelab Playbook", pages: 74, refundDays: 30,
+
+  // The pictures below are made by source/web.py in the book's own folder, from the same 3D models as the book.
+  levels: [
+    { img: "level-1", name: "The starter lab", text: "A desk, a laptop, an Arduino, a breadboard and a multimeter. It's enough for every project in the book.", alt: "Level 1: a desk with a laptop, an Arduino, a breadboard and a multimeter" },
+    { img: "level-2", name: "The working lab", text: "Add a bench supply, a soldering station, a Raspberry Pi and drawers. Now you can make things that last.", alt: "Level 2: the same desk with a bench power supply, a soldering station and storage drawers" },
+    { img: "level-3", name: "The full bench", text: "Add an oscilloscope, a function generator and a logic analyzer. Now you can see what a circuit is really doing.", alt: "Level 3: a full bench with an oscilloscope, a function generator and a power supply" },
+  ],
 
   projects: [
-    { img: "1-blink", name: "Blinking light", text: "Wire an LED, upload your first program, and change how it blinks.", learn: "Outputs and wiring", alt: "Wiring drawing: an Arduino Uno, a breadboard, an LED and a resistor" },
-    { img: "2-button", name: "Light with a button", text: "Press a button and the LED reacts. Your code now listens as well as talks.", learn: "Inputs", alt: "Wiring drawing: an LED and a push button on a breadboard" },
-    { img: "3-night-light", name: "Night light", text: "It turns itself on when the room gets dark, and it doesn't flicker at dusk.", learn: "Light sensors", alt: "Wiring drawing: a light sensor, a resistor and an LED on a breadboard" },
-    { img: "4-dimmer", name: "Dimmer", text: "Fade an LED smoothly from a pin that only knows on and off.", learn: "How a pin makes half brightness", alt: "Drawing of the signal on the pin at 25, 50 and 75 percent brightness" },
-    { img: "5-thermometer", name: "Thermometer", text: "Read the temperature of your room, in real degrees, on your screen.", learn: "Measuring", alt: "Wiring drawing: a TMP36 temperature sensor connected to an Arduino Uno" },
-    { img: "6-dashboard", name: "Web page for your room", text: "Open a page on your phone and see the last 24 hours as a graph.", learn: "Arduino and Raspberry Pi together", alt: "The page from project 6 showing 19.6 degrees and a graph of the last 24 hours, with example readings" },
+    { img: "night-light", level: "Easy, one evening", name: "Night light", text: "When the room gets dark, the light fades up by itself. You learn how a sensor becomes a number.", facts: ["4 parts", "7 wires"], alt: "An Arduino Uno wired to a breadboard with a glowing yellow LED, a light sensor and two resistors" },
+    { img: "room-monitor", level: "Medium, one weekend", name: "Room monitor", text: "The temperature on a small screen, a graph of the last hour, and an alarm when it gets too warm.", facts: ["Screen, sensor, button, buzzer"], alt: "An Arduino Uno and a breadboard with a small screen that shows 21.4 degrees, a red LED, a button and a buzzer" },
+    { img: "nibble", level: "Hard, several weekends", name: "Nibble, a 4 bit computer", text: "Build the inside of a processor from nine chips: a clock, a counter, an adder, a memory and a part that decides. Lights show every number as it moves. It's a small cousin of the famous 8 bit breadboard computers, with a test after each of its seven stages.", facts: ["9 chips", "18 lights", "129 wires", "7 stages"], alt: "Three breadboards joined together, with nine chips, rows of colored wires, blue, green and red lights and a digit display, connected to an Arduino Uno" },
+  ],
+
+  // Tools and parts for the picture wall. Every file is in assets/lab/ and has the same size and background.
+  shelf: [
+    ["breadboard", "Breadboard"], ["multimeter", "Multimeter"], ["uno", "Arduino Uno"], ["solder", "Soldering station"],
+    ["supply", "Bench power supply"], ["pi", "Raspberry Pi 5"], ["scope", "Oscilloscope"], ["analyzer", "Logic analyzer"],
+    ["resistors", "Resistors"], ["capacitors", "Capacitors"], ["leds", "LEDs"], ["transistors", "Transistors"],
+    ["sensors", "Sensors"], ["displays", "Displays"], ["555", "Timer chip"], ["4511", "Digit driver chip"],
   ],
 
   // Photos of the finished projects. The section stays off the page until there is one here. Save each photo
   // as a WebP, 1200 pixels wide, in assets/playbook/photos/ and add a line like this:
-  //   { img: "night-light.webp", size: [1200, 900], alt: "The night light glowing on my desk", caption: "Project 3, the night light" },
+  //   { img: "night-light.webp", size: [1200, 900], alt: "The night light glowing on my desk", caption: "Project 1, the night light" },
   photos: [],
 
   previews: [
-    { img: "project-1", page: 37, name: "Project 1, step by step" },
-    { img: "night-light", page: 40, name: "Project 3, the night light" },
-    { img: "breadboard", page: 17, name: "How a breadboard works" },
-    { img: "lab-sizes", page: 6, name: "Three sizes of lab" },
-    { img: "oscilloscope", page: 26, name: "What an oscilloscope shows" },
-    { img: "soldering", page: 31, name: "Soldering a good joint" },
+    { img: "level-2", page: 6, name: "Level 2, the working lab" },
+    { img: "multimeter", page: 13, name: "One tool, one page" },
+    { img: "components", page: 28, name: "The parts you'll use every week" },
+    { img: "night-light", page: 41, name: "Project 1, hole by hole" },
+    { img: "prompt", page: 42, name: "A prompt for your AI agent" },
+    { img: "nibble", page: 58, name: "Nibble, stage 4 of 7" },
   ],
 
   faq: [
-    ["How do I get my copy?", "By email, a minute or two after you pay. The PDF is attached, and there are links to download the PDF and the code. The files are yours to keep. Nothing is shipped."],
-    ["Do I need to know any math or code?", "You need to multiply and divide. The code for every project is complete and explained, so you can start by copying it and change it from there."],
+    ["How do I get my copy?", "By email, a minute or two after you pay. The PDF is attached, and there are links to download the PDF and the prompts. The files are yours to keep. Nothing is shipped."],
+    ["Do I need to know any code?", "No. Each project gives you a prompt to paste into an AI agent such as Claude or ChatGPT. The prompt lists every pin, and the agent writes the program. You do the wiring and the measuring."],
+    ["Do I need to pay for an AI agent?", "No. The prompts are plain text, so any agent works, including the ones with a free plan. If the first answer has a mistake, the book shows you what to send back."],
+    ["What do I need to buy?", "For the first project, an Arduino starter kit is enough. Nibble needs three breadboards and nine common chips. The book has a full parts list for each project, and none of them needs soldering."],
+    ["Are these photos?", "No. I made the pictures on a computer so that they all look alike and show every part clearly. The three circuits were checked in a simulator, hole by hole. Your real parts may have another color or other letters on them."],
     ["How much should I pay?", "Whatever feels fair, from $5. Everyone gets the same files."],
     ["Who am I paying?", "Me, Peter Ishak. Whop handles the payment and sends you the receipt."],
     ["What if it isn't useful to me?", `Write to ${MAIL} within 30 days of buying, from the email you paid with, and I'll refund the full price. You don't have to give a reason.`],
-    ["Is this The Electronics Homelab Playbook?", `Yes. It has a new name and a new cover, and the lessons and projects are the same. If you already bought it, you don't need to buy it again. Write to ${MAIL} if you'd like the new edition.`],
+    ["Is this The Electronics Homelab Playbook?", `It grew out of it. This edition is all about building the lab, with new pictures, three new projects and prompts in place of code. If you bought an earlier edition, you don't need to buy it again. Write to ${MAIL} and I'll send you this one.`],
   ],
 };
 
 // The /build-log/ page, newest first. Only launches, rebuilds and redesigns belong here.
 export const BUILD_LOG = [
-  ["2026-12", "Lab From Scratch, my first book", `57 pages that take you <a href="/playbook/">from an empty desk to six finished projects</a>.`, "Writing"],
+  ["2026-12", "Lab From Scratch, my first book", `A 74 page guide to <a href="/playbook/">building an electronics lab at home</a>, with pictures of every part and three projects.`, "Writing"],
   ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server.", "This site"],
   ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`, "Writing"],
   ["2026-12", "A new look for LarkLaunch", "New brand, new fonts and a calmer sign-in page.", "LarkLaunch"],

@@ -1,7 +1,7 @@
 // Playbook sales and the emails buyers get. Once a minute it copies new sales from Whop, sends the
 // emails that are due, and asks Resend what happened to the recent ones.
 //
-//   WHOP_API_KEY, WHOP_ACCOUNT_ID   the Peter Ishak account: checkouts, sales, and the PDF and code that go out
+//   WHOP_API_KEY, WHOP_ACCOUNT_ID   the Peter Ishak account: checkouts, sales, and the PDF and prompts that go out
 //   WHOP_OLD_API_KEY, WHOP_OLD_ACCOUNT_ID   the LarkLaunch account, where the book was sold until December 2026.
 //                                   Only read, so that a refund of an old sale is still noticed. Can be left out.
 //   RESEND_API_KEY, SHOP_FROM       sending, for example: LarkLabs <support@example.com>
@@ -115,11 +115,11 @@ export const createCheckout = async (amount) => {
   return entry;
 };
 
-/* ------------------------------------------------------- the PDF and code */
+/* ------------------------------------------------------- the PDF and prompts */
 
 const FILES = {
   pdf: { name: `${BOOK}.pdf`, type: "application/pdf", starts: "%PDF" },
-  code: { name: "lab-from-scratch-code.zip", type: "application/zip", starts: "PK" },
+  code: { name: "lab-from-scratch-prompts.zip", type: "application/zip", starts: "PK" },
 };
 const kept = new Map();
 

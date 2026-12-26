@@ -60,7 +60,7 @@ Without a database everything works except newsletter sign-ups, the subscriber p
 | `DATABASE_URL` | Postgres for the newsletter and the reviews |
 | `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
 | `ADMIN_PASSWORD` | Password for `/admin/` |
-| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and code that buyers get |
+| `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and prompts that buyers get |
 | `WHOP_OLD_API_KEY`, `WHOP_OLD_ACCOUNT_ID` | Optional. The account that sold the book until December 2026, only read so that refunds of old sales show up |
 | `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `LarkLabs <support@example.com>` |
 | `POSTHOG_API_KEY` | Personal API key with Query Read access, for the analytics tab |
@@ -90,7 +90,9 @@ amount, and the page shows it in place. If that can't load, or without JavaScrip
 sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
 
 The free sample is `assets/playbook/lab-from-scratch-sample.pdf`, sent by `/api/playbook/sample` so that it is counted. The
-sample, the cover, the page previews and the project pictures are made from the book by its own `source/web.py`.
+sample, the cover, the page previews, the lab levels, the project pictures and everything in `assets/lab/` are made from the
+book by its own `source/web.py`. The files in `assets/lab/` share one size and background, and are also used on `/picks/` and in
+the lab guide on the blog. They are computer made pictures, not photos.
 
 To show photos of finished projects, put them in `assets/playbook/photos/` and list them in `PLAYBOOK.photos`. The section
 appears when there is at least one.
@@ -116,7 +118,7 @@ To post a tracked link somewhere else, name the place with `from`: `https://pete
 To add a link, add it to `server/links.mjs` and put its `data-go` on the `<a>`. Links without one still open and are
 still counted, but get no UTM tags. That is deliberate for Amazon affiliate links, which must stay unchanged.
 
-The Analytics tab in `/admin/` shows the results.
+The Analytics pages in `/admin/` show the results: visits, pages, sources, audience, clicks and who is on the site now.
 
 ## Editing picks
 
@@ -180,5 +182,5 @@ written content are © Peter Ishak, all rights reserved, and may not be reused w
 
 `server/shop.mjs` copies playbook sales from Whop into Postgres every minute, then sends each new buyer the
 "Playbook delivery" email with the PDF attached and private download links. Nobody gets the same automatic email twice.
-Texts are edited in `/admin/#emails`, where every email and its result is listed. The PDF and the code are read from the
+Texts are edited in `/admin/#emails`, where every email and its result is listed. The PDF and the prompts are read from the
 Whop lesson when they are needed and are never stored in this repository. A refund turns the download links off.
