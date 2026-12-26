@@ -47,12 +47,12 @@ export const PLAYBOOK = {
   ],
 
   faq: [
-    ["How do I get my copy?", "By email, a minute or two after you pay. The PDF is attached, and there are links to download the PDF and the prompts. The files are yours to keep. Nothing is shipped."],
+    ["How do I get my copy?", "By email, a minute or two after you order. The PDF is attached, and there are links to download the PDF and the prompts. The files are yours to keep. Nothing is shipped."],
     ["Do I need to know any code?", "No. Each project gives you a prompt to paste into an AI agent such as Claude or ChatGPT. The prompt lists every pin, and the agent writes the program. You do the wiring and the measuring."],
     ["Do I need to pay for an AI agent?", "No. The prompts are plain text, so any agent works, including the ones with a free plan. If the first answer has a mistake, the book shows you what to send back."],
     ["What do I need to buy?", "For the first project, an Arduino starter kit is enough. Nibble needs three breadboards and nine common chips. The book has a full parts list for each project, and none of them needs soldering."],
     ["Are these photos?", "No. I made the pictures on a computer so that they all look alike and show every part clearly. The three circuits were checked in a simulator, hole by hole. Your real parts may have another color or other letters on them."],
-    ["How much should I pay?", "Whatever feels fair, from $5. Everyone gets the same files."],
+    ["How much should I pay?", "Whatever feels fair, from $0. Everyone gets the same files. If you choose $0, I ask for a short note instead of money: what you want to build, or why you'd like it for free. Only I read it."],
     ["Who am I paying?", "Me, Peter Ishak. Whop handles the payment and sends you the receipt."],
     ["What if it isn't useful to me?", `Write to ${MAIL} within 30 days of buying, from the email you paid with, and I'll refund the full price. You don't have to give a reason.`],
     ["Is this The Electronics Homelab Playbook?", `It grew out of it. This edition is all about building the lab, with new pictures, three new projects and prompts in place of code. If you bought an earlier edition, you don't need to buy it again. Write to ${MAIL} and I'll send you this one.`],

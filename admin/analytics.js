@@ -320,7 +320,7 @@ const DRAW = {
       { name: "Link", get: (r) => r.name, show: (_, r) => { const t = el("div", {}, r.name); if (r.destination && r.destination !== r.name) t.append(el("small", { textContent: r.destination })); return t; } },
       column("Clicks", "n"), change, column("People", "persons"), { name: "Last click", get: (r) => r.last, show: (at) => (at ? when(at) : "No clicks yet") },
       { name: "", show: (r) => {
-        if (!tracked.has(r.link) || ["playbook", "playbook-cta", "playbook-sample"].includes(r.link)) return "";
+        if (!tracked.has(r.link) || ["playbook", "playbook-cta", "playbook-sample", "playbook-free"].includes(r.link)) return "";
         const b = el("button", { type: "button", textContent: "Copy tracked link" });
         b.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(`${location.origin}/go/${r.link}`); b.textContent = "Copied"; } catch (_) { b.textContent = "Couldn't copy"; }

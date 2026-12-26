@@ -8,7 +8,7 @@ import { after, before, test } from "node:test";
 
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
-import { MIN, dollars, parseAmount } from "../server/price.mjs";
+import { MIN, MIN_PAID, dollars, parseAmount } from "../server/price.mjs";
 import { fill, firstName, toOrder } from "../server/shop.mjs";
 
 const PORT = 5391;
@@ -226,12 +226,12 @@ test("prices are read the way people type them", () => {
   for (const [typed, cents] of [["5", 500], ["$10", 1000], [" 7.5 ", 750], ["7,50", 750], [12.34, 1234], ["", null], ["abc", null], ["-5", null], ["1e3", null], ["5.999", null], [null, null], [{}, null]]) assert.equal(parseAmount(typed), cents, String(typed));
   assert.equal(dollars(500), "$5");
   assert.equal(dollars(1250), "$12.50");
-  assert.equal(MIN, 500);
+  assert.deepEqual([MIN, MIN_PAID, dollars(MIN)], [0, 100, "$0"]);
 });
 
-test("the checkout charges what the buyer chose, and never less than $5", async () => {
+test("the checkout charges what the buyer chose, and $0 needs a note", async () => {
   const buy = (amount, ip = "5.0.0.1") => call("/api/playbook/checkout", "POST", { amount }, from(ip));
-  for (const bad of ["4.99", "0", "", "-10", "501", "free"]) assert.equal((await buy(bad)).status, 400, bad);
+  for (const bad of ["0.50", "0.99", "0", "$0", "", "-10", "501", "free"]) assert.equal((await buy(bad)).status, 400, bad);
   assert.equal(checkouts.length, 0, "nothing reached Whop");
   assert.equal((await call("/api/playbook/checkout", "POST", { amount: "10" }, { "sec-fetch-site": "cross-site" })).status, 403);
   assert.equal((await call("/api/playbook/checkout")).status, 405);
@@ -352,6 +352,43 @@ test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: 
   await until("the refund in the old account", async () => (await get("sales")).orders.find((o) => o.id === "pay_old").status === "refunded");
   payments = [];
   oldPayments = [];
+});
+
+test("a $0 copy costs a note, is emailed once, and is not a sale", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
+  const note = "I teach a class of twelve and we want to build the night light.";
+  const ask = (body, ip = "6.0.0.1") => call("/api/playbook/checkout", "POST", { amount: "0", email: "maker@example.com", name: "mona", note, ...body }, from(ip));
+  for (const [body, field] of [[{ email: "" }, "email"], [{ email: "not an email" }, "email"], [{ note: "" }, "note"], [{ note: " \u200b short " }, "note"], [{ note: "x".repeat(1001) }, "note"]]) {
+    const res = await ask(body);
+    assert.deepEqual([res.status, (await res.json()).field], [400, field], JSON.stringify(body).slice(0, 60));
+  }
+  assert.equal((await ask({ email: "robot@example.com", website: "spam" })).status, 200, "programs think it worked");
+  const before = buyerMails.length;
+  const opened = checkouts.length;
+  assert.deepEqual(await (await ask()).json(), { free: true });
+  for (let i = 0; i < 100 && buyerMails.length === before; i += 1) await new Promise((r) => setTimeout(r, 40));
+  // The same address again, in capitals: nothing more is sent today
+  assert.equal((await ask({ email: "MAKER@example.com" }, "6.0.0.2")).status, 200);
+  await new Promise((r) => setTimeout(r, 500));
+  const got = buyerMails.slice(before);
+  assert.deepEqual(got.map((m) => m.to[0]), ["maker@example.com"]);
+  assert.match(got[0].html, /Thank you for your note!<[\s\S]*Hi Mona,/);
+  assert.ok(!/buying|bought/.test(got[0].text), "a free copy is not called a purchase");
+  assert.equal(Buffer.from(got[0].attachments[0].content, "base64").toString(), "%PDF-1.7 the book");
+  assert.equal(checkouts.length, opened, "Whop is not asked");
+  const link = new URL(/https:\/\/peterishak\.dev(\/api\/playbook\/code\?t=[0-9a-f-]+)/.exec(got[0].text)[0]);
+  assert.equal(await (await call(link.pathname + link.search, "GET", null, from("6.0.0.3"))).text(), "PK the code");
+
+  const plain = await fetch(`${BASE}/api/playbook/checkout`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded", ...from("6.0.0.4") }, body: new URLSearchParams({ amount: "0", email: "plain@example.com", note }) });
+  assert.deepEqual([plain.status, plain.headers.get("location")], [303, "/playbook/thanks/"]);
+  const flood = [];
+  for (let i = 0; i < 6; i += 1) flood.push((await ask({}, "6.0.0.5")).status);
+  assert.deepEqual(flood, [200, 200, 200, 200, 200, 429]);
+
+  const login = await call("/api/admin/session", "POST", { password: "test password" }, from("6.0.0.9"));
+  const { orders } = await (await call("/api/admin/sales", "GET", null, { ...from("6.0.0.9"), cookie: login.headers.get("set-cookie").split(";")[0] })).json();
+  const mine = orders.filter((o) => o.note);
+  assert.deepEqual(mine.map((o) => o.email).sort(), ["maker@example.com", "plain@example.com"]);
+  assert.ok(mine.every((o) => o.amount_cents === 0 && o.price_cents === 0 && o.id.startsWith("free_")));
 });
 
 test("reviews wait for approval", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {

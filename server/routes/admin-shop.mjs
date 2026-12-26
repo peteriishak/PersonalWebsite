@@ -8,10 +8,10 @@ import {
 } from "../shop.mjs";
 import { cleanEmail } from "./newsletter.mjs";
 
-const ORDERS = `select o.id, o.name, o.email, o.amount_cents, o.price_cents, o.net_cents, o.refunded_cents, o.status, o.country, o.device, o.paid_at,
+const ORDERS = `select o.id, o.name, o.email, o.amount_cents, o.price_cents, o.net_cents, o.refunded_cents, o.status, o.country, o.device, o.paid_at, o.note,
     (select count(*)::int from downloads d where d.order_id = o.id) as downloads,
     (select max(created_at) from downloads d where d.order_id = o.id) as downloaded_at,
-    (select status from emails e where e.order_id = o.id and e.template = 'playbook' order by e.id desc limit 1) as email_status
+    (select status from emails e where e.order_id = o.id and e.template in ('playbook', 'playbook-free') order by e.id desc limit 1) as email_status
   from orders o order by o.paid_at desc`;
 
 export const sales = async (req, res, rest) => {
@@ -63,7 +63,7 @@ export const emails = async (req, res, rest) => {
     return json(res, 200, {
       canSend: canMailBuyers(), from: process.env.SHOP_FROM || null, variables: VARIABLES,
       templates: await query(
-        `select t.key, t.name, t.about, t.subject, t.body, t.attach_pdf, t.auto, t.delay_days, t.updated_at,
+        `select t.key, t.name, t.about, t.subject, t.body, t.attach_pdf, t.auto, t.delay_days, t.audience, t.updated_at,
            count(e.id) filter (where e.status in ('sent', 'delivered', 'bounced', 'complained'))::int as sent,
            count(e.id) filter (where e.status = 'delivered')::int as delivered,
            count(e.id) filter (where e.status in ('bounced', 'complained', 'failed'))::int as problems,
@@ -120,11 +120,11 @@ export const overview = async (req, res) => {
        (select count(*)::int from subscribers where status = 'active' and created_at > now() - interval '7 days') as subscribers_week,
        (select count(*)::int from emails where status in ('failed', 'bounced', 'complained')) as email_problems,
        (select count(*)::int from orders o where o.status = 'paid' and not exists (
-          select 1 from emails e where e.order_id = o.id and e.template = 'playbook' and e.status in ('sent', 'delivered'))) as not_emailed`
+          select 1 from emails e where e.order_id = o.id and e.template in ('playbook', 'playbook-free') and e.status in ('sent', 'delivered'))) as not_emailed`
   );
   const activity = await query(
     `select * from (
-       (select 'sale' as kind, coalesce(name, email, 'Someone') as who, country as detail, amount_cents, paid_at as at from orders order by paid_at desc limit 12)
+       (select case when note is null then 'sale' else 'free' end as kind, coalesce(name, email, 'Someone') as who, coalesce(left(note, 90), country) as detail, amount_cents, paid_at as at from orders order by paid_at desc limit 12)
        union all (select 'download', coalesce(o.name, o.email, 'Someone'), d.file, null, d.created_at from downloads d join orders o on o.id = d.order_id order by d.created_at desc limit 12)
        union all (select 'email', recipient, t.name || ', ' || e.status, null, coalesce(e.sent_at, e.created_at) from emails e join email_templates t on t.key = e.template order by e.id desc limit 12)
        union all (select 'review', name, rating::text, null, created_at from reviews order by created_at desc limit 12)

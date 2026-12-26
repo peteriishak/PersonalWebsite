@@ -78,7 +78,7 @@ Write one complete sketch for a night light.
       <div class="wrap">
         <div class="pb-head">
           <h2 class="display" id="pb-pages">See some of the pages</h2>
-          <p>Choose one to read it at full size. If you'd rather try before you buy, the <a href="/api/playbook/sample?at=pages" download>free sample</a> has everything you need to finish project 1.</p>
+          <p>Choose one to read it at full size. If you'd rather try before you buy, the <a href="/api/playbook/sample?at=pages" download>free sample</a> has 11 pages on building the lab: the three levels, setting up the desk, and what to buy first.</p>
         </div>
         <ul class="pb-pages">
 {{previews}}
@@ -141,7 +141,7 @@ Write one complete sketch for a night light.
           <ul class="pb-list">
             <li>Lab From Scratch, a {{pages}} page PDF</li>
             <li>The prompts for all three projects</li>
-            <li>Sent to your email a minute or two after you pay</li>
+            <li>Sent to your email in a minute or two</li>
             <li>Yours to keep, on every device you own</li>
             <li>Full refund within {{refundDays}} days if it isn't useful to you</li>
           </ul>
@@ -152,10 +152,21 @@ Write one complete sketch for a night light.
             <label for="pb-amount">Name a fair price</label>
             <div class="pb-choices" role="group" aria-label="Suggested prices">{{choices}}</div>
             <div class="pb-money"><span aria-hidden="true">$</span><input id="pb-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="8" value="{{suggested}}" required aria-describedby="pb-note pb-status"><span aria-hidden="true">USD</span></div>
-            <p class="pb-small" id="pb-note">The minimum is {{min}}. If you can pay a little more, it helps me write the next one.</p>
+            <p class="pb-small" id="pb-note">If you can pay, it helps me write the next one. If you'd rather not, choose $0 and leave me a note.</p>
+            <div class="pb-gift" id="pb-gift">
+              <p><b>Taking it for $0?</b> Then the price is a note. Tell me what you want to build, or why you'd like it for free. Only I read it.</p>
+              <label for="pb-email">Your email</label>
+              <input id="pb-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="pb-email-why pb-status">
+              <p class="pb-small" id="pb-email-why">The book goes to this address. It won't join the newsletter.</p>
+              <label for="pb-name">First name, if you like</label>
+              <input id="pb-name" name="name" type="text" autocomplete="given-name" maxlength="60">
+              <label for="pb-words">Your note</label>
+              <textarea id="pb-words" name="note" rows="4" maxlength="1000" aria-describedby="pb-status"></textarea>
+              <div class="visually-hidden" aria-hidden="true"><label for="pb-website">Leave this empty</label><input id="pb-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            </div>
             <button class="btn-primary" type="submit" data-count="playbook-cta" data-count-name="Get the Playbook">Get the Playbook<span id="pb-for"></span></button>
             <p class="pb-status" id="pb-status" role="alert"></p>
-            <p class="pb-small">Sold by Peter Ishak. Whop handles the payment. It can show the price in your own currency, and adds tax where it applies.</p>
+            <p class="pb-small" id="pb-seller">Sold by Peter Ishak. Whop handles the payment. It can show the price in your own currency, and adds tax where it applies.</p>
           </form>
           <div id="pb-pay" tabindex="-1" hidden>
             <div class="pb-chosen"><p>Lab From Scratch <b id="pb-price"></b></p><button type="button" class="pb-change" id="pb-change">Change price</button></div>
@@ -165,7 +176,7 @@ Write one complete sketch for a night light.
         </div>
       </div>
       <div class="wrap pb-free">
-        <p><b>Not ready to pay?</b> Finish project 1 with the free sample. It downloads right away, and I don't ask for your email.</p>
+        <p><b>Want a look first?</b> The free sample helps you plan your lab: three levels, one weekend and a shopping list. It downloads right away, and I don't ask for your email.</p>
         <a class="btn-second" href="/api/playbook/sample?at=price" download>Download the free sample</a>
       </div>
     </section>

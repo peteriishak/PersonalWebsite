@@ -84,12 +84,13 @@ The build log page lists only the biggest launches and redesigns, newest first.
 `/playbook/` sells Lab From Scratch, a PDF, through Whop. The full PDF is not in this repository. The text, projects,
 page previews and questions are in `PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`.
 
-Buyers choose the price. The lowest price, the highest one and the suggested ones are in `server/price.mjs`; run
+Buyers choose the price, from $0. The lowest card payment, the highest one and the suggested ones are in `server/price.mjs`; run
 `npm run build` after changing them. `POST /api/playbook/checkout` checks the price, makes a Whop checkout for exactly that
 amount, and the page shows it in place. If that can't load, or without JavaScript, the buyer goes to Whop's own page. Whop
-sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
+sends people back to `/playbook/thanks/`. With an amount of 0 there is no Whop checkout: the form asks for an email and a note, and the
+book goes out with the "Free copy delivery" email. The notes are in `/admin/#sales`. Free copies never count as sales. The Whop key needs permission to create checkouts and plans.
 
-The free sample is `assets/playbook/lab-from-scratch-sample.pdf`, sent by `/api/playbook/sample` so that it is counted. The
+The free sample, 11 pages about building the lab, is `assets/playbook/lab-from-scratch-sample.pdf`, sent by `/api/playbook/sample` so that it is counted. The
 sample, the cover, the page previews, the lab levels, the project pictures and everything in `assets/lab/` are made from the
 book by its own `source/web.py`. The files in `assets/lab/` share one size and background, and are also used on `/picks/` and in
 the lab guide on the blog. They are computer made pictures, not photos.

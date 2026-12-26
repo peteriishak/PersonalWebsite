@@ -10,7 +10,7 @@
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=fd4143b1">
   <link rel="stylesheet" href="/site.css?v=a46cbebd">
-  <link rel="stylesheet" href="/admin/admin.css?v=b082dd8e">
+  <link rel="stylesheet" href="/admin/admin.css?v=885f8a4a">
 </head>
 <body class="panel-page">
   <main class="panel-login" id="login" hidden>
@@ -108,7 +108,7 @@
           <details><summary>Show as a table</summary><div class="panel-scroll panel-tall" id="sa-table"></div></details>
         </section>
         <div class="panel-grid">
-          <section class="panel-card"><h2>What people choose to pay</h2><p class="panel-sub">Buyers, plus everyone who took the free sample. The sample goes back 90 days at most.</p><ol class="panel-list" id="sa-prices"></ol><p class="panel-note" id="sa-average"></p></section>
+          <section class="panel-card"><h2>What people choose to pay</h2><p class="panel-sub">Everyone who bought the book, took it for $0, or took only the sample. The sample goes back 90 days at most.</p><ol class="panel-list" id="sa-prices"></ol><p class="panel-note" id="sa-average"></p></section>
           <section class="panel-card"><h2>From visit to sale</h2><p class="panel-sub">People on the playbook page. Goes back 90 days at most.</p><div id="sa-funnel"></div><p class="panel-note" id="sa-samples"></p></section>
           <section class="panel-card"><h2>Where checkout visitors came from</h2><p class="panel-sub">People who opened the checkout</p><ol class="panel-list" id="sa-sources"></ol></section>
         </div>
@@ -116,6 +116,11 @@
           <h2>Countries</h2>
           <p class="panel-sub">The playbook page only</p>
           <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Country</th><th class="num">Visitors</th><th class="num">Opened checkout</th><th class="num">Sales</th><th class="num">Revenue</th></tr></thead><tbody id="sa-countries"></tbody></table></div>
+        </section>
+        <section class="panel-card" id="sa-notes" hidden>
+          <h2>Notes from free copies</h2>
+          <p class="panel-sub">What people wrote when they chose $0. Only you see these.</p>
+          <ul class="panel-notes" id="sa-notes-list"></ul>
         </section>
         <section class="panel-card">
           <div class="panel-card-head"><h2>Orders</h2><label><span class="visually-hidden">Search orders</span><input type="search" id="sa-search" placeholder="Name, email or country"></label></div>

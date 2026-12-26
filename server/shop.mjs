@@ -115,6 +115,29 @@ export const createCheckout = async (amount) => {
   return entry;
 };
 
+/* --------------------------------------------------------- free copies */
+
+/** $0: a note instead of money. It becomes an order, so the email, the downloads and the admin panel all work the
+ *  same. One copy per address, and it is sent again once a day at most, so nobody's inbox can be filled up. */
+export const giveFree = async ({ email, name, note, userAgent }) => {
+  const [made] = await query(
+    `insert into orders (id, name, email, price_cents, device, paid_at, note)
+     values ('free_' || gen_random_uuid(), $1, $2, 0, $3, now(), $4) on conflict do nothing returning id`,
+    [name || null, email, device(userAgent), note]
+  );
+  if (!made) {
+    await query(
+      `insert into emails (template, order_id, recipient)
+       select 'playbook-free', o.id, o.email from orders o where o.note is not null and o.status = 'paid' and lower(o.email) = lower($1)
+         and not exists (select 1 from emails e where e.order_id = o.id and e.created_at > now() - interval '1 day')
+       on conflict do nothing`,
+      [email]
+    );
+  }
+  // The visitor doesn't have to wait for the email. If this fails, the next round tries again within a minute.
+  step("Sending a free copy", async () => { await queueDue(); await sendQueued(); });
+};
+
 /* ------------------------------------------------------- the PDF and prompts */
 
 const FILES = {
@@ -164,7 +187,7 @@ export const fill = (text, order) => {
   return text.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
 };
 
-const FOOTER = `You get this because you bought ${BOOK}.`;
+const FOOTER = `You get this because you ordered ${BOOK}.`;
 export const buyerHtml = (body) => layout(toHtml(body), FOOTER);
 
 export const sendBuyerMail = async ({ to, subject, body, attachPdf }, key) => {
@@ -182,7 +205,7 @@ const queueDue = () =>
     `insert into emails (template, order_id, recipient, automatic)
      select t.key, o.id, o.email, true from email_templates t join orders o
        on o.paid_at >= t.auto_since and o.paid_at + make_interval(days => t.delay_days) between now() - interval '14 days' and now()
-     where t.auto and o.status = 'paid' and o.email is not null
+     where t.auto and o.status = 'paid' and o.email is not null and t.audience = case when o.note is null then 'buyers' else 'free' end
        and not exists (select 1 from emails e where e.template = t.key and e.order_id = o.id)
      on conflict do nothing`
   );

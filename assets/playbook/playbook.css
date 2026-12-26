@@ -87,7 +87,7 @@
 .pb-tag b { font-size: 2.4rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
 .pb-tag span { color: var(--ink-soft); }
 .pb-card label { display: block; margin-bottom: 10px; font-weight: 500; }
-.pb-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.pb-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
 html:not(.js) .pb-choices { display: none; }
 .pb-choices button { min-height: 50px; border: 1px solid var(--border-strong); border-radius: 12px; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
 .pb-choices button:hover { border-color: var(--accent); }
@@ -96,6 +96,13 @@ html:not(.js) .pb-choices { display: none; }
 .pb-money:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
 .pb-money span { color: var(--ink-muted); }
 .pb-money input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 500; }
+.pb-gift:not([hidden]) { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border-strong); }
+.pb-gift > p:first-child { margin-bottom: 18px; color: var(--ink-soft); } .pb-gift b { font-weight: 500; color: var(--ink); }
+.pb-gift label { margin: 16px 0 8px; } .pb-gift .pb-small { margin-top: 8px; }
+.pb-gift input, .pb-gift textarea { width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid rgba(50, 39, 31, 0.42); border-radius: 12px; background: none; color: var(--ink); font: inherit; }
+.pb-gift textarea { display: block; resize: vertical; min-height: 112px; }
+.pb-gift :is(input, textarea):focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
+.pb-gift [aria-invalid="true"] { border-color: var(--bad); }
 .pb-money:has([aria-invalid="true"]) { border-color: var(--bad); }
 .pb-get .pb-card .btn-primary { background: var(--charcoal); border-color: var(--charcoal); color: var(--ink-light); }
 .pb-get .pb-card .btn-primary:hover { background: #46382d; border-color: #46382d; }

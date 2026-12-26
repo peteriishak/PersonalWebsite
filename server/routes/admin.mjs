@@ -160,7 +160,7 @@ export default async function handler(req, res, route) {
     return csv(res, "subscribers", ["email", "status", "source", "created_at", "unsubscribed_at"], await query(SUBSCRIBERS));
   }
   if (route === "sales.csv" && req.method === "GET") {
-    return csv(res, "playbook-sales", ["id", "paid_at", "name", "email", "country", "device", "amount_cents", "price_cents", "net_cents", "refunded_cents", "status", "email_status", "downloads"], await ordersForCsv());
+    return csv(res, "playbook-sales", ["id", "paid_at", "name", "email", "country", "device", "amount_cents", "price_cents", "net_cents", "refunded_cents", "status", "email_status", "downloads", "note"], await ordersForCsv());
   }
   if (route === "overview" && req.method === "GET") return overview(req, res);
   const [area, ...rest] = route.split("/");

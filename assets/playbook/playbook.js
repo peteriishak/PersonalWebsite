@@ -27,6 +27,8 @@ if (priceForm) {
   const submit = priceForm.querySelector("[type=submit]");
   const pay = $("pb-pay");
   const status = $("pb-status");
+  const gift = $("pb-gift");
+  const asks = { email: $("pb-email"), note: $("pb-words") };
   let open = null;
 
   const read = () => {
@@ -37,12 +39,17 @@ if (priceForm) {
   const refresh = () => {
     const n = read();
     choices.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.amount) === n)));
-    $("pb-for").textContent = n ? ` for ${show(n)}` : "";
+    $("pb-for").textContent = n === null ? "" : ` for ${show(n)}`;
+    // $0 costs a note instead of money
+    gift.hidden = n !== 0;
+    $("pb-seller").hidden = n === 0;
+    for (const el of Object.values(asks)) { el.required = n === 0; el.removeAttribute("aria-invalid"); }
     status.textContent = "";
     amount.removeAttribute("aria-invalid");
   };
   choices.forEach((b) => b.addEventListener("click", () => { amount.value = b.dataset.amount; refresh(); }));
   amount.addEventListener("input", refresh);
+  for (const el of Object.values(asks)) el.addEventListener("input", () => { el.removeAttribute("aria-invalid"); status.textContent = ""; });
   refresh();
 
   const loadWhop = () => new Promise((done, stop) => {
@@ -70,13 +77,14 @@ if (priceForm) {
     status.textContent = "";
     let made;
     try {
-      const res = await fetch(priceForm.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ amount: amount.value, placement: "price" }) });
+      const res = await fetch(priceForm.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...(read() === 0 ? Object.fromEntries(new FormData(priceForm)) : {}), amount: amount.value, placement: "price" }) });
       made = await res.json().catch(() => ({}));
       if (!res.ok) {
         status.textContent = made.error || "The checkout didn't open. Try again in a minute.";
-        if (res.status === 400) { amount.setAttribute("aria-invalid", "true"); amount.focus(); }
+        if (res.status === 400) { const wrong = asks[made.field] || amount; wrong.setAttribute("aria-invalid", "true"); wrong.focus(); }
         return;
       }
+      if (made.free) return location.assign("/playbook/thanks/");
     } catch (_) {
       status.textContent = "No connection. Check your internet and try again.";
       return;

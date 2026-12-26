@@ -8,6 +8,9 @@ import {
 
 const kept = (o) => (o.status === "disputed" ? 0 : o.amount_cents - o.refunded_cents);
 const net = (o) => (o.status === "disputed" ? 0 : Math.max(0, o.net_cents - o.refunded_cents));
+// A free copy is an order with a note instead of money. It never counts as a sale.
+const isFree = (o) => o.note != null;
+const isSale = (o) => !isFree(o);
 const sum = (rows, of) => rows.reduce((a, r) => a + of(r), 0);
 const between = (rows, from, to) => rows.filter((o) => { const d = dayOf(o.paid_at); return d >= from && d <= to; });
 const tile = (name, value, note, href) =>
@@ -22,6 +25,7 @@ const MAIL = {
 
 const ACTIVITY = {
   sale: (a) => [`${a.who} bought the playbook`, [money(a.amount_cents), a.detail && country(a.detail)].filter(Boolean).join(", "), "#sales"],
+  free: (a) => [`${a.who} took a free copy`, a.detail, "#sales"],
   download: (a) => [`${a.who} downloaded the ${a.detail === "pdf" ? "PDF" : "prompts"}`, "", "#sales"],
   email: (a) => [`Email to ${a.who}`, a.detail, "#emails"],
   review: (a) => [`${a.who} left a review`, `${a.detail} of 5 stars`, "#reviews"],
@@ -38,8 +42,9 @@ const drawOverview = () => {
   const c = o.counts;
   const t = today();
   const daysNow = Array.from({ length: 30 }, (_, i) => shift(t, i - 29));
-  const month = between(s.orders, shift(t, -29), t);
-  const before = between(s.orders, shift(t, -59), shift(t, -30));
+  const sold = s.orders.filter(isSale);
+  const month = between(sold, shift(t, -29), t);
+  const before = between(sold, shift(t, -59), shift(t, -30));
   const shape = (rows, of) => spark(daysNow.slice(0, -1).map(perDay(rows, (r) => dayOf(r.paid_at), of)));
 
   const views = d ? d.views : [];
@@ -135,7 +140,8 @@ const PAY_WHAT_YOU_WANT = "2026-12-25T19:45:00Z";
 const METRICS = {
   revenue: { name: "Revenue", of: (rows) => sum(rows, kept), show: money },
   net: { name: "After fees", of: (rows) => sum(rows, net), show: money },
-  sales: { name: "Sales", of: (rows) => rows.length, show: (n) => num.format(n) },
+  sales: { name: "Sales", of: (rows) => rows.filter(isSale).length, show: (n) => num.format(n) },
+  free: { name: "Free copies", of: (rows) => rows.filter(isFree).length, show: (n) => num.format(n) },
   refunds: { name: "Refunded", of: (rows) => sum(rows, (o) => (o.status === "disputed" ? o.amount_cents : o.refunded_cents)), show: money },
 };
 
@@ -191,12 +197,12 @@ const drawSales = () => {
   $("sa-rows").replaceChildren(...(rows.length ? rows.map((o) => {
     const buyer = el("td", {}, o.name || "No name");
     buyer.append(el("small", { className: "under", textContent: o.email || "No email address" }));
-    const status = o.status === "paid" ? (o.refunded_cents ? pill("Part refunded") : pill("Paid", "good")) : pill(o.status === "refunded" ? "Refunded" : "Disputed", "bad");
+    const status = isFree(o) ? pill("Free") : o.status === "paid" ? (o.refunded_cents ? pill("Part refunded") : pill("Paid", "good")) : pill(o.status === "refunded" ? "Refunded" : "Disputed", "bad");
     const mail = MAIL[o.email_status];
     const again = ["sent", "delivered"].includes(o.email_status);
     const send = o.email && o.status === "paid"
       ? sureButton(again ? "Send again" : "Send the PDF", "Send it now?", "sa-error", async () => {
-        const got = await api(`sales/${o.id}/email`, "POST", { template: "playbook" });
+        const got = await api(`sales/${o.id}/email`, "POST", { template: isFree(o) ? "playbook-free" : "playbook" });
         await loadSales();
         if (!["sent", "delivered"].includes(got.status)) throw new Error(`The email is not out yet: ${got.error || "it will be tried again in a few minutes"}`);
       }, `Send the PDF to ${o.name || o.email}`)
@@ -207,6 +213,10 @@ const drawSales = () => {
   $("sa-note").textContent = shop.connected
     ? `${shop.error ? `Whop could not be reached (${shop.error}). ` : ""}${shop.syncedAt ? `Updated ${time(shop.syncedAt)}.` : "Waiting for the first update."} Only playbook sales are counted. After fees is what Whop pays you.`
     : "Sales are not connected on the server yet. It needs WHOP_API_KEY and WHOP_ACCOUNT_ID.";
+  const notes = p.rows.filter(isFree);
+  $("sa-notes").hidden = !notes.length;
+  $("sa-notes-list").replaceChildren(...notes.slice(0, 100).map((o) => el("li", {},
+    el("p", { textContent: o.note }), el("small", { textContent: [o.name, o.email, time(o.paid_at)].filter(Boolean).join(", ") }))));
   drawFunnel(p);
 };
 
@@ -227,7 +237,9 @@ const drawFunnel = async (p) => {
   const clicks = on("playbook");
   const wanted = countPeople(on("playbook-cta"));
   const samples = countPeople(on("playbook-sample"));
-  const sold = p.rows.filter((o) => dayOf(o.paid_at) >= start);
+  const orders = p.rows.filter((o) => dayOf(o.paid_at) >= start);
+  const sold = orders.filter(isSale);
+  const free = orders.length - sold.length;
   const [seen, opened] = [countPeople(views), countPeople(clicks)];
   const of = (n, all, words) => (all && n <= all ? `${num.format(n)}, ${Math.round((n / all) * 100)}% ${words}` : num.format(n));
   funnel($("sa-funnel"), [
@@ -236,9 +248,9 @@ const drawFunnel = async (p) => {
     ["Opened the checkout", opened, of(opened, seen, "of visitors")],
     ["Bought it", sold.length, of(sold.length, seen, "of visitors")],
   ], "Nobody visited the playbook page in this period.");
-  $("sa-samples").textContent = `${num.format(samples)} ${samples === 1 ? "person" : "people"} took the free sample.`;
-  const all = samples + sold.length;
-  barList("sa-prices", [["Free sample, $0", samples], ...PRICES.map(([name, is]) => [name, sold.filter(is).length])]
+  $("sa-samples").textContent = `${num.format(samples)} ${samples === 1 ? "person" : "people"} took the free sample, and ${num.format(free)} ${free === 1 ? "person" : "people"} took the whole book for $0.`;
+  const all = samples + orders.length;
+  barList("sa-prices", [["Only the free sample", samples], ["$0, with a note", free], ...PRICES.map(([name, is]) => [name, sold.filter(is).length])]
     .filter(([name, n]) => n || name !== "Old fixed price").map(([name, n]) => [name, n, all ? `${num.format(n)}, ${Math.round((n / all) * 100)}%` : "0"]));
   $("sa-average").textContent = [
     sold.length ? `Average price paid: ${money(Math.round(sum(sold, chosen) / sold.length))}.` : "No sales in this period.",
@@ -306,7 +318,7 @@ const edit = (t) => {
   $("em-subject").value = t.subject;
   $("em-body").value = t.body;
   $("em-auto").checked = t.auto;
-  $("em-auto-text").textContent = t.delay_days ? `Send automatically, ${t.delay_days} days after each sale from now on` : "Send automatically after each sale";
+  $("em-auto-text").textContent = t.audience === "free" ? "Send automatically after each free copy" : t.delay_days ? `Send automatically, ${t.delay_days} days after each sale from now on` : "Send automatically after each sale";
   $("em-attached").hidden = !t.attach_pdf;
   $("em-test-send").disabled = !mail.canSend;
   $("em-status").textContent = "";
@@ -333,7 +345,7 @@ const drawLog = () => {
       show($("mail-frame"), got.html);
       $("mail-view").showModal();
     }));
-    return el("tr", {}, cell(time(e.at)), to, cell(`${names.get(e.template)}${e.automatic ? "" : ", sent by you"}`), state, cell(e.template === "playbook" ? (e.downloaded ? "Yes" : "Not yet") : ""), cell(open));
+    return el("tr", {}, cell(time(e.at)), to, cell(`${names.get(e.template)}${e.automatic ? "" : ", sent by you"}`), state, cell(e.template.startsWith("playbook") ? (e.downloaded ? "Yes" : "Not yet") : ""), cell(open));
   }) : [emptyRow(6, mail.log.length ? "No emails match." : "No emails yet. Every email to a buyer is listed here.")]));
 };
 

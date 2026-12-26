@@ -1,8 +1,9 @@
 // Pay what you want for the playbook, in US cents. The page, the checkout and the admin panel all read this file.
 
-export const MIN = 500;
+export const MIN = 0; // $0 costs a note instead of money
+export const MIN_PAID = 100; // the card checkout starts here
 export const MAX = 50000;
-export const CHOICES = [500, 1000, 1500];
+export const CHOICES = [0, 500, 1000, 1500];
 export const SUGGESTED = 1000;
 
 export const dollars = (cents) => `$${cents % 100 ? (cents / 100).toFixed(2) : cents / 100}`;
