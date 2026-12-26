@@ -108,7 +108,7 @@ before(async () => {
   await new Promise((r) => posthog.listen(0, "127.0.0.1", r));
   server = spawn(process.execPath, ["server/index.mjs"], {
     env: {
-      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", POSTHOG_API_KEY: "ph-key", POSTHOG_API_HOST: `http://127.0.0.1:${posthog.address().port}`, NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
+      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", STUDENT_NAMES: "Test Student, تجربة", POSTHOG_API_KEY: "ph-key", POSTHOG_API_HOST: `http://127.0.0.1:${posthog.address().port}`, NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
       SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_OLD_API_KEY: "old-key", WHOP_OLD_ACCOUNT_ID: "biz_old", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
@@ -121,7 +121,7 @@ after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); posthog.clos
 
 test("pages load and private files don't", async () => {
   for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
-  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/partials/footer.html", "/%00", "/%zz"]) {
+  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/%73tudent/index.html", "/partials/footer.html", "/%00", "/%zz"]) {
     const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: p }, done));
     assert.equal(res.statusCode, 404, p);
     res.resume();
@@ -171,6 +171,29 @@ test("page tags are read safely", () => {
 test("newsletter text can't add its own HTML", () => {
   const html = toHtml('Hi <script>x</script> **bold** [a](https://e.com/"onx) [b](javascript:1)\n\n- one\n- two');
   assert.ok(!html.includes("<script>") && html.includes("<strong>bold</strong>") && html.includes("<li") && !html.includes('href="javascript'));
+});
+
+test("the lessons ask for a name and remember it", async () => {
+  const closed = await call("/student/");
+  assert.equal(closed.status, 200);
+  assert.equal(closed.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.match(await closed.text(), /id="login"/);
+  for (const p of ["/student/index.html", "/student/app.js", "/student//index.html"]) assert.match(await (await call(p)).text(), /id="login"/, p);
+  assert.match((await call("/student/student.css")).headers.get("content-type"), /css/);
+  assert.equal((await call("/api/student/session", "POST", { name: "someone else" })).status, 401);
+  assert.equal((await call("/api/student/session", "POST", { name: ["Test Student"] })).status, 401);
+  assert.equal((await call("/api/student/session", "POST", { name: "Test Student" }, { "sec-fetch-site": "cross-site" })).status, 403);
+  for (const name of ["  test   STUDENT ", "تجربة"]) {
+    const res = await call("/api/student/session", "POST", { name });
+    assert.equal(res.status, 200);
+    const cookie = res.headers.get("set-cookie");
+    assert.match(cookie, /Path=\/student; Max-Age=34560000; SameSite=Lax/);
+    const open = await call("/student/", "GET", null, { cookie: cookie.split(";")[0] });
+    assert.match(open.headers.get("set-cookie"), /Max-Age=34560000/, "every visit starts the 400 days again");
+    assert.match(await open.text(), /app\.js/);
+  }
+  assert.match(await (await call("/student/", "GET", null, { cookie: "student=nobody" })).text(), /id="login"/);
+  assert.match(await (await call("/student/", "GET", null, { cookie: "student=%zz" })).text(), /id="login"/);
 });
 
 test("admin needs a password and locks out guessing", async () => {

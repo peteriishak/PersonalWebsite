@@ -326,7 +326,7 @@ const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student"].flatMap(walk)];
 
 {
   let home = read("index.html");

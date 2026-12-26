@@ -19,6 +19,7 @@ Its only dependency is `pg`.
 | Blog | `blog/index.html`, `blog/<slug>/` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
 | Picks | `picks/index.html` | Software, hardware and books, with filters and search. `picks/<slug>/` are generated share pages |
 | Me | `me/index.html` | Every link in one place, for social bios |
+| Student | `student/index.html` | Interactive maths lessons in Arabic, opened with a student's name. Not linked from the site or listed in search |
 | Admin | `admin/index.html` | Private: overview, analytics, sales, buyer emails, reviews, subscribers and newsletter issues |
 
 ## Project structure
@@ -30,6 +31,7 @@ Its only dependency is `pg`.
 ├── styles.css, site.css            Styles
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
+├── student/                        The maths lessons
 ├── partials/                       Header, footer, newsletter box, and each tool's form
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
 ├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
@@ -37,7 +39,7 @@ Its only dependency is `pg`.
 ├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
 ├── assets/tools/                   One script per tool, plus shared styles and helpers
 ├── assets/vendor/                  pdf-lib, pdf.js and qrcode-generator, with their licenses
-├── test/                           Server tests
+├── test/                           Server tests, and tests that work out every maths answer again
 └── Dockerfile
 ```
 
@@ -60,6 +62,7 @@ Without a database everything works except newsletter sign-ups, the subscriber p
 | `DATABASE_URL` | Postgres for the newsletter and the reviews |
 | `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
 | `ADMIN_PASSWORD` | Password for `/admin/` |
+| `STUDENT_NAMES` | Names that open `/student/`, separated by commas. Without it nobody can sign in |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and prompts that buyers get |
 | `WHOP_OLD_API_KEY`, `WHOP_OLD_ACCOUNT_ID` | Optional. The account that sold the book until December 2026, only read so that refunds of old sales show up |
 | `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `LarkLabs <support@example.com>` |
@@ -100,6 +103,17 @@ appears when there is at least one.
 
 `/admin/#sales` shows visitors, presses on Get the Playbook, checkouts opened, sales, free samples, the average price, what
 people chose and the revenue per visitor. Reviews sent from `/playbook/review/` are read in `/admin/` and are not shown on the site.
+
+## The maths lessons
+
+`/student/` teaches the straight line for the third preparatory year (first term): slope, parallel and perpendicular lines, intercepts,
+and the equation of a line. The student types a name from `STUDENT_NAMES` and stays signed in for 400 days, counted again
+from every visit. The name is a simple door, not a password, so nothing private belongs there. Progress is kept in the browser.
+
+- `unit1.js` and `unit2.js` hold the lessons, `questions.js` makes the exercises with new numbers each time, and `math.js` does the
+  arithmetic in exact fractions. `graph.js` and `ui.js` are the shared pieces.
+- Maths is written between dollar signs: `$y = {2|3}x + 1$` shows a real fraction and `$m_1$` a small 1.
+- After changing an exercise run `npm test`. It makes thousands of questions and works out each answer a second way.
 
 ## Link tracking
 
@@ -167,7 +181,8 @@ sets the security headers and forwards `/ingest` to PostHog.
 ## Fonts
 
 Self-hosted under the SIL Open Font License 1.1: [Geist](https://github.com/vercel/geist-font) and
-[IBM Plex Mono](https://github.com/IBM/plex).
+[IBM Plex Mono](https://github.com/IBM/plex). The maths lessons use [Readex Pro](https://github.com/ThomasJockin/readexpro) and
+[STIX Two](https://github.com/stipub/stixfonts).
 
 ## License
 
