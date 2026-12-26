@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#F1E7D8">
   <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=07b8594a">
+  <link rel="stylesheet" href="/styles.css?v=fd4143b1">
   <link rel="stylesheet" href="/site.css?v=a46cbebd">
-  <link rel="stylesheet" href="/admin/admin.css?v=b0e4d7f4">
+  <link rel="stylesheet" href="/admin/admin.css?v=b082dd8e">
 </head>
 <body class="panel-page">
   <main class="panel-login" id="login" hidden>
@@ -24,32 +24,64 @@
     </form>
   </main>
 
-  <div id="app" hidden>
-    <header class="panel-top">
-      <div class="panel-wrap">
-        <a class="panel-home" href="/">peterishak.dev</a>
-        <nav class="panel-tabs" aria-label="Admin">
-          <a href="#overview">Overview</a>
-          <a href="#analytics">Analytics</a>
-          <a href="#sales">Sales</a>
-          <a href="#emails">Emails</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#subscribers">Subscribers</a>
-          <a href="#issues">Newsletter</a>
-        </nav>
-        <button type="button" class="panel-out" id="sign-out">Sign out</button>
-      </div>
+  <div id="app" class="panel-app" hidden>
+    <header class="panel-bar">
+      <button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <b id="bar-title">Overview</b>
     </header>
+    <div class="side-shade" id="side-shade" hidden></div>
+    <aside class="side" id="side">
+      <div class="side-head">
+        <a href="#overview" class="side-home"><img src="/assets/favicon.svg?v=8" alt="" width="34" height="34"><span>peterishak.dev</span></a>
+        <button type="button" id="fold" aria-pressed="false" aria-label="Make the menu narrow" title="Make the menu narrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14M15.500 10 13.500 12l2 2"/></svg></button>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <div>
+          <a href="#overview" title="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4zM13 20h7V11h-7zM4 20h7v-4H4zM13 8h7V4h-7z"/></svg><span>Overview</span></a>
+          <a href="#analytics" title="Analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Analytics</span></a>
+        </div>
+        <div>
+          <p>Playbook</p>
+          <a href="#sales" title="Sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Sales</span><b class="side-badge" id="badge-sales" hidden></b></a>
+          <a href="#emails" title="Emails"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span>Emails</span><b class="side-badge" id="badge-emails" hidden></b></a>
+          <a href="#reviews" title="Reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.5 5 5.5.8-4 3.9.9 5.5L12 16.6l-4.900 2.600.9-5.500-4-3.900 5.500-.8z"/></svg><span>Reviews</span><b class="side-badge" id="badge-reviews" hidden></b></a>
+        </div>
+        <div>
+          <p>Newsletter</p>
+          <a href="#subscribers" title="Subscribers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M16 4.500a3.500 3.500 0 0 1 0 6.500M17.500 14.800c2.100.7 3.500 2.600 3.500 5.200"/></svg><span>Subscribers</span></a>
+          <a href="#issues" title="Issues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Issues</span></a>
+        </div>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener" title="Open the site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Open the site</span></a>
+        <button type="button" id="sign-out" title="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>Sign out</span></button>
+      </div>
+    </aside>
 
-    <main class="panel-wrap">
+    <main class="panel-main">
       <!-- Overview -->
       <section id="view-overview" hidden>
-        <div class="panel-head"><h1>Overview</h1></div>
+        <div class="panel-head"><div><h1>Overview</h1><p class="panel-sub">The last 30 days, next to the 30 days before</p></div></div>
         <p class="panel-error" id="ov-error" role="alert"></p>
         <div class="panel-tiles" id="ov-tiles"></div>
-        <div class="panel-grid">
-          <section class="panel-card"><h2>To do</h2><ul class="panel-todo" id="ov-todo"></ul></section>
-          <section class="panel-card"><h2>Latest activity</h2><ul class="panel-feed" id="ov-activity"></ul></section>
+        <div class="grid-12">
+          <section class="panel-card span-8">
+            <div class="panel-card-head"><h2>Visitors per day</h2><p class="panel-key"><span><i></i>Last 30 days</span><span class="was"><i></i>The 30 days before</span></p></div>
+            <div class="panel-chart" id="ov-chart"></div>
+            <details><summary>Show as a table</summary><div class="panel-scroll panel-tall" id="ov-table"></div></details>
+          </section>
+          <section class="panel-card panel-dark span-4">
+            <h2>Right now</h2>
+            <p class="now"><b id="now-count">…</b><span id="now-label"></span></p>
+            <div class="now-bars" id="now-bars"></div>
+            <p class="now-axis"><span>30 minutes ago</span><span>Now</span></p>
+            <ul class="now-list" id="now-list"></ul>
+          </section>
+          <section class="panel-card span-4"><div class="panel-card-head"><h2>From visit to sale</h2><a href="#sales">Sales</a></div><div id="ov-funnel"></div></section>
+          <section class="panel-card span-4"><div class="panel-card-head"><h2>Top pages</h2><a href="#analytics/pages">All pages</a></div><ol class="panel-list" id="ov-pages"></ol></section>
+          <section class="panel-card span-4"><div class="panel-card-head"><h2>Where people came from</h2><a href="#analytics/sources">All sources</a></div><ol class="panel-list" id="ov-sources"></ol></section>
+          <section class="panel-card span-5 is-short"><h2>To do</h2><ul class="panel-todo" id="ov-todo"></ul></section>
+          <section class="panel-card span-7"><h2>Latest activity</h2><ul class="panel-feed" id="ov-activity"></ul></section>
         </div>
       </section>
 
@@ -77,7 +109,7 @@
         </section>
         <div class="panel-grid">
           <section class="panel-card"><h2>What people choose to pay</h2><p class="panel-sub">Buyers, plus everyone who took the free sample. The sample goes back 90 days at most.</p><ol class="panel-list" id="sa-prices"></ol><p class="panel-note" id="sa-average"></p></section>
-          <section class="panel-card"><h2>From visit to sale</h2><p class="panel-sub">People on the playbook page. Goes back 90 days at most.</p><ol class="panel-list" id="sa-funnel"></ol></section>
+          <section class="panel-card"><h2>From visit to sale</h2><p class="panel-sub">People on the playbook page. Goes back 90 days at most.</p><div id="sa-funnel"></div><p class="panel-note" id="sa-samples"></p></section>
           <section class="panel-card"><h2>Where checkout visitors came from</h2><p class="panel-sub">People who opened the checkout</p><ol class="panel-list" id="sa-sources"></ol></section>
         </div>
         <section class="panel-card">
@@ -146,62 +178,63 @@
       <!-- Analytics -->
       <section id="view-analytics" hidden>
         <div class="panel-head">
-          <h1>Analytics</h1>
+          <div><h1>Analytics</h1><p class="now-pill" id="an-now" hidden></p></div>
           <div class="panel-filters">
             <div class="panel-seg" role="group" aria-label="Date range">
               <button type="button" data-days="1">Today</button>
               <button type="button" data-days="7">7 days</button>
               <button type="button" data-days="30">30 days</button>
               <button type="button" data-days="90">90 days</button>
+              <button type="button" data-days="365">12 months</button>
             </div>
             <label><span class="visually-hidden">Page</span><select id="f-page"></select></label>
             <button type="button" class="panel-btn" id="refresh">Refresh</button>
+            <button type="button" class="panel-btn" id="an-csv">Download CSV</button>
           </div>
         </div>
         <p class="panel-error" id="an-error" role="alert"></p>
         <div class="panel-chips" id="filters" role="group" aria-label="Filters" hidden></div>
-        <div id="report">
-          <div class="panel-tiles" id="tiles" role="group" aria-label="Choose what the chart shows"></div>
+        <div id="report" class="is-empty">
+          <div class="panel-tiles panel-tiles-spark" id="tiles" role="group" aria-label="Choose what the chart shows"></div>
           <section class="panel-card">
             <div class="panel-card-head"><h2 id="chart-title"></h2><p class="panel-key" id="chart-key"></p></div>
             <div class="panel-chart" id="chart"></div>
-            <details><summary>Show as a table</summary><div class="panel-scroll" id="chart-table"></div></details>
+            <details><summary>Show as a table</summary><div class="panel-scroll panel-tall" id="chart-table"></div></details>
           </section>
-          <div class="panel-grid">
-            <section class="panel-card"><h2>Pages</h2><p class="panel-sub">Visitors. Click any row on this page to filter by it.</p><ol class="panel-list" id="l-pages"></ol></section>
-            <section class="panel-card"><h2>Where visitors came from</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-source"></ol></section>
+          <nav class="panel-parts" aria-label="Parts of the report">
+            <a href="#analytics">Summary</a><a href="#analytics/pages">Pages</a><a href="#analytics/sources">Sources</a><a href="#analytics/audience">Audience</a><a href="#analytics/clicks">Clicks</a>
+          </nav>
+          <div class="grid-12" id="part-summary">
+            <section class="panel-card span-5"><div class="panel-card-head"><div><h2>What stands out</h2></div></div><ul class="insights" id="insights"></ul></section>
+            <section class="panel-card span-7"><div class="panel-card-head"><div><h2>When people visit</h2><p class="panel-sub">Visitors by weekday and hour</p></div></div><div class="panel-scroll" id="heat"></div></section>
+            <section class="panel-card span-6"><div class="panel-card-head"><div><h2>Top pages</h2><p class="panel-sub">Click a row to filter the whole report by it</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-top-pages"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-6"><div class="panel-card-head"><div><h2>Where people came from</h2><p class="panel-sub">The site or app they arrived from</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-top-sources"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>From visitor to checkout</h2><p class="panel-sub">Sales are on the Sales page</p></div></div><div id="an-funnel"></div></section>
           </div>
-          <section class="panel-card">
-            <h2>Countries</h2>
-            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Country</th><th class="num">Visitors</th><th class="num">Share</th><th class="num">Change</th><th class="num">Page views</th><th class="num">Clicks</th><th class="num">Visitors who clicked</th></tr></thead><tbody id="countries"></tbody></table></div>
-            <button type="button" class="panel-btn panel-more" id="countries-more" hidden></button>
-          </section>
-          <div class="panel-grid">
-            <section class="panel-card"><h2>Cities</h2><p class="panel-sub">Visitors, estimated from their connection</p><ol class="panel-list" id="l-city"></ol></section>
-            <section class="panel-card"><h2>Campaigns</h2><p class="panel-sub">Visitors from links with a utm_campaign name</p><ol class="panel-list" id="l-campaign"></ol></section>
-            <section class="panel-card"><h2>Devices</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-device"></ol></section>
-            <section class="panel-card"><h2>Browsers</h2><p class="panel-sub">Visitors</p><ol class="panel-list" id="l-browser"></ol></section>
+          <div class="grid-12" id="part-pages" hidden>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>Every page</h2></div></div><div class="panel-scroll"><table class="panel-table" id="t-pages"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-4"><div class="panel-card-head"><div><h2>Speed</h2><p class="panel-sub">What three out of four visitors get, or better</p></div></div><div id="vitals"></div></section>
+            <section class="panel-card span-8"><div class="panel-card-head"><div><h2>Problems on the site</h2><p class="panel-sub">Errors in the browsers of visitors</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-errors"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
           </div>
-          <section class="panel-card">
-            <div class="panel-card-head">
-              <h2>Clicked links</h2>
-              <label><span class="visually-hidden">Type of click</span>
-                <select id="f-kind">
-                  <option value="">All clicks</option>
-                  <option value="outbound">Leaving the site</option>
-                  <option value="internal">Inside the site</option>
-                  <option value="share">Shares</option>
-                  <option value="email">Email</option>
-                </select>
-              </label>
-            </div>
-            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>Link</th><th class="num">Clicks</th><th class="num">People</th><th>Last click</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody id="links"></tbody></table></div>
-            <button type="button" class="panel-btn panel-more" id="links-more" hidden></button>
-          </section>
-          <section class="panel-card">
-            <h2>Latest clicks</h2>
-            <div class="panel-scroll"><table class="panel-table"><thead><tr><th>When</th><th>Link</th><th>Page</th><th>Spot</th><th>Came from</th><th>Country</th><th>Device</th></tr></thead><tbody id="recent"></tbody></table></div>
-          </section>
+          <div class="grid-12" id="part-sources" hidden>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>Where people came from</h2></div></div><div class="panel-scroll"><table class="panel-table" id="t-sources"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>Campaigns</h2><p class="panel-sub">Links you shared with a utm_campaign name</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-campaigns"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+          </div>
+          <div class="grid-12" id="part-audience" hidden>
+            <section class="panel-card span-7"><div class="panel-card-head"><div><h2>Map</h2><p class="panel-sub">Click a country to filter by it</p></div></div><div class="map" id="map"></div></section>
+            <section class="panel-card span-5"><div class="panel-card-head"><div><h2>Countries</h2></div></div><div class="panel-scroll"><table class="panel-table" id="t-countries"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-4"><div class="panel-card-head"><div><h2>Devices</h2></div></div><div class="share" id="share-device"></div></section>
+            <section class="panel-card span-4"><div class="panel-card-head"><div><h2>Browsers</h2></div></div><div class="share" id="share-browser"></div></section>
+            <section class="panel-card span-4"><div class="panel-card-head"><div><h2>Systems</h2></div></div><div class="share" id="share-os"></div></section>
+            <section class="panel-card span-7"><div class="panel-card-head"><div><h2>New visitors and people who came back</h2></div><p class="panel-key" id="k-returning"></p></div><div class="panel-chart" id="returning"></div><p class="panel-sub" id="returning-note"></p></section>
+            <section class="panel-card span-5"><div class="panel-card-head"><div><h2>How long visits last</h2></div></div><ol class="panel-list" id="l-length"></ol></section>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>Cities</h2><p class="panel-sub">Estimated from the connection</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-cities"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+          </div>
+          <div class="grid-12" id="part-clicks" hidden>
+            <section class="panel-card span-12"><div class="panel-card-head"><div><h2>Clicked links</h2></div><label><span class="visually-hidden">Type of click</span><select id="f-kind"><option value="">All clicks</option><option value="outbound">Leaving the site</option><option value="internal">Inside the site</option><option value="share">Shares</option><option value="email">Email</option></select></label></div><div class="panel-scroll"><table class="panel-table" id="t-links"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-4"><div class="panel-card-head"><div><h2>Best spots</h2><p class="panel-sub">Where on the page people click</p></div></div><div class="panel-scroll"><table class="panel-table" id="t-spots"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+            <section class="panel-card span-8"><div class="panel-card-head"><div><h2>Latest clicks</h2></div></div><div class="panel-scroll"><table class="panel-table" id="t-recent"></table></div><button type="button" class="panel-btn panel-more" hidden></button></section>
+          </div>
           <p class="panel-note" id="note"></p>
         </div>
       </section>
@@ -276,6 +309,6 @@
   </dialog>
   <div class="panel-tip" id="tip" hidden></div>
   <span class="visually-hidden" id="live" role="status" aria-live="polite"></span>
-  <script type="module" src="/admin/admin.js?v=04c5ad91"></script>
+  <script type="module" src="/admin/admin.js?v=990453f6"></script>
 </body>
 </html>

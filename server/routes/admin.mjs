@@ -1,7 +1,7 @@
 // The private side of /admin/: sign-in, analytics, subscribers, newsletter issues and reviews.
 // Sales, buyer emails and the overview are in admin-shop.mjs.
 
-import { report } from "../analytics-report.mjs";
+import { live, report } from "../analytics-report.mjs";
 import {
   checkPassword, clearFailures, endedSessionCookie, isLockedOut, isSignedIn, newSessionCookie, noteFailure,
   passwordIsSet,
@@ -155,6 +155,7 @@ export default async function handler(req, res, route) {
   if (route === "session") return session(req, res);
   if (!isSignedIn(req)) return json(res, 401, { error: "Sign in first." });
   if (route === "analytics" && req.method === "GET") return report(req, res);
+  if (route === "live" && req.method === "GET") return live(req, res);
   if (route === "subscribers.csv" && req.method === "GET") {
     return csv(res, "subscribers", ["email", "status", "source", "created_at", "unsubscribed_at"], await query(SUBSCRIBERS));
   }

@@ -1,232 +1,13 @@
-// Sign-in, tabs, and the Analytics, Subscribers, Reviews and Newsletter tabs. The rest is in shop.js.
+// Sign-in, the menu, and the Subscribers, Reviews and Newsletter tabs. Analytics is in analytics.js,
+// and the overview, sales and buyer emails are in shop.js.
 
-import {
-  $, api, barChart, barList, cell, compare, country, countPeople, date, el, emptyRow, groupBy, guard, num, pill, shift,
-  shortDay, sureButton, title, traffic, tz,
-} from "./core.js";
-import { emailUnsaved, loadEmails, loadOverview, loadSales, redrawSales } from "./shop.js";
+import { $, api, date, el, guard, num, sureButton, title } from "./core.js";
+import { openAnalytics, redrawAnalytics } from "./analytics.js";
+import { emailUnsaved, loadEmails, loadLive, loadOverview, loadSales, redrawOverview, redrawSales } from "./shop.js";
 
-/* ------------------------------------------------------------- analytics */
-
-let data = null;
-let days = 30;
-let metric = "visitors";
-let allLinks = false;
-let request = 0;
-
-/** Links inside the site are recorded by address: "/blog/my-post/" reads better as "Blog, my post". */
-const linkName = (name) => {
-  if (!/^\/[^/]/.test(name)) return name === "/" ? "Home page" : name;
-  const [first, ...rest] = name.replace(/[?#].*$/, "").split("/").filter(Boolean);
-  return [title(first), ...rest.map((r) => r.replace(/-/g, " "))].join(", ");
-};
-const when = (at) => { const [day, time] = at.split(" "); return `${day === data.today ? "Today" : shortDay(day)}, ${time}`; };
-
-const rate = (views, clicks) => {
-  const visitors = new Set(views.map((v) => v.person));
-  const both = [...new Set(clicks.map((c) => c.person))].filter((p) => visitors.has(p)).length;
-  return visitors.size ? (both / visitors.size) * 100 : 0;
-};
-const METRICS = {
-  visitors: { name: "Visitors", of: (v) => countPeople(v), show: (n) => num.format(n) },
-  views: { name: "Page views", of: (v) => v.reduce((a, r) => a + r.count, 0), show: (n) => num.format(n) },
-  clicks: { name: "Clicks", of: (_, c) => c.length, show: (n) => num.format(n) },
-  rate: { name: "Visitors who clicked", of: rate, show: (n) => `${Math.round(n)}%` },
-};
-
-// Clicking a row anywhere filters the whole report by it
-const FILTERS = {
-  page: { name: "Page", show: title }, source: { name: "Came from", show: (k) => k }, country: { name: "Country", show: country },
-  city: { name: "City", show: (k) => k || "Unknown" }, device: { name: "Device", show: (k) => k || "Unknown" },
-  browser: { name: "Browser", show: (k) => k || "Unknown" }, campaign: { name: "Campaign", show: (k) => k },
-};
-const filters = {};
-const pick = (key) => (value) => {
-  if (filters[key] === value) delete filters[key]; else filters[key] = value;
-  $("f-page").value = filters.page || "";
-  draw();
-};
-const drawFilters = () => {
-  const on = Object.entries(filters);
-  $("filters").hidden = !on.length;
-  $("filters").replaceChildren(...on.map(([key, value]) => {
-    const b = el("button", { type: "button", textContent: `${FILTERS[key].name}: ${FILTERS[key].show(value)} ×` });
-    b.setAttribute("aria-label", `Remove the filter ${FILTERS[key].name}: ${FILTERS[key].show(value)}`);
-    b.addEventListener("click", () => pick(key)(value));
-    return b;
-  }), ...(on.length > 1 ? [el("button", { type: "button", className: "clear", textContent: "Clear all", onclick: () => { for (const k of Object.keys(filters)) delete filters[k]; $("f-page").value = ""; draw(); } })] : []));
-};
-
-const split = () => {
-  const start = shift(data.today, 1 - days);
-  const match = (r, keys) => keys.every((k) => !(k in filters) || (r[k] || "") === filters[k]);
-  const views = data.views.filter((r) => match(r, Object.keys(FILTERS)));
-  // A click doesn't record these three, so they come from the same person's page views
-  const extra = ["city", "browser", "campaign"].filter((k) => k in filters);
-  const people = new Set(data.views.filter((r) => match(r, extra)).map((r) => r.person));
-  const clicks = data.clicks.filter((r) => match(r, ["page", "source", "country", "device"]) && (!extra.length || people.has(r.person)));
-  const now = (d) => d >= start && d <= data.today;
-  const was = (d) => d < start && d >= shift(start, -days);
-  return {
-    views: views.filter((v) => now(v.day)), clicks: clicks.filter((c) => now(c.at.slice(0, 10))),
-    oldViews: views.filter((v) => was(v.day)), oldClicks: clicks.filter((c) => was(c.at.slice(0, 10))),
-  };
-};
-const before = () => (days === 1 ? "yesterday" : `the ${days} days before`);
-
-const drawTiles = (s) => {
-  $("tiles").replaceChildren(...Object.entries(METRICS).map(([key, m]) => {
-    const now = m.of(s.views, s.clicks);
-    const old = m.of(s.oldViews, s.oldClicks);
-    let note;
-    if (key === "rate" && old) {
-      const d = Math.round(now) - Math.round(old);
-      note = el("small", { textContent: d ? `${d > 0 ? "Up" : "Down"} ${Math.abs(d)} ${Math.abs(d) === 1 ? "point" : "points"}` : "No change", className: d > 0 ? "up" : d < 0 ? "down" : "" });
-    } else note = compare(now, old, m.show, days === 1 ? "yesterday" : "yet");
-    const tile = el("button", { type: "button", className: "panel-tile" }, el("span", { textContent: m.name }), el("b", { textContent: m.show(now) }), note);
-    tile.setAttribute("aria-pressed", String(metric === key));
-    tile.addEventListener("click", () => { metric = key; draw(); $("tiles").querySelector('[aria-pressed="true"]').focus(); });
-    return tile;
-  }));
-};
-
-const drawChart = (s) => {
-  const m = METRICS[metric];
-  const hourly = days === 1 && metric === "clicks";
-  $("chart-title").textContent = `${m.name} per ${hourly ? "hour" : "day"}`;
-  const key = [el("span", {}, el("i"), days === 1 ? "Today" : `Last ${days} days`)];
-  if (!(days === 1 && !hourly)) key.push(el("span", { className: "was" }, el("i"), before()[0].toUpperCase() + before().slice(1)));
-  $("chart-key").replaceChildren(...key);
-  $("chart").replaceChildren();
-  $("chart-table").replaceChildren();
-  if (days === 1 && !hourly) {
-    $("chart-key").replaceChildren();
-    $("chart").append(el("p", { className: "none", textContent: "One day is a single number, shown above. Choose Clicks to see today by the hour, or a longer range for a chart." }));
-    return;
-  }
-
-  const byDay = (rows, get) => groupBy(rows, get);
-  let list;
-  if (hourly) {
-    const hour = (rows) => byDay(rows, (c) => c.at.slice(11, 13));
-    const [a, b] = [hour(s.clicks), hour(s.oldClicks)];
-    list = Array.from({ length: 24 }, (_, h) => { const k = String(h).padStart(2, "0"); return { label: `${k}:00`, oldLabel: `${k}:00 yesterday`, now: (a.get(k) || []).length, old: (b.get(k) || []).length }; });
-  } else {
-    const [v, c, ov, oc] = [byDay(s.views, (r) => r.day), byDay(s.clicks, (r) => r.at.slice(0, 10)), byDay(s.oldViews, (r) => r.day), byDay(s.oldClicks, (r) => r.at.slice(0, 10))];
-    list = Array.from({ length: days }, (_, i) => {
-      const day = shift(data.today, i - days + 1);
-      const old = shift(day, -days);
-      return { label: shortDay(day), oldLabel: shortDay(old), now: m.of(v.get(day) || [], c.get(day) || []), old: m.of(ov.get(old) || [], oc.get(old) || []) };
-    });
-  }
-
-  barChart($("chart"), $("chart-table"), list, { name: m.name, unit: hourly ? "Hour" : "Day", show: m.show, top: metric === "rate" ? 100 : 0 });
-};
-
-const drawList = (id, rows, key) => {
-  const groups = [...groupBy(rows, (r) => r[key] || "")].map(([k, list]) => [FILTERS[key].show(k), countPeople(list), undefined, k]).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  barList(id, groups, { empty: key === "campaign" ? "No links with a campaign name were used." : "No visitors in this period.", onPick: pick(key), picked: filters[key] });
-};
-
-let allCountries = false;
-const drawCountries = (s) => {
-  const [views, old, clicks] = [groupBy(s.views, (v) => v.country || ""), groupBy(s.oldViews, (v) => v.country || ""), groupBy(s.clicks, (c) => c.country || "")];
-  const all = countPeople(s.views) || 1;
-  const rows = [...views].map(([k, list]) => ({ k, people: countPeople(list), old: countPeople(old.get(k) || []), views: list.reduce((a, r) => a + r.count, 0), clicks: clicks.get(k) || [], rate: rate(list, clicks.get(k) || []) }))
-    .sort((a, b) => b.people - a.people || b.views - a.views);
-  $("countries").replaceChildren(...(rows.length ? rows.slice(0, allCountries ? 300 : 10).map((r) => {
-    const b = el("button", { type: "button", textContent: country(r.k) });
-    b.setAttribute("aria-pressed", String(filters.country === r.k));
-    b.addEventListener("click", () => pick("country")(r.k));
-    const change = r.people - r.old;
-    return el("tr", {}, cell(b), cell(num.format(r.people), "num"), cell(`${Math.round((r.people / all) * 100)}%`, "num"), cell(change ? `${change > 0 ? "+" : "-"}${num.format(Math.abs(change))}` : "Same", `num ${change > 0 ? "up" : change < 0 ? "down" : ""}`),
-      cell(num.format(r.views), "num"), cell(num.format(r.clicks.length), "num"), cell(`${Math.round(r.rate)}%`, "num"));
-  }) : [emptyRow(7, "No visitors in this period.")]));
-  $("countries-more").hidden = rows.length <= 10;
-  $("countries-more").textContent = allCountries ? "Show fewer" : `Show all ${rows.length} countries`;
-};
-
-const drawLinks = (s) => {
-  const kind = $("f-kind").value;
-  const clicks = s.clicks.filter((c) => !kind || c.kind === kind);
-  const tracked = new Set(data.links.map((l) => l.link));
-  const rows = [...groupBy(clicks, (c) => c.link)].map(([link, list]) => ({ link, name: linkName(list[0].name), destination: list[0].destination, list })).sort((a, b) => b.list.length - a.list.length);
-  if (!Object.keys(filters).length && (!kind || kind === "outbound")) {
-    const seen = new Set(rows.map((r) => r.link));
-    for (const l of data.links) if (!seen.has(l.link)) rows.push({ ...l, list: [] });
-  }
-  const shown = allLinks ? rows : rows.slice(0, 10);
-  $("links").replaceChildren(...(shown.length ? shown.map((r) => {
-    const n = r.list.length;
-    const name = el("td", {}, r.name);
-    if (r.destination && r.destination !== r.name) name.append(el("small", { textContent: r.destination }));
-    const action = el("td");
-    if (tracked.has(r.link)) {
-      const b = el("button", { type: "button", textContent: "Copy tracked link" });
-      b.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(`${location.origin}/go/${r.link}`); b.textContent = "Copied"; } catch (_) { b.textContent = "Couldn't copy"; }
-        $("live").textContent = b.textContent;
-        setTimeout(() => { b.textContent = "Copy tracked link"; }, 1600);
-      });
-      action.append(b);
-    }
-    return el("tr", {}, name, el("td", { className: "num", textContent: num.format(n) }), el("td", { className: "num", textContent: num.format(countPeople(r.list)) }), el("td", { textContent: n ? when(r.list[0].at) : "No clicks yet" }), action);
-  }) : [el("tr", {}, el("td", { className: "none", colSpan: 5, textContent: "No clicks in this period." }))]));
-  $("links-more").hidden = rows.length <= 10;
-  $("links-more").textContent = allLinks ? "Show fewer" : `Show all ${rows.length} links`;
-  $("recent").replaceChildren(...(clicks.length
-    ? clicks.slice(0, 20).map((c) => el("tr", {}, ...[when(c.at), linkName(c.name), title(c.page), title(c.placement), c.source, country(c.country), c.device || "Unknown"].map((t) => el("td", { textContent: t }))))
-    : [el("tr", {}, el("td", { className: "none", colSpan: 7, textContent: "No clicks in this period." }))]));
-};
-
-const draw = () => {
-  if (!data) return;
-  $("tip").hidden = true;
-  const s = split();
-  drawTiles(s);
-  drawChart(s);
-  drawFilters();
-  drawList("l-pages", s.views, "page");
-  drawList("l-source", s.views, "source");
-  drawList("l-campaign", s.views.filter((v) => v.campaign), "campaign");
-  drawCountries(s);
-  drawList("l-city", s.views.filter((v) => v.city), "city");
-  drawList("l-device", s.views, "device");
-  drawList("l-browser", s.views, "browser");
-  drawLinks(s);
-  $("note").textContent = `Times are in ${tz.replace(/_/g, " ")}. New visits can take a minute or two to show up. Bots are not counted.${days === 1 ? " Yesterday is a full day, so today looks low until the evening." : ""}${data.truncated ? " There is more activity than this page can load, so the oldest part is missing." : ""}`;
-};
-
-const loadAnalytics = async (fresh) => {
-  const mine = (request += 1);
-  document.querySelectorAll("[data-days]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.days) === days)));
-  $("an-error").textContent = "";
-  $("report").classList.add("is-loading");
-  try {
-    const got = await traffic(days, fresh);
-    if (mine !== request) return;
-    data = got;
-    const select = $("f-page");
-    const pages = [...new Set([...data.views, ...data.clicks].map((r) => r.page))].sort();
-    select.replaceChildren(el("option", { value: "", textContent: "All pages" }), ...pages.map((p) => el("option", { value: p, textContent: title(p) })));
-    if (filters.page && !pages.includes(filters.page)) delete filters.page;
-    select.value = filters.page || "";
-    draw();
-  } catch (err) {
-    if (mine === request && !err.signedOut) $("an-error").textContent = err.message;
-  } finally {
-    if (mine === request) $("report").classList.remove("is-loading");
-  }
-};
-document.querySelectorAll("[data-days]").forEach((b) => b.addEventListener("click", () => { days = Number(b.dataset.days); loadAnalytics(); }));
-$("f-page").addEventListener("change", () => { if ($("f-page").value) filters.page = $("f-page").value; else delete filters.page; draw(); });
-$("f-kind").addEventListener("change", draw);
-$("refresh").addEventListener("click", () => loadAnalytics(true));
-$("countries-more").addEventListener("click", () => { allCountries = !allCountries; draw(); });
-$("links-more").addEventListener("click", () => { allLinks = !allLinks; draw(); });
 let resizing;
-addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => { if (!$("view-analytics").hidden) draw(); if (!$("view-sales").hidden) redrawSales(); }, 150); });
-addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: true });
+const redraw = () => { clearTimeout(resizing); resizing = setTimeout(() => { if (!$("view-analytics").hidden) redrawAnalytics(); if (!$("view-sales").hidden) redrawSales(); if (!$("view-overview").hidden) redrawOverview(); }, 150); };
+addEventListener("resize", redraw);
 
 /* ----------------------------------------------------------- subscribers */
 
@@ -353,25 +134,63 @@ $("is-yes").addEventListener("click", guard("is-error", async () => {
 }));
 addEventListener("beforeunload", (e) => { if ((!$("editor").hidden && text() !== saved) || emailUnsaved()) e.preventDefault(); });
 
-/* ------------------------------------------------------ sign-in and tabs */
+/* ---------------------------------------------------------------- the menu */
 
-const VIEWS = { overview: loadOverview, analytics: () => loadAnalytics(), sales: loadSales, emails: loadEmails, subscribers: loadPeople, issues: loadIssues, reviews: loadReviews };
-const route = () => {
-  const view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
-  for (const v of Object.keys(VIEWS)) $(`view-${v}`).hidden = v !== view;
-  document.querySelectorAll(".panel-tabs a").forEach((a) => (a.hash === `#${view}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  document.querySelector(".panel-tabs [aria-current]").scrollIntoView({ block: "nearest", inline: "center" });
-  VIEWS[view]();
+const app = $("app");
+const store = { get: () => { try { return localStorage.getItem("admin-menu"); } catch (_) { return null; } }, set: (v) => { try { localStorage.setItem("admin-menu", v); } catch (_) { /* private window */ } } };
+const fold = (narrow) => {
+  app.classList.toggle("is-narrow", narrow);
+  const words = narrow ? "Make the menu wide" : "Make the menu narrow";
+  $("fold").setAttribute("aria-pressed", String(narrow));
+  $("fold").setAttribute("aria-label", words);
+  $("fold").title = words;
 };
-// New sales and emails show up on their own while one of these tabs is open
+fold(store.get() === "narrow");
+$("fold").addEventListener("click", () => { const narrow = !app.classList.contains("is-narrow"); fold(narrow); store.set(narrow ? "narrow" : "wide"); redraw(); });
+
+const small = matchMedia("(max-width: 900px)");
+const menu = (open) => {
+  app.classList.toggle("is-open", open);
+  $("side-shade").hidden = !open;
+  $("menu").setAttribute("aria-expanded", String(open));
+  // Off the screen, so the keyboard must not reach it either
+  $("side").inert = small.matches && !open;
+};
+small.addEventListener("change", () => menu(false));
+$("menu").addEventListener("click", () => { menu(true); $("side").querySelector("[aria-current]").focus(); });
+$("side-shade").addEventListener("click", () => menu(false));
+addEventListener("keydown", (e) => { if (e.key === "Escape" && app.classList.contains("is-open")) { menu(false); $("menu").focus(); } });
+menu(false);
+
+/* ----------------------------------------------------- sign-in and routing */
+
+const VIEWS = { overview: loadOverview, analytics: openAnalytics, sales: loadSales, emails: loadEmails, reviews: loadReviews, subscribers: loadPeople, issues: loadIssues };
+let open = "";
+const route = () => {
+  const [name, part] = location.hash.slice(1).split("/");
+  const view = VIEWS[name] ? name : "overview";
+  for (const v of Object.keys(VIEWS)) $(`view-${v}`).hidden = v !== view;
+  document.querySelectorAll(".side-nav a").forEach((a) => {
+    if (a.hash !== `#${view}`) return a.removeAttribute("aria-current");
+    a.setAttribute("aria-current", "page");
+    $("bar-title").textContent = a.querySelector("span").textContent;
+    document.title = `${a.querySelector("span").textContent} | Admin`;
+  });
+  menu(false);
+  if (open !== view) scrollTo(0, 0);
+  open = view;
+  VIEWS[view](part);
+};
+// New sales, emails and visitors show up on their own while their tab is open
 setInterval(() => {
-  if (document.hidden || $("app").hidden) return;
+  if (document.hidden || app.hidden) return;
   if (!$("view-overview").hidden) loadOverview();
   if (!$("view-sales").hidden && !$("view-sales").querySelector("[data-sure]")) loadSales();
 }, 60000);
+setInterval(() => { if (!document.hidden && !app.hidden && !$("view-overview").hidden) loadLive(); }, 30000);
 document.addEventListener("signed-out", () => showLogin());
-function showLogin() { $("app").hidden = true; $("login").hidden = false; $("password").focus(); }
-const showApp = () => { $("login").hidden = true; $("app").hidden = false; route(); };
+function showLogin() { app.hidden = true; $("login").hidden = false; $("password").focus(); }
+const showApp = () => { $("login").hidden = true; app.hidden = false; route(); };
 
 $("login-form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -382,5 +201,5 @@ $("login-form").addEventListener("submit", (e) => {
   })();
 });
 $("sign-out").addEventListener("click", async () => { await api("session", "DELETE").catch(() => {}); location.reload(); });
-addEventListener("hashchange", () => { if (!$("app").hidden) route(); });
+addEventListener("hashchange", () => { if (!app.hidden) route(); });
 api("session").then(showApp, showLogin);

@@ -1,7 +1,8 @@
 // The Overview, Sales and Emails tabs.
 
+import { barChart, funnel, lineChart, spark, withTip } from "./charts.js";
 import {
-  $, api, barChart, barList, cell, compare, country, countPeople, date, dayOf, el, emptyRow, groupBy, guard, money, num, pill,
+  $, api, barList, cell, compare, country, countPeople, date, dayOf, el, emptyRow, groupBy, guard, money, num, pill,
   shift, shortDay, sureButton, time, title, today, traffic,
 } from "./core.js";
 
@@ -21,25 +22,49 @@ const MAIL = {
 
 const ACTIVITY = {
   sale: (a) => [`${a.who} bought the playbook`, [money(a.amount_cents), a.detail && country(a.detail)].filter(Boolean).join(", "), "#sales"],
-  download: (a) => [`${a.who} downloaded the ${a.detail === "pdf" ? "PDF" : "code"}`, "", "#sales"],
+  download: (a) => [`${a.who} downloaded the ${a.detail === "pdf" ? "PDF" : "prompts"}`, "", "#sales"],
   email: (a) => [`Email to ${a.who}`, a.detail, "#emails"],
   review: (a) => [`${a.who} left a review`, `${a.detail} of 5 stars`, "#reviews"],
   subscriber: (a) => [`${a.who} joined the newsletter`, title(a.detail), "#subscribers"],
 };
 
-export const loadOverview = guard("ov-error", async () => {
-  const [o, s] = await Promise.all([api("overview"), api("sales")]);
+const badge = (view, n) => { $(`badge-${view}`).hidden = !n; $(`badge-${view}`).textContent = n > 99 ? "99+" : n; };
+const perDay = (rows, day, of) => { const by = groupBy(rows, day); return (d) => of(by.get(d) || []); };
+
+let seen = null;
+export const redrawOverview = () => { if (seen) drawOverview(); };
+const drawOverview = () => {
+  const { o, s, d } = seen;
   const c = o.counts;
   const t = today();
+  const daysNow = Array.from({ length: 30 }, (_, i) => shift(t, i - 29));
   const month = between(s.orders, shift(t, -29), t);
   const before = between(s.orders, shift(t, -59), shift(t, -30));
-  const visitors = tile("Visitors, last 7 days", "…", "", "#analytics");
-  $("ov-tiles").replaceChildren(
-    tile("Revenue, last 30 days", money(sum(month, kept)), compare(sum(month, kept), sum(before, kept), money), "#sales"),
-    tile("Sales, all time", num.format(s.orders.length), `${money(sum(s.orders, net))} after fees`, "#sales"),
-    visitors,
+  const shape = (rows, of) => spark(daysNow.slice(0, -1).map(perDay(rows, (r) => dayOf(r.paid_at), of)));
+
+  const views = d ? d.views : [];
+  const nowViews = views.filter((v) => v.day >= daysNow[0]);
+  const oldViews = views.filter((v) => v.day < daysNow[0] && v.day >= shift(t, -59));
+  const visitorsOn = perDay(views, (v) => v.day, countPeople);
+  const tiles = [
+    d ? tile("Visitors", num.format(countPeople(nowViews)), compare(countPeople(nowViews), countPeople(oldViews), (n) => num.format(n)), "#analytics") : tile("Visitors", "–", seen.error || "Loading", "#analytics"),
+    tile("Revenue", money(sum(month, kept)), compare(sum(month, kept), sum(before, kept), money), "#sales"),
+    tile("Sales", num.format(month.length), compare(month.length, before.length, (n) => num.format(n)), "#sales"),
     tile("Subscribers", num.format(c.subscribers), c.subscribers_week ? `${num.format(c.subscribers_week)} joined this week` : "Nobody new this week", "#subscribers"),
-  );
+  ];
+  if (d) tiles[0].append(spark(daysNow.slice(0, -1).map(visitorsOn)));
+  tiles[1].append(shape(month, (r) => sum(r, kept)));
+  tiles[2].append(shape(month, (r) => r.length));
+  $("ov-tiles").replaceChildren(...tiles);
+
+  if (d) {
+    lineChart($("ov-chart"), $("ov-table"), daysNow.map((day, i) => ({ label: shortDay(day), oldLabel: shortDay(shift(day, -30)), now: visitorsOn(day), old: visitorsOn(shift(day, -30)), partial: i === 29 })), { name: "Visitors", unit: "Day", show: (n) => num.format(n), height: innerWidth > 1240 ? 400 : 280 });
+    const top = (key, name) => [...groupBy(nowViews, (v) => v[key])].map(([k, rows]) => [name(k), countPeople(rows)]).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    barList("ov-pages", top("page", title), { empty: "No visitors yet." });
+    barList("ov-sources", top("source", (k) => k), { empty: "No visitors yet." });
+    const on = (link) => countPeople(d.clicks.filter((x) => x.link === link && x.at.slice(0, 10) >= daysNow[0]));
+    funnel($("ov-funnel"), [["Looked at the playbook", countPeople(nowViews.filter((v) => v.page === "playbook"))], ["Pressed Get the Playbook", on("playbook-cta")], ["Opened the checkout", on("playbook")], ["Bought it", month.length]], "Nobody looked at the playbook in this period.");
+  } else if (seen.error) for (const id of ["ov-chart", "ov-pages", "ov-sources", "ov-funnel"]) $(id).replaceChildren(el(id === "ov-pages" || id === "ov-sources" ? "li" : "p", { className: "none", textContent: seen.error }));
 
   const todo = [];
   const add = (n, one, many, href) => { if (n) todo.push([n === 1 ? one : many.replace("#", num.format(n)), href]); };
@@ -52,25 +77,53 @@ export const loadOverview = guard("ov-error", async () => {
   $("ov-todo").replaceChildren(...(todo.length
     ? todo.map(([text, href]) => el("li", {}, el("a", { href, textContent: text })))
     : [el("li", { className: "none", textContent: "Nothing right now. You're all caught up." })]));
+  badge("sales", c.not_emailed);
+  badge("emails", c.email_problems);
+  badge("reviews", c.reviews_waiting);
 
-  $("ov-activity").replaceChildren(...(o.activity.length ? o.activity.map((a) => {
+  $("ov-activity").replaceChildren(...(o.activity.length ? o.activity.slice(0, 7).map((a) => {
     const [text, detail, href] = ACTIVITY[a.kind](a);
-    return el("li", {}, el("a", { href }, el("span", { textContent: text }), el("small", { textContent: detail })), el("time", { textContent: time(a.at) }));
+    return el("li", { className: `is-${a.kind}` }, el("a", { href }, el("span", { textContent: text }), el("small", { textContent: detail })), el("time", { textContent: time(a.at) }));
   }) : [el("li", { className: "none", textContent: "Sales, sign-ups, emails and reviews show up here." })]));
+};
 
-  try {
-    const d = await traffic(7);
-    const start = shift(d.today, -6);
-    const now = countPeople(d.views.filter((v) => v.day >= start));
-    const old = countPeople(d.views.filter((v) => v.day < start && v.day >= shift(start, -7)));
-    visitors.querySelector("b").textContent = num.format(now);
-    visitors.querySelector("small").replaceWith(compare(now, old, (n) => num.format(n)));
-  } catch (err) {
+export const loadOverview = guard("ov-error", async () => {
+  loadLive();
+  const [o, s] = await Promise.all([api("overview"), api("sales")]);
+  seen = { ...seen, o, s };
+  drawOverview();
+  try { seen = { ...seen, d: await traffic(30), error: "" }; } catch (err) {
     if (err.signedOut) throw err;
-    visitors.querySelector("b").textContent = "Not available";
-    visitors.querySelector("small").textContent = err.message;
+    seen = { ...seen, error: err.message };
   }
+  drawOverview();
 });
+
+/** Who is on the site: people in the last 5 minutes, and page views of the last half hour. */
+export const loadLive = async () => {
+  let views;
+  try { ({ views } = await api("live")); } catch (err) {
+    if (!err.signedOut) { $("now-count").textContent = "–"; $("now-label").textContent = err.message; }
+    return;
+  }
+  const here = views.filter((v) => v.ago < 300);
+  const people = countPeople(here);
+  $("now-count").textContent = num.format(people);
+  $("now-label").textContent = people === 1 ? "person in the last 5 minutes" : "people in the last 5 minutes";
+  const minutes = new Array(30).fill(0);
+  for (const v of views) minutes[29 - Math.min(29, Math.floor(v.ago / 60))] += 1;
+  const max = Math.max(1, ...minutes);
+  $("now-bars").replaceChildren(...minutes.map((n, i) => {
+    const bar = el("i");
+    bar.style.height = `${n ? Math.max(8, (n / max) * 100) : 3}%`;
+    return withTip(el("span", { className: n ? "on" : "" }, bar), i === 29 ? "This minute" : `${29 - i} min ago`, `${num.format(n)} page ${n === 1 ? "view" : "views"}`);
+  }));
+  // One line per person: the page they opened last
+  const last = new Map();
+  for (const v of views) if (!last.has(v.person)) last.set(v.person, v);
+  $("now-list").replaceChildren(...(last.size ? [...last.values()].slice(0, 4).map((v) => el("li", {}, el("span", {}, el("b", { textContent: title(v.page) }), el("small", { textContent: `${country(v.country)}, from ${v.source}` })), el("time", { textContent: v.ago < 60 ? "Now" : `${Math.floor(v.ago / 60)} min` })))
+    : [el("li", { className: "none", textContent: "No visits in the last 30 minutes." })]));
+};
 
 /* ----------------------------------------------------------------- sales */
 
@@ -164,7 +217,7 @@ const drawFunnel = async (p) => {
   const range = days || 90;
   let d;
   try { d = await traffic(range); } catch (err) {
-    if (mine === funnels && !err.signedOut) $("sa-funnel").replaceChildren(el("li", { className: "none", textContent: err.message }));
+    if (mine === funnels && !err.signedOut) $("sa-funnel").replaceChildren(el("p", { className: "none", textContent: err.message }));
     return;
   }
   if (mine !== funnels) return;
@@ -177,13 +230,13 @@ const drawFunnel = async (p) => {
   const sold = p.rows.filter((o) => dayOf(o.paid_at) >= start);
   const [seen, opened] = [countPeople(views), countPeople(clicks)];
   const of = (n, all, words) => (all && n <= all ? `${num.format(n)}, ${Math.round((n / all) * 100)}% ${words}` : num.format(n));
-  barList("sa-funnel", [
+  funnel($("sa-funnel"), [
     ["Looked at the playbook page", seen],
     ["Pressed Get the Playbook", wanted, of(wanted, seen, "of visitors")],
     ["Opened the checkout", opened, of(opened, seen, "of visitors")],
     ["Bought it", sold.length, of(sold.length, seen, "of visitors")],
-    ["Took the free sample", samples, of(samples, seen, "of visitors")],
-  ]);
+  ], "Nobody visited the playbook page in this period.");
+  $("sa-samples").textContent = `${num.format(samples)} ${samples === 1 ? "person" : "people"} took the free sample.`;
   const all = samples + sold.length;
   barList("sa-prices", [["Free sample, $0", samples], ...PRICES.map(([name, is]) => [name, sold.filter(is).length])]
     .filter(([name, n]) => n || name !== "Old fixed price").map(([name, n]) => [name, n, all ? `${num.format(n)}, ${Math.round((n / all) * 100)}%` : "0"]));

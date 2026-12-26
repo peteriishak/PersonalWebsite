@@ -32,6 +32,8 @@ let whopDown = false;
 let whop;
 let server;
 let resend;
+let posthog;
+const asked = [];
 
 const call = (path, method = "GET", body, headers = {}) =>
   fetch(BASE + path, { method, redirect: "manual", headers: { ...(body ? { "content-type": "application/json" } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
@@ -85,9 +87,28 @@ before(async () => {
     res.end(JSON.stringify({ data: list.slice(from, from + 2), page_info: { has_next_page: from + 2 < list.length, end_cursor: String(from + 2) } }));
   });
   await new Promise((r) => whop.listen(0, "127.0.0.1", r));
+  posthog = http.createServer((req, res) => {
+    let s = "";
+    req.on("data", (c) => { s += c; });
+    req.on("end", () => {
+      const sql = JSON.parse(s).query.query;
+      asked.push(sql);
+      const rows = (results) => res.end(JSON.stringify({ results }));
+      const day = new Date().toISOString().slice(0, 10);
+      if (sql.includes("$exception'")) return res.writeHead(500).end("no such thing");
+      if (sql.includes("interval 30 minute")) return rows([[40, "/playbook/", "secret-person", "AU", "Desktop", null, "t.co"], [900, "/", "secret-person", "AU", "Desktop", null, "peterishak.dev"]]);
+      if (sql.includes("'link_click'")) return rows([[`${day} 09:30`, "github", "GitHub", "outbound", "github.com", "home", "footer", null, "Mobile", null, "www.google.com", "secret-person"]]);
+      if (sql.includes("argMinIf")) return rows([[`${day} 09`, "secret-person", 2, 75, "/", "/playbook/"]]);
+      if (sql.includes("$prev_pageview")) return rows([[day, "/", "secret-person", 1, 30, 0.8]]);
+      if (sql.includes("group by person_id")) return rows([["secret-person", "2026-12-01"], ["someone-else", "2026-12-01"]]);
+      if (sql.includes("$web_vitals")) return rows([[1800, 90, 0.02, 900, 12]]);
+      return rows([[`${day} 09`, "/", "secret-person", 1, "AU", "Mobile", null, "www.google.com", null, "Sydney", "Chrome", "Android"], [`${day} 09`, "/playbook/", "secret-person", 1, "AU", "Mobile", null, "peterishak.dev", null, "Sydney", "Chrome", "Android"]]);
+    });
+  });
+  await new Promise((r) => posthog.listen(0, "127.0.0.1", r));
   server = spawn(process.execPath, ["server/index.mjs"], {
     env: {
-      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
+      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", POSTHOG_API_KEY: "ph-key", POSTHOG_API_HOST: `http://127.0.0.1:${posthog.address().port}`, NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
       SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_OLD_API_KEY: "old-key", WHOP_OLD_ACCOUNT_ID: "biz_old", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
@@ -96,7 +117,7 @@ before(async () => {
   });
   await new Promise((done, stop) => { server.stdout.on("data", (d) => String(d).includes("Listening") && done()); server.on("exit", stop); });
 });
-after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); });
+after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); posthog.close(); });
 
 test("pages load and private files don't", async () => {
   for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
@@ -160,6 +181,32 @@ test("admin needs a password and locks out guessing", async () => {
   assert.equal((await call("/api/admin/session", "POST", { password: "test password" }, from("8.8.4.4"))).status, 429);
 });
 
+test("analytics answer the owner only, without naming anyone", async () => {
+  for (const p of ["analytics?days=30", "live"]) assert.equal((await call(`/api/admin/${p}`)).status, 401, p);
+  const signIn = await call("/api/admin/session", "POST", { password: "test password" }, from("203.0.113.77"));
+  const cookie = { cookie: signIn.headers.get("set-cookie").split(";")[0] };
+  const res = await call("/api/admin/analytics?days=30&tz=Africa/Cairo", "GET", null, cookie);
+  assert.equal(res.status, 200);
+  const text = await res.text();
+  assert.ok(!text.includes("secret-person"), "people are only numbers");
+  const got = JSON.parse(text);
+  assert.deepEqual(got.missing, ["errors"], "a part that fails doesn't take the others down");
+  assert.deepEqual(got.views.map((v) => [v.page, v.source, v.hour, v.os]), [["home", "Google", 9, "Android"], ["playbook", "Google", 9, "Android"]], "moving inside the site keeps the first source");
+  assert.equal(got.clicks[0].country, "AU");
+  assert.deepEqual(got.visits.map((v) => [v.pages, v.seconds, v.entry, v.exit]), [[2, 75, "home", "playbook"]]);
+  assert.deepEqual([got.reading[0].page, got.reading[0].depth, got.vitals.lcp], ["home", 0.8, 1800]);
+  assert.deepEqual(got.firsts, [[0, "2026-12-01"]], "only people in the report");
+  // Asked again within a minute, PostHog is left alone. A time zone can't carry anything else into the query.
+  const before = asked.length;
+  await call("/api/admin/analytics?days=30&tz=Africa/Cairo", "GET", null, cookie);
+  assert.equal(asked.length, before);
+  await call(`/api/admin/analytics?days=9999&tz=${encodeURIComponent("UTC') or 1=1 --")}`, "GET", null, cookie);
+  assert.ok(asked.length > before && asked.slice(before).every((q) => !q.includes("1=1") && !q.includes("9999")));
+  assert.ok(asked.every((q) => /limit \d+$/.test(q.trim())), "without a limit PostHog only sends 100 rows");
+  const live = await (await call("/api/admin/live", "GET", null, cookie)).json();
+  assert.deepEqual(live.views.map((v) => [v.ago, v.page, v.person, v.source]), [[40, "playbook", 0, "X"], [900, "home", 0, "Direct"]]);
+});
+
 test("pages show pay what you want, with no old price, name or countdown", async () => {
   for (const p of ["/", "/me/", "/playbook/", "/blog/electronics-homelab/"]) {
     const html = await (await call(p)).text();
@@ -211,7 +258,7 @@ test("the free sample needs nothing, and is not the whole book", async () => {
   const res = await call("/api/playbook/sample?at=top");
   assert.match(res.headers.get("content-disposition"), /free sample\.pdf"$/);
   const body = Buffer.from(await res.arrayBuffer());
-  assert.ok(body.subarray(0, 4).toString() === "%PDF" && body.length < 1000000);
+  assert.ok(body.subarray(0, 4).toString() === "%PDF" && body.length < 2000000, "the whole book is about 9 MB");
 });
 
 test("buyer emails use safe names, and orders leave private details out", () => {
