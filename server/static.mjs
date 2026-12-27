@@ -9,7 +9,7 @@ import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 const PUBLIC = new Set([
   "index.html", "404.html", "styles.css", "site.css", "script.js", "track.js", "robots.txt", "sitemap.xml",
   "pages-sitemap.xml", "assets", "picks", "blog", "me", "work", "tools", "admin", "newsletter",
-  "playbook", "build-log", "students",
+  "playbook", "build-log", "students", "ee",
 ]);
 
 const TYPES = {
@@ -53,7 +53,7 @@ const cacheControl = (rel) => {
   // One address shows the sign-in page or the lessons, so always ask again
   if (rel.startsWith("student")) return "private, no-cache";
   if (/^assets\/(fonts|vendor)\//.test(rel)) return "public, max-age=31536000, immutable";
-  if (rel.startsWith("assets/") && !rel.startsWith("assets/tools/")) return "public, max-age=86400";
+  if (rel.startsWith("assets/") && !/^assets\/(tools|ee)\//.test(rel)) return "public, max-age=86400";
   return "public, max-age=0, must-revalidate";
 };
 

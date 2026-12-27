@@ -3,7 +3,7 @@
 //   npm run build
 //
 //   header, newsletter, footer   from partials/, into every page between its @ markers
-//   /work/, /tools/..., /playbook/, /build-log/ and /students/   whole pages, from site-data.mjs and partials/
+//   /work/, /tools/..., /playbook/, /build-log/, /students/ and /ee/...   whole pages, from site-data.mjs and partials/
 //   ?v= on CSS and JS            set from each file's content, so browsers never keep an old one
 //   sitemap                      one entry per page
 //
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
 import { CHOICES, MIN, SUGGESTED, dollars } from "../server/price.mjs";
+import { EE_URLS, eePages } from "./ee/pages.mjs";
 import { BUILD_LOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -332,13 +333,17 @@ write("students/index.html", page({
   main: read("partials/students.html"),
 }));
 
+/* -------------------------------------------------- electronics engineering */
+
+for (const [file, html] of eePages({ page, esc, crumbs, person, keepVersion })) write(file, html);
+
 /* ------------------------------------------- the hand-written pages too */
 
 const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((d) => {
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students", "ee"].flatMap(walk)];
 
 {
   let home = read("index.html");
@@ -363,7 +368,7 @@ for (const f of pages) {
 const old = new Map([...read("pages-sitemap.xml").matchAll(/<loc>https:\/\/peterishak\.dev(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const today = process.env.LASTMOD || new Date().toISOString().slice(0, 10);
 const touched = new Set((process.env.TOUCHED || "").split(",").filter(Boolean));
-const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/playbook/", "/blog/", "/blog/electronics-homelab/", "/picks/", "/build-log/", "/me/"];
+const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/playbook/", "/blog/", "/blog/electronics-homelab/", "/picks/", "/build-log/", "/me/", ...EE_URLS];
 const dated = urls.map((u) => [u, touched.has(u) || !old.has(u) ? today : old.get(u)]);
 write("pages-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

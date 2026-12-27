@@ -7,6 +7,9 @@ node_modules/
 # Design assets are kept out of the repository
 /Design/
 
+# The course books behind /ee/. They are copyrighted and this repository is public: never commit them.
+/Electronics Engineering/
+
 # --- Secrets and credentials: never commit (standard block, keep in every repo) ---
 .env
 .env.*

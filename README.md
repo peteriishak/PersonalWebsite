@@ -19,6 +19,7 @@ Its only dependency is `pg`.
 | Blog | `blog/index.html`, `blog/<slug>/` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
 | Picks | `picks/index.html` | Software, hardware and books, with filters and search. `picks/<slug>/` are generated share pages |
 | Me | `me/index.html` | Every link in one place, for social bios |
+| Electronics engineering | `ee/index.html`, `ee/<course>/`, `ee/roadmap/`, `ee/library/` | A roadmap of six courses in levels, a library of their books, and interactive circuit theory lessons (generated) |
 | Student | `student/index.html` | Interactive maths lessons in Arabic, opened with a student's name. Not linked from the site or listed in search |
 | Students | `students/index.html` | Peter's exam practice for EEC 222 (power electronics). Open to anyone with the address, but not linked from the site or listed in search |
 | Admin | `admin/index.html` | Private: overview, analytics, sales, buyer emails, reviews, subscribers and newsletter issues |
@@ -28,7 +29,7 @@ Its only dependency is `pg`.
 ```text
 .
 ├── index.html, blog/, picks/, me/, newsletter/, 404.html    Pages written by hand
-├── work/, tools/, playbook/, build-log/, picks/<slug>/    Generated pages: don't edit these
+├── work/, tools/, playbook/, build-log/, ee/, picks/<slug>/    Generated pages: don't edit these
 ├── styles.css, site.css            Styles
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
@@ -37,9 +38,11 @@ Its only dependency is `pg`.
 ├── partials/                       Header, footer, newsletter box, and each tool's form
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
 ├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
+├── scripts/ee/                     Courses, roadmap, books and lesson text of /ee/, and the pages made from them
 ├── scripts/og/build.mjs            Preview cards (1200 x 630) and pick share pages
 ├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
 ├── assets/tools/                   One script per tool, plus shared styles and helpers
+├── assets/ee/                      The figures and styles of /ee/
 ├── assets/vendor/                  pdf-lib, pdf.js and qrcode-generator, with their licenses
 ├── test/                           Server tests, and tests that work out every maths answer again
 └── Dockerfile
@@ -127,6 +130,21 @@ answer. What is written stays in the browser.
   what the sheet gives. `check.js` reads answers with their units and names common mistakes.
 - `diagrams.js` draws the circuits the way the sheets print them, and the waveforms. Maths is KaTeX, kept in `assets/vendor/katex-0.19.3/`.
 - The page itself is `partials/students.html`, written into `students/index.html` by `npm run build`.
+
+## Electronics engineering
+
+`/ee/` is a roadmap through six courses (levels, subcourses, topics), a library of the books behind them, and lessons. Circuit
+Theory has its first five lessons; the rest are listed as planned.
+
+- `scripts/ee/data.mjs` holds the courses, subcourses, topics, prerequisites, books and the list of lessons. A subcourse may only
+  need subcourses from lower levels. `scripts/ee/pages.mjs` writes the pages, and routes the lines of the map.
+- `scripts/ee/lessons.mjs` holds the text, solved problem and questions of each lesson. Maths goes between dollar signs, with `\cv`,
+  `\ci`, `\cp` and `\cq` for the colours of voltage, current, power and charge. Those colours mean nothing else on these pages.
+- `assets/ee/figs/<lesson>.js` holds the figures of a lesson. `assets/ee/lib/` has what they share: circuit symbols (`draw.js`),
+  graphs (`plot.js`), sliders and goals (`ui.js`), numbers with units (`format.js`) and a circuit solver (`solve.js`).
+- To add a lesson: give it a `slug` in `data.mjs`, its text in `lessons.mjs` and its figures in `figs/<slug>.js`, add it to `ORDER` in
+  `assets/ee/ee.js`, then run `npm run build` and `npm test`.
+- The books are references only. Their files stay in `Electronics Engineering/`, which git and the server both leave out.
 
 ## Link tracking
 

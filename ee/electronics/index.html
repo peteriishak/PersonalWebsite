@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics: Topics, Order and Books | Peter Ishak</title>
+  <meta name="description" content="Diodes, transistors and logic, up to a working computer. 7 subcourses and 34 topics in order, with the book chapters for each.">
+  <meta name="author" content="Peter Ishak">
+  <meta name="theme-color" content="#F1E7D8">
+  <link rel="canonical" href="https://peterishak.dev/ee/electronics/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peter Ishak">
+  <meta property="og:url" content="https://peterishak.dev/ee/electronics/">
+  <meta property="og:title" content="Electronics: Topics, Order and Books">
+  <meta property="og:description" content="Diodes, transistors and logic, up to a working computer. 7 subcourses and 34 topics in order, with the book chapters for each.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/ee.png?v=81f95231">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Electronics engineering, a visual roadmap and lessons by Peter Ishak">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@peteriishak">
+  <meta name="twitter:creator" content="@peteriishak">
+  <meta name="twitter:title" content="Electronics: Topics, Order and Books">
+  <meta name="twitter:description" content="Diodes, transistors and logic, up to a working computer. 7 subcourses and 34 topics in order, with the book chapters for each.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/ee.png?v=81f95231">
+  <meta name="twitter:image:alt" content="Electronics engineering, a visual roadmap and lessons by Peter Ishak">
+
+  <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=fd4143b1">
+  <link rel="stylesheet" href="/site.css?v=a46cbebd">
+  <link rel="stylesheet" href="/assets/vendor/katex-0.19.3/katex.min.css?v=215457f8">
+  <link rel="stylesheet" href="/assets/ee/ee.css?v=28fd7e07">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->
+  <script>
+    if (location.hostname === "peterishak.dev") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_tjxj4igQS9c7KKEH4n5bKqQFxz8H4xR3vjUWCfRDXZCK", {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        capture_exceptions: true,
+      });
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Electronics",
+    "url": "https://peterishak.dev/ee/electronics/",
+    "description": "Two sides of the same devices. Used gently, a transistor amplifies. Pushed hard, it switches, and enough switches make a computer.",
+    "author": {
+      "@type": "Person",
+      "name": "Peter Ishak",
+      "url": "https://peterishak.dev/"
+    },
+    "isAccessibleForFree": true,
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Peter Ishak",
+          "item": "https://peterishak.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Electronics engineering",
+          "item": "https://peterishak.dev/ee/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Electronics",
+          "item": "https://peterishak.dev/ee/electronics/"
+        }
+      ]
+    },
+    "provider": {
+      "@type": "Person",
+      "name": "Peter Ishak",
+      "url": "https://peterishak.dev/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Peter Ishak, home">
+        <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+        <span class="brand-word">Peter Ishak</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/work/">Work</a>
+        <a href="/tools/">Tools</a>
+        <a href="/playbook/">Playbook</a>
+        <a href="/blog/">Blog</a>
+        <a href="/picks/">Picks</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cta" href="/#newsletter">Newsletter</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap mobile-nav-inner">
+        <ul class="mobile-links">
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/playbook/">Playbook</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/picks/">Picks</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-foot">
+          <a class="nav-cta" href="/#newsletter">Newsletter</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="surface-cream ee">
+    <nav class="ee-nav wrap" aria-label="Electronics engineering">
+      <a href="/ee/">Overview</a><a href="/ee/roadmap/">Roadmap</a><a href="/ee/library/">Library</a>
+    </nav>
+    <div class="wrap ee-top course-top">
+      <div><h1 class="display">Electronics</h1><p class="page-lede">Two sides of the same devices. Used gently, a transistor amplifies. Pushed hard, it switches, and enough switches make a computer.</p><p class="course-note">The lessons for this course aren't written yet. The order and the reading are, so you can already study it from the books.</p></div>
+      <span class="course-art"><svg class="art" viewBox="0 0 240 130" aria-hidden="true"><path class="sym" d="M30 65H72M72 42V88M72 56L102 34V14M72 74L102 96V116"/><path class="af" d="M99 94L86 91.500L92.500 83Z"/><circle class="sym thin" cx="86" cy="65" r="34"/><path class="sym" d="M150 38H172A27 27 0 0 1 172 92H150ZM134 52H150M134 78H150M199 65H218"/></svg></span>
+    </div>
+    <div class="wrap">
+      <h2 class="group">Digital Electronics</h2>
+      <section class="sub" id="digital-logic-design" aria-labelledby="h-digital-logic-design">
+        <div class="sub-text"><p class="sub-level">Level 1</p><h2 id="h-digital-logic-design">Digital Logic Design</h2><p>Ones and zeros, gates and memory. It needs no circuit theory, so you can start with it today.</p><dl class="ties"><div><dt>First</dt><dd>Nothing. You can start here.</dd></div><div><dt>Then</dt><dd><a class="chip" href="/ee/electronics/#digital-circuits" data-sub="digital-circuits">Digital Circuits</a><a class="chip" href="/ee/electronics/#microprocessors" data-sub="microprocessors">Microprocessor Basics</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>Number systems and codes</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 1<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 1</span></li><li><span>Boolean algebra and gates</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 2<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 2–3</span></li><li><span>Simplifying with Karnaugh maps</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 3<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 5</span></li><li><span>Combinational logic</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 4<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 6</span></li><li><span>Flip-flops and sequential logic</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 5<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 7</span></li><li><span>Registers, counters and memory</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 6–7<br><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 8–9</span></li><li><span>Register transfer level design</span><span class="topic-at"><a href="/ee/library/#mano">Mano &amp; Ciletti</a>, Ch. 8</span></li></ul></div>
+      </section>
+      <section class="sub" id="digital-circuits" aria-labelledby="h-digital-circuits">
+        <div class="sub-text"><p class="sub-level">Level 4</p><h2 id="h-digital-circuits">Digital Circuits</h2><p>What is inside a gate: transistors pushed fully on or fully off.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/electronics/#digital-logic-design" data-sub="digital-logic-design">Digital Logic Design</a><a class="chip" href="/ee/electronics/#diodes-and-transistors" data-sub="diodes-and-transistors">Diodes and Transistors</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>The transistor as a switch</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, 4-5, 9-6</span></li><li><span>TTL circuits</span><span class="topic-at"><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 4</span></li><li><span>MOSFET analog switches</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, 9-5</span></li></ul></div>
+      </section>
+      <h2 class="group">Microcontroller &amp; Microprocessor</h2>
+      <section class="sub" id="microprocessors" aria-labelledby="h-microprocessors">
+        <div class="sub-text"><p class="sub-level">Level 2</p><h2 id="h-microprocessors">Microprocessor Basics</h2><p>A computer small enough to understand completely, built from the logic you already know.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/electronics/#digital-logic-design" data-sub="digital-logic-design">Digital Logic Design</a></dd></div><div><dt>Then</dt><dd><a class="chip" href="/ee/electronics/#8051-microcontroller" data-sub="8051-microcontroller">The 8051 Microcontroller</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>SAP-1, the simplest computer</span><span class="topic-at"><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 10</span></li><li><span>Jumps, calls and more registers</span><span class="topic-at"><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 11</span></li><li><span>Stack and extended instructions</span><span class="topic-at"><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 12</span></li><li><span>What a microprocessor is</span><span class="topic-at"><a href="/ee/library/#malvino">Malvino &amp; Brown</a>, Ch. 13–15</span></li></ul></div>
+      </section>
+      <section class="sub" id="8051-microcontroller" aria-labelledby="h-8051-microcontroller">
+        <div class="sub-text"><p class="sub-level">Level 4</p><h2 id="h-8051-microcontroller">The 8051 Microcontroller</h2><p>One chip that reads the world, decides, and drives something.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/electronics/#microprocessors" data-sub="microprocessors">Microprocessor Basics</a><a class="chip" href="/ee/electronics/#diodes-and-transistors" data-sub="diodes-and-transistors">Diodes and Transistors</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>Architecture and assembly</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 1–3</span></li><li><span>Ports and addressing</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 4–5</span></li><li><span>Programming in C</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 7</span></li><li><span>Timers, serial port and interrupts</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 9–11</span></li><li><span>Displays, converters and sensors</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 12–13</span></li><li><span>Motors, SPI and I²C</span><span class="topic-at"><a href="/ee/library/#mazidi">Mazidi, McKinlay &amp; Mazidi</a>, Ch. 15, 17–18</span></li></ul></div>
+      </section>
+      <h2 class="group">Analog Electronics</h2>
+      <section class="sub" id="diodes-and-transistors" aria-labelledby="h-diodes-and-transistors">
+        <div class="sub-text"><p class="sub-level">Level 3</p><h2 id="h-diodes-and-transistors">Diodes and Transistors</h2><p>How semiconductors conduct, and how to set a transistor at the right operating point.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/circuit-theory/#dc-circuits" data-sub="dc-circuits">DC Circuits</a></dd></div><div><dt>Then</dt><dd><a class="chip" href="/ee/electronics/#amplifiers" data-sub="amplifiers">Amplifiers</a><a class="chip" href="/ee/electronics/#digital-circuits" data-sub="digital-circuits">Digital Circuits</a><a class="chip" href="/ee/electronics/#8051-microcontroller" data-sub="8051-microcontroller">The 8051 Microcontroller</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>Semiconductors and the pn junction</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 1</span></li><li><span>Diodes and rectifiers</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 2</span></li><li><span>Zener and other special diodes</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 3</span></li><li><span>Bipolar transistors and their bias</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 4–5</span></li><li><span>Field-effect transistors</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 8</span></li></ul></div>
+      </section>
+      <section class="sub" id="amplifiers" aria-labelledby="h-amplifiers">
+        <div class="sub-text"><p class="sub-level">Level 4</p><h2 id="h-amplifiers">Amplifiers</h2><p>Making a small signal bigger without changing its shape.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/electronics/#diodes-and-transistors" data-sub="diodes-and-transistors">Diodes and Transistors</a><a class="chip" href="/ee/circuit-theory/#transient-circuits" data-sub="transient-circuits">Transient Circuits</a></dd></div><div><dt>Then</dt><dd><a class="chip" href="/ee/electronics/#op-amps-and-filters" data-sub="op-amps-and-filters">Op Amps, Filters and Oscillators</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>BJT amplifiers</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 6</span></li><li><span>Power amplifiers</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 7</span></li><li><span>FET amplifiers</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, 9-1 to 9-4</span></li><li><span>Amplifier frequency response</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 10</span></li></ul></div>
+      </section>
+      <section class="sub" id="op-amps-and-filters" aria-labelledby="h-op-amps-and-filters">
+        <div class="sub-text"><p class="sub-level">Level 5</p><h2 id="h-op-amps-and-filters">Op Amps, Filters and Oscillators</h2><p>Building with ready-made amplifiers: filters, oscillators and power supplies.</p><dl class="ties"><div><dt>First</dt><dd><a class="chip" href="/ee/electronics/#amplifiers" data-sub="amplifiers">Amplifiers</a><a class="chip" href="/ee/circuit-theory/#ac-circuits" data-sub="ac-circuits">AC Circuits</a></dd></div></dl></div>
+        <div class="sub-list"><h3>Topics and where to read them</h3><ul class="topics"><li><span>The operational amplifier</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 12</span></li><li><span>Comparators, summers and integrators</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 13</span></li><li><span>Active filters</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 15</span></li><li><span>Oscillators</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 16</span></li><li><span>Voltage regulators</span><span class="topic-at"><a href="/ee/library/#floyd">Floyd</a>, Ch. 17</span></li></ul></div>
+      </section>
+      <section class="sub-books" aria-labelledby="h-course-books"><h2 id="h-course-books">Books for this course</h2><ul class="shelf is-named"><li><a href="/ee/library/#mano"><img class="cover " src="/assets/ee/covers/mano.webp" width="400" height="522" alt="" loading="lazy"><span>Digital Design</span></a></li><li><a href="/ee/library/#malvino"><span class="cover cover-made " aria-hidden="true"><b>Digital Computer Electronics</b><i>Malvino &amp; Brown</i></span><span>Digital Computer Electronics</span></a></li><li><a href="/ee/library/#floyd"><img class="cover " src="/assets/ee/covers/floyd.webp" width="400" height="515" alt="" loading="lazy"><span>Electronic Devices</span></a></li><li><a href="/ee/library/#mazidi"><img class="cover " src="/assets/ee/covers/mazidi.webp" width="400" height="525" alt="" loading="lazy"><span>The 8051 Microcontroller: A Systems Approach</span></a></li></ul></section>
+      <p class="more-courses">Other courses: <a href="/ee/circuit-theory/">Circuit Theory</a> <a href="/ee/electromagnetics/">Electromagnetics</a> <a href="/ee/mathematics/">Mathematics</a> <a href="/ee/signals-and-systems/">Signals and Systems</a> <a href="/ee/software/">Software</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer surface-charcoal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true"><path d="M2 4 H21 L28 11 V23 H12 V17 H22 V13.5 L18.5 10 H8 V36 H2 Z" fill="currentColor"/><rect x="34" y="15" width="6" height="21" fill="currentColor"/><rect x="34" y="4" width="6" height="6" fill="var(--mark-accent)"/></svg>
+          <p>I'm Peter, an electrical engineer who builds software. I make small products and try to have each one do a single job well.</p>
+          <a class="footer-email" href="mailto:peterishak.dev@gmail.com">peterishak.dev@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/work/">All projects</a></li>
+            <li><a href="/tools/">Free tools</a></li>
+            <li><a href="/ee/">Electronics engineering</a></li>
+            <li><a href="/playbook/">Lab From Scratch</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/picks/">Picks</a></li>
+            <li><a href="/build-log/">Build log</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Personal</h2>
+          <ul>
+            <li><a href="https://x.com/peteriishak" data-go="x" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/peteriishak" data-go="linkedin" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/peteriishak" data-go="github" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="https://medium.com/@peteriishak" data-go="medium" target="_blank" rel="noopener me">Medium</a></li>
+            <li><a href="https://ko-fi.com/peteriishak" data-go="kofi" target="_blank" rel="noopener me">Buy me a coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>LarkLabs</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@bylarklabs" data-go="youtube" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/bylarklabs" data-go="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@bylarklabs" data-go="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 Peter Ishak</span>
+        <a class="top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=d4ab92af" defer></script>
+  <script src="/track.js?v=d4466d7e" defer></script>
+  <script type="module" src="/assets/ee/ee.js?v=b7a37791"></script>
+</body>
+</html>
