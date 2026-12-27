@@ -13,7 +13,7 @@ export const el = (tag, cls = "", inside = []) => {
 };
 export const html = (tag, cls, s) => { const node = el(tag, cls); node.innerHTML = s; return node; };
 export const btn = (label, on, cls = "") => {
-  const b = el("button", cls === "chip" || cls.startsWith("card") ? cls : `btn ${cls}`.trim(), label);
+  const b = el("button", cls === "pip" ? cls : `btn ${cls}`.trim(), label);
   b.type = "button";
   b.addEventListener("click", on);
   return b;

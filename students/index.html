@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/styles.css?v=fd4143b1">
   <link rel="stylesheet" href="/site.css?v=a46cbebd">
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.3/katex.min.css?v=215457f8">
-  <link rel="stylesheet" href="/students/students.css?v=6516f943">
+  <link rel="stylesheet" href="/students/students.css?v=bcb75530">
 
   <script>document.documentElement.classList.add("js");</script>
   <!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->
@@ -103,18 +103,22 @@
 
   <main id="main" class="surface-cream st">
     <div class="wrap st-top" id="top">
-      <p class="st-course">EEC 222, Advanced Industrial Electronics</p>
-      <h1 id="st-hello">Hi Peter.</h1>
-      <p class="page-lede">The seven questions from your sheets, and only those. Understand each one, recall its formulas, then solve it with your own numbers. The recall deck has <span id="st-size">all the</span> cards for the last hour before the exam.</p>
-      <div class="st-next" id="st-next"></div>
+      <h1>EEC 222 practice for Peter</h1>
+      <p>Four questions from your exam sheets. Understand each one step by step, then write the full answer.</p>
+      <nav class="st-tabs" id="st-tabs" aria-label="Questions"></nav>
+      <article class="st-sheet" id="st-sheet" aria-label="The question"></article>
     </div>
-    <div class="st-bar" id="st-bar"><div class="wrap"></div></div>
-    <div class="wrap st-grid">
-      <aside class="st-rail" id="st-rail" aria-label="Questions"></aside>
-      <section class="st-panel" id="st-panel" aria-label="Question"></section>
+    <div class="st-bar" id="st-bar">
+      <div class="wrap">
+        <div class="modes" role="group" aria-label="Mode">
+          <button type="button" data-mode="explain">Explanation</button>
+          <button type="button" data-mode="full">Full answer</button>
+        </div>
+        <div class="st-progress"><span id="st-count"></span><div class="meter" id="st-meter" role="progressbar" aria-label="Peter's progress" aria-valuemin="0"><i></i></div></div>
+      </div>
     </div>
+    <div class="wrap st-body" id="st-body"></div>
     <noscript><p class="wrap st-noscript">This page needs JavaScript turned on.</p></noscript>
-    <dialog class="deck" id="deck" aria-label="Recall deck"></dialog>
   </main>
 
   <footer class="site-footer surface-charcoal">
@@ -170,6 +174,6 @@
   <script src="/script.js?v=d4ab92af" defer></script>
   <script src="/track.js?v=d4466d7e" defer></script>
   <script src="/assets/vendor/katex-0.19.3/katex.min.js?v=77f0f364" defer></script>
-  <script type="module" src="/students/app.js?v=758f1f16"></script>
+  <script type="module" src="/students/app.js?v=619afcef"></script>
 </body>
 </html>

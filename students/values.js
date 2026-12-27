@@ -1,20 +1,8 @@
 // Every number on /students/ comes from here, worked out from what the exam sheet gives. Plain SI units
 // inside (V, A, s, H, F, W), degrees for angles. test/students.test.mjs checks the results another way.
 
-const { PI, abs, atan2, cos, hypot, sin, sqrt } = Math;
+const { PI, abs, atan2, hypot, sin, sqrt } = Math;
 const DEG = 180 / PI;
-
-/* ------------------------------------------------------------- choppers */
-
-/** Integral cycle control: on for n cycles, off for m. As a share of Vs. */
-export const onOff = (n, m) => { const k = n / (n + m); return { k, vo: sqrt(k), pf: sqrt(k) }; };
-/** Phase control of a resistive load at delay angle a, in degrees. As a share of the rms Vs. */
-export const phase = (deg, half = false) => {
-  const a = deg / DEG;
-  const on = PI - a + sin(2 * a) / 2;
-  const vo = half ? sqrt((PI + on) / (2 * PI)) : sqrt(on / PI);
-  return { vo, pf: vo, dc: half ? (sqrt(2) / (2 * PI)) * (cos(a) - 1) : 0 };
-};
 
 /* ------------------------------------------------------------ regulators */
 

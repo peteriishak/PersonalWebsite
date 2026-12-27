@@ -119,12 +119,13 @@ from every visit. The name is a simple door, not a password, so nothing private 
 
 ## Peter's exam practice
 
-`/students/` covers seven questions from the EEC 222 exam sheets and nothing else. Each one has three layers: learn (drawings that
-switch between modes), recall (formulas with blanks) and verify (answers with units). Progress is kept in the browser.
+`/students/` covers four questions from the EEC 222 exam sheets and nothing else. Explanation mode goes through each one step by
+step beside the circuit and its curves. Full answer mode is one page to write the whole answer on, then check it or see the model
+answer. What is written stays in the browser.
 
-- `questions.js` holds the questions, `formulas.js` the formulas and definitions (blanks are marked with ⟦ ⟧), and `values.js` works
-  out every answer from what the sheet gives. `check.js` reads answers with their units and names common mistakes.
-- `diagrams.js` draws the circuits and waveforms. Maths is KaTeX, kept in `assets/vendor/katex-0.19.3/`.
+- `questions.js` holds the questions as printed, their explanation and their answers, and `values.js` works out every number from
+  what the sheet gives. `check.js` reads answers with their units and names common mistakes.
+- `diagrams.js` draws the circuits the way the sheets print them, and the waveforms. Maths is KaTeX, kept in `assets/vendor/katex-0.19.3/`.
 - The page itself is `partials/students.html`, written into `students/index.html` by `npm run build`.
 
 ## Link tracking

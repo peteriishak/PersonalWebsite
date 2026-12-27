@@ -9,25 +9,12 @@ const lib = { exports: {} };
 new Function("module", "exports", fs.readFileSync(new URL("../assets/vendor/katex-0.19.3/katex.min.js", import.meta.url), "utf8"))(lib, lib.exports);
 globalThis.katex = lib.exports;
 
-const { BOOST, BUCK, INVERTER, buck, buckBoost, inverter, onOff, phase } = await import("../students/values.js");
-const { QUESTIONS, TOPICS } = await import("../students/questions.js");
-const { DEFINITIONS, FORMULAS } = await import("../students/formulas.js");
+const { BOOST, BUCK, INVERTER, buck, buckBoost, inverter } = await import("../students/values.js");
+const { QUESTIONS, boxes, lessons } = await import("../students/questions.js");
 const { UNITS, judge, parse } = await import("../students/check.js");
-const { blanks, block, cloze, text, whole } = await import("../students/maths.js");
+const { block, inline, text } = await import("../students/maths.js");
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= Math.abs(b) * tol, `${what}: ${a} against ${b}`);
-const rms = (f, n = 20000) => Math.sqrt(Array.from({ length: n }, (_, i) => f((i + 0.5) / n) ** 2).reduce((a, b) => a + b, 0) / n);
-
-test("AC choppers: rms of the drawn waveforms", () => {
-  const sine = (t) => Math.SQRT2 * Math.sin(2 * Math.PI * t);
-  for (const [n, m] of [[1, 3], [3, 2], [5, 1]]) near(onOff(n, m).vo, rms((x) => { const t = x * (n + m); return t < n ? sine(t) : 0; }), 1e-3, `on-off ${n}/${m}`);
-  for (const a of [15, 60, 90, 150]) {
-    near(phase(a).vo, rms((x) => ((x * 360) % 180 >= a ? sine(x) : 0)), 2e-3, `full-wave ${a}`);
-    const cut = (x) => (x >= 0.5 || x * 360 >= a ? sine(x) : 0);
-    near(phase(a, true).vo, rms(cut), 2e-3, `half-wave ${a}`);
-    near(phase(a, true).dc, Array.from({ length: 20000 }, (_, i) => cut((i + 0.5) / 20000)).reduce((s, v) => s + v, 0) / 20000, 5e-3, `half-wave average ${a}`);
-  }
-});
 
 /** One period of a regulator with ideal ripple: returns what a scope would show */
 const scope = ({ k, f, L, C, up, down, load, feeds }) => {
@@ -101,9 +88,9 @@ test("RLC inverters against a run in time", () => {
 });
 
 test("answers: the right one passes in every unit, known slips don't", () => {
-  for (const q of QUESTIONS) for (const p of q.verify) {
-    assert.ok(p.points || p.fields, `${q.id}/${p.id}`);
-    for (const f of p.fields || []) {
+  for (const q of QUESTIONS) for (const p of q.parts) {
+    assert.ok(p.points || p.curves || p.intervals || boxes(p).length, `${q.id}/${p.id}`);
+    for (const f of boxes(p)) {
       const where = `${q.id}/${p.id} ${f.tex}`;
       for (const [unit, size] of Object.entries(UNITS[f.dim])) assert.ok(judge(f, String(Number((f.answer / size).toPrecision(4))), unit).ok, `${where} in ${unit}`);
       assert.ok(judge(f, String(Number((f.answer / Object.values(UNITS[f.dim])[0]).toPrecision(3))), Object.keys(UNITS[f.dim])[0]).ok, `${where} with 3 figures`);
@@ -115,33 +102,33 @@ test("answers: the right one passes in every unit, known slips don't", () => {
       }
     }
   }
-  const Lc = QUESTIONS.find((q) => q.id === "buck-problem").verify[3].fields[0];
+  const Lc = QUESTIONS.find((q) => q.id === "buck").parts[3].fields[0];
   assert.match(judge(Lc, "5.83", "µH").say, /10\^\{3\}/);
   assert.match(judge(Lc, "5.83", "").say, /unit/);
   for (const [s, v] of [["5/12", 5 / 12], ["−4", -4], ["0,42", 0.42], ["4e-7", 4e-7], ["4x10^-7", 4e-7], [" .5 ", 0.5]]) assert.equal(parse(s), v, s);
   for (const s of ["", "abc", "1/0", "1/2/3", "4 V"]) assert.equal(parse(s), null, s);
 });
 
-test("every formula and text renders, and the list is the seven questions", () => {
-  assert.deepEqual(QUESTIONS.map((q) => q.id), ["ac-choppers", "bridge-resistive", "buck-theory", "buck-boost", "buck-problem", "rlc-20", "rlc-10"]);
-  const used = new Set(QUESTIONS.flatMap((q) => q.recall));
-  assert.deepEqual([...used].sort(), Object.keys(FORMULAS).sort(), "each formula belongs to a question");
-  assert.deepEqual([...new Set(QUESTIONS.flatMap((q) => q.defs))].sort(), Object.keys(DEFINITIONS).sort());
-  for (const f of Object.values(FORMULAS)) {
-    assert.ok(blanks(f.tex) > 0, f.name);
-    block(whole(f.tex));
-    const hidden = cloze(f.tex, new Set());
-    assert.equal((hidden.match(/data-blank/g) || []).length, blanks(f.tex), f.name);
-    text(f.name); text(f.say);
+test("every text renders, and the list is the four questions of the sheets", () => {
+  assert.deepEqual(QUESTIONS.map((q) => [q.id, q.marks, q.parts.length]), [["buck-boost", 10, 5], ["bridge-resistive", 5, 3], ["buck", 6, 4], ["bridge-rlc", 20, 9]]);
+  for (const q of QUESTIONS) {
+    if (q.sheet.items.length) assert.equal(q.sheet.items.length, q.parts.length, `${q.id}: one part for each item`);
+    for (const s of lessons(q)) assert.ok(s.label && s.title && s.why.length && s.steps.length, `${q.id} ${s.label}`);
   }
-  for (const s of Object.values(DEFINITIONS).flat()) text(s);
-  const TEX = new Set(["tex", "uses", "steps", "given", "convert"]);
+  const BLOCK = new Set(["steps"]);
+  const INLINE = new Set(["tex", "pre", "post", "mark"]);
   const walk = (o, key) => {
     if (typeof o === "string") {
       assert.ok(!/undefined|NaN/.test(o), o);
-      if (TEX.has(key)) block(o); else { text(o); assert.ok(!/[\^\\]|sqrt/.test(o.replace(/\$[^$]*\$/g, "")), `raw maths in: ${o}`); }
+      if (BLOCK.has(key)) block(o); else if (INLINE.has(key)) inline(o); else { text(o); assert.ok(!/[\^\\]|sqrt/.test(o.replace(/\$[^$]*\$/g, "")), `raw maths in: ${o}`); }
     } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) walk(v, Array.isArray(o) ? key : k);
   };
   walk(QUESTIONS);
-  assert.ok(QUESTIONS.every((q) => q.topic in TOPICS));
+});
+
+test("the model text of the bridge question has every point the check looks for", () => {
+  for (const p of QUESTIONS[1].parts.filter((x) => x.points)) {
+    const plain = [...p.model, ...p.steps].join(" ").replace(/[$_{}\\]/g, "");
+    for (const [point, find] of p.points) assert.ok(find.test(plain), point);
+  }
 });
