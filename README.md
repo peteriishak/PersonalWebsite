@@ -20,6 +20,7 @@ Its only dependency is `pg`.
 | Picks | `picks/index.html` | Software, hardware and books, with filters and search. `picks/<slug>/` are generated share pages |
 | Me | `me/index.html` | Every link in one place, for social bios |
 | Student | `student/index.html` | Interactive maths lessons in Arabic, opened with a student's name. Not linked from the site or listed in search |
+| Students | `students/index.html` | Peter's exam practice for EEC 222 (power electronics). Open to anyone with the address, but not linked from the site or listed in search |
 | Admin | `admin/index.html` | Private: overview, analytics, sales, buyer emails, reviews, subscribers and newsletter issues |
 
 ## Project structure
@@ -32,6 +33,7 @@ Its only dependency is `pg`.
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
 ├── student/                        The maths lessons
+├── students/                       Peter's exam practice
 ├── partials/                       Header, footer, newsletter box, and each tool's form
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
 ├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
@@ -114,6 +116,16 @@ from every visit. The name is a simple door, not a password, so nothing private 
   arithmetic in exact fractions. `graph.js` and `ui.js` are the shared pieces.
 - Maths is written between dollar signs: `$y = {2|3}x + 1$` shows a real fraction and `$m_1$` a small 1.
 - After changing an exercise run `npm test`. It makes thousands of questions and works out each answer a second way.
+
+## Peter's exam practice
+
+`/students/` covers seven questions from the EEC 222 exam sheets and nothing else. Each one has three layers: learn (drawings that
+switch between modes), recall (formulas with blanks) and verify (answers with units). Progress is kept in the browser.
+
+- `questions.js` holds the questions, `formulas.js` the formulas and definitions (blanks are marked with ⟦ ⟧), and `values.js` works
+  out every answer from what the sheet gives. `check.js` reads answers with their units and names common mistakes.
+- `diagrams.js` draws the circuits and waveforms. Maths is KaTeX, kept in `assets/vendor/katex-0.19.3/`.
+- The page itself is `partials/students.html`, written into `students/index.html` by `npm run build`.
 
 ## Link tracking
 

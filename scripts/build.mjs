@@ -3,7 +3,7 @@
 //   npm run build
 //
 //   header, newsletter, footer   from partials/, into every page between its @ markers
-//   /work/, /tools/..., /playbook/ and /build-log/   whole pages, from site-data.mjs and partials/
+//   /work/, /tools/..., /playbook/, /build-log/ and /students/   whole pages, from site-data.mjs and partials/
 //   ?v= on CSS and JS            set from each file's content, so browsers never keep an old one
 //   sitemap                      one entry per page
 //
@@ -320,13 +320,25 @@ ${newsletter("build-log").trimEnd()}
   </main>`,
 }));
 
+/* -------------------------------------------------------------- students */
+
+// Peter's exam practice. Not linked from the site or listed in search.
+write("students/index.html", page({
+  url: "/students/", active: "/students/", title: "EEC 222 Exam Practice", description: "Exam practice for Advanced Industrial Electronics: AC choppers, buck and buck-boost regulators, and bridge inverters.",
+  og: "home.png", ogAlt: "Peter Ishak", robots: "noindex, nofollow",
+  ld: { "@context": "https://schema.org", "@type": "WebPage", name: "EEC 222 Exam Practice", url: "https://peterishak.dev/students/" },
+  styles: `  <link rel="stylesheet" href="/assets/vendor/katex-0.19.3/katex.min.css">\n  <link rel="stylesheet" href="/students/students.css">\n`,
+  scripts: `  <script src="/assets/vendor/katex-0.19.3/katex.min.js" defer></script>\n  <script type="module" src="/students/app.js"></script>\n`,
+  main: read("partials/students.html"),
+}));
+
 /* ------------------------------------------- the hand-written pages too */
 
 const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((d) => {
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students"].flatMap(walk)];
 
 {
   let home = read("index.html");
