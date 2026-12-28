@@ -29,7 +29,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 
-import { ART } from "../ee/art.mjs";
+import { AFLOAT } from "../ee/animals.mjs";
+import { COURSES } from "../ee/data.mjs";
 import { ICONS } from "../icons.mjs";
 import { BUILD_LOG, PLAYBOOK, PROJECTS, TOOLS } from "../site-data.mjs";
 
@@ -480,11 +481,11 @@ const logCard = () =>
      </div>`);
 
 const eeCard = () =>
-  page(`${fs.readFileSync(rel("assets/ee/ee.css"), "utf8").match(/^\.(sym|wire|gap|sign|ink|art)[^\n]*$/gm).join("\n")} :root { --ink: #32271f; --accent: #9c4f26; --accent-tint: rgba(156,79,38,.14); --sheet: #f1e7d8; } .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 20px; width: 600px; } .g svg { width: 100%; overflow: hidden; }`,
-    `<div class="panel"><div class="g">${Object.values(ART).join("")}</div></div>
+  page(`${fs.readFileSync(rel("assets/ee/ee.css"), "utf8").match(/^\.vol[^\n]*\{[^\n]*\}$|^\.vol \{[\s\S]*?^\}/gm).join("\n")} @font-face { font-family: "STIX Two"; src: url("${fileUrl("assets/fonts/stix-two.woff2")}"); font-weight: 400 700; } .g { --sheet: #fdf9f2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 22px; width: 590px; } .g .vol { --plate: 150px; --in: 13px; --spine: 10px; } .g .vol-title { font-size: 21px; } .g .vol-face { min-height: 78px; padding-block: 13px; }`,
+    `<div class="panel"><div class="g">${COURSES.map((c) => `<div class="vol" style="--cloth:${c.cloth}"><span class="vol-plate${AFLOAT.has(c.slug) ? " is-afloat" : ""}"><img src="${fileUrl("assets/ee/animals", `${c.slug}.webp`)}" alt=""></span><span class="vol-face"><span class="vol-title">${esc(c.name)}</span></span></div>`).join("")}</div></div>
      <div class="copy">
        <div class="top"></div>
-       <div class="mid"><h1 style="font-size:62px">Electronics <span class="gold">engineering</span></h1><p class="desc">A visual roadmap through six courses, with circuits and graphs you can move.</p></div>
+       <div class="mid"><h1 style="font-size:62px">Electronics <span class="gold">engineering</span></h1><p class="desc">Six courses in five levels, with lessons and circuits you can move.</p></div>
        ${footer("/ee")}
      </div>`);
 

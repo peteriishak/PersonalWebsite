@@ -3,7 +3,7 @@
 // books without subfolders, so their subcourses come from the contents of those books.
 //
 // Topics are written "Name | book chapters; book chapters". Every chapter was read off the book's own contents page.
-// `needs` lists the subcourses to finish first. They always sit on a lower level (test/ee.test.mjs checks it).
+// `cloth` is the colour of a course on its covers. `needs` lists the subcourses to finish first. They always sit on a lower level (test/ee.test.mjs checks it).
 
 export const BOOKS = {
   alexander: { title: "Fundamentals of Electric Circuits", by: "Charles K. Alexander, Matthew N. O. Sadiku", short: "Alexander & Sadiku", edition: "6th edition", cover: [400, 512], about: "The main reference for Circuit Theory. Goes from charge to two-port networks, with a solved example next to every idea." },
@@ -20,36 +20,33 @@ export const BOOKS = {
   yates: { title: "Probability and Stochastic Processes", by: "Roy D. Yates, David J. Goodman", short: "Yates & Goodman", edition: "2nd edition", about: "A friendly introduction for electrical and computer engineers, up to random signals." },
   oppenheim: { title: "Signals and Systems", by: "Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab", short: "Oppenheim & Willsky", edition: "2nd edition", cover: [400, 497], about: "Continuous and discrete time side by side: convolution, Fourier, Laplace and z." },
   barkakati: { title: "Linux All-in-One Desk Reference For Dummies", by: "Naba Barkakati", short: "Barkakati", edition: "2nd edition", cover: [400, 507], about: "Eight small books in one, for looking things up while you learn the command line." },
-  mitchell: { title: "Advanced Linux Programming", by: "Mark Mitchell, Jeffrey Oldham, Alex Samuel", short: "Mitchell, Oldham & Samuel", edition: "1st edition", about: "Processes, threads and devices from C. Assumes you can already read C." },
   "latex-beginners": { title: "LaTeX for Beginners", by: "The University of Edinburgh", short: "LaTeX for Beginners", edition: "Workbook, edition 5", about: "A short workbook that ends with you typesetting equations." },
   sizemore: { title: "MATLAB For Dummies", by: "Jim Sizemore, John Paul Mueller", short: "Sizemore & Mueller", edition: "1st edition", about: "The gentle start: vectors, plots and scripts, without assuming you program." },
-  magrab: { title: "An Engineer's Guide to MATLAB", by: "Edward B. Magrab and others", short: "Magrab", edition: "3rd edition", cover: [400, 557], about: "MATLAB on real engineering problems, including control systems and statistics." },
 };
 
 // The course folder each book is in. Floyd is in two folders of Electronics.
 const HOMES = {
   "circuit-theory": ["alexander"], electromagnetics: ["purcell", "ulaby"], electronics: ["floyd", "mano", "malvino", "mazidi"],
   mathematics: ["stewart-precalculus", "stewart-calculus", "strang", "boyce", "yates"], "signals-and-systems": ["oppenheim"],
-  software: ["barkakati", "mitchell", "latex-beginners", "sizemore", "magrab"],
+  software: ["barkakati", "latex-beginners", "sizemore"],
 };
 for (const [course, ids] of Object.entries(HOMES)) for (const id of ids) BOOKS[id].home = course;
 
 export const LEVELS = [
   { n: 1, name: "Foundations", text: "The language of the subject: functions, logic and a computer you can work on." },
   { n: 2, name: "First circuits", text: "Your first real circuits, and the calculus that describes change." },
-  { n: 3, name: "Change and devices", text: "Circuits that take time to respond, and the devices that switch and amplify." },
-  { n: 4, name: "Systems and fields", text: "Alternating current, amplifiers, signals and fields. The core of the degree." },
-  { n: 5, name: "Frequency and waves", text: "Everything seen again by its frequency instead of by its time." },
-  { n: 6, name: "Advanced", text: "Where the courses meet: waves in space, feedback and random signals." },
+  { n: 3, name: "Change and devices", text: "Circuits that take time to respond, devices that switch and amplify, and your first signals." },
+  { n: 4, name: "Systems and fields", text: "Alternating current, amplifiers and fields, and signals seen by their frequency." },
+  { n: 5, name: "Advanced", text: "Where the courses meet: waves in space, feedback and random signals." },
 ];
 
 export const COURSES = [
-  { slug: "circuit-theory", name: "Circuit Theory", line: "How voltage and current behave when you connect things together.", text: "The first engineering course, and the one the others lean on. It starts with a single charge and ends with circuits described by their frequency response." },
-  { slug: "electromagnetics", name: "Electromagnetics", line: "The fields behind every wire, motor and antenna.", text: "Circuit theory hides the fields inside its symbols. This course opens the symbols: what charge does to the space around it, and how that travels as a wave." },
-  { slug: "electronics", name: "Electronics", line: "Diodes, transistors and logic, up to a working computer.", text: "Two sides of the same devices. Used gently, a transistor amplifies. Pushed hard, it switches, and enough switches make a computer." },
-  { slug: "mathematics", name: "Mathematics", line: "The tools that every other course picks up.", text: "Not mathematics for its own sake. Each subcourse is here because something on the roadmap can't be explained without it." },
-  { slug: "signals-and-systems", name: "Signals and Systems", line: "What a system does to whatever you send through it.", text: "Sound, radio, a sensor reading: all of them are signals. This course gives you one way to describe them, and one way to describe what changes them." },
-  { slug: "software", name: "Software", line: "The computer skills an engineer uses every day.", text: "A system you control, a way to compute and plot, and a way to write it all down properly." },
+  { slug: "circuit-theory", cloth: "#99431f", name: "Circuit Theory", line: "How voltage and current behave when you connect things together.", text: "The first engineering course, and the one the others lean on. It starts with a single charge and ends with circuits described by their frequency response." },
+  { slug: "electromagnetics", cloth: "#1f4a6b", name: "Electromagnetics", line: "The fields behind every wire, motor and antenna.", text: "Circuit theory hides the fields inside its symbols. This course opens the symbols: what charge does to the space around it, and how that travels as a wave." },
+  { slug: "electronics", cloth: "#2b5443", name: "Electronics", line: "Diodes, transistors and logic, up to a working computer.", text: "Two sides of the same devices. Used gently, a transistor amplifies. Pushed hard, it switches, and enough switches make a computer." },
+  { slug: "mathematics", cloth: "#85560f", name: "Mathematics", line: "The tools that every other course picks up.", text: "Not mathematics for its own sake. Each subcourse is here because something on the roadmap can't be explained without it." },
+  { slug: "signals-and-systems", cloth: "#683c5f", name: "Signals and Systems", line: "What a system does to whatever you send through it.", text: "Sound, radio, a sensor reading: all of them are signals. This course gives you one way to describe them, and one way to describe what changes them." },
+  { slug: "software", cloth: "#3a3f49", name: "Software", line: "The computer skills an engineer uses every day.", text: "A system you control, a way to compute and plot, and a way to write it all down properly." },
 ];
 
 const sub = (course, id, name, level, needs, text, topics, group) => ({
@@ -69,18 +66,16 @@ export const SUBS = [
   sub("circuit-theory", "ac-circuits", "AC Circuits", 4, ["transient-circuits"], "Sinusoidal sources. Phasors turn the differential equations back into algebra with complex numbers.", [
     "Sinusoids, phasors and impedance | alexander Ch. 9; stewart-precalculus 1.6, 8.3", "Sinusoidal steady-state analysis | alexander Ch. 10", "AC power | alexander Ch. 11",
     "Three-phase circuits | alexander Ch. 12", "Coupled coils and transformers | alexander Ch. 13", "Frequency response and filters | alexander Ch. 14"]),
-  sub("circuit-theory", "advanced-circuit-analysis", "Advanced Circuit Analysis", 6, ["ac-circuits", "differential-equations", "fourier-analysis"], "One method for any input: move the circuit to the s-domain, solve it, and come back.", [
+  sub("circuit-theory", "advanced-circuit-analysis", "Advanced Circuit Analysis", 5, ["ac-circuits", "differential-equations", "fourier-analysis"], "One method for any input: move the circuit to the s-domain, solve it, and come back.", [
     "Laplace transform | alexander Ch. 15", "Circuits in the s-domain | alexander Ch. 16", "Fourier series and transform in circuits | alexander Ch. 17\u201318", "Two-port networks | alexander Ch. 19"]),
 
   sub("electromagnetics", "static-fields", "Static Fields", 4, ["vector-calculus", "dc-circuits"], "Charges at rest and steady currents, and the fields they set up.", [
     "Vectors and coordinate systems | ulaby Ch. 3", "Electric charge and field | purcell Ch. 1; ulaby Ch. 4", "Potential, conductors and capacitance | purcell Ch. 2\u20133; ulaby Ch. 4",
     "Current and resistance | purcell Ch. 4", "Magnetic field and force | purcell Ch. 5\u20136; ulaby Ch. 5", "Fields inside materials | purcell Ch. 10\u201311"]),
-  sub("electromagnetics", "changing-fields", "Changing Fields", 5, ["static-fields"], "A changing magnetic field makes an electric one, and the other way round. Four equations hold all of it.", [
-    "Faraday's law and induction | purcell Ch. 7; ulaby Ch. 6", "Displacement current | purcell Ch. 9; ulaby Ch. 6", "Maxwell's equations | purcell Ch. 9; ulaby Ch. 6"]),
   sub("electromagnetics", "transmission-lines", "Transmission Lines", 5, ["ac-circuits"], "When a wire is long compared with the wavelength, it stops being just a wire.", [
     "Waves and phasors | ulaby Ch. 1", "The lumped-element model | ulaby 2-1 to 2-4", "Reflections and standing waves | ulaby 2-6 to 2-8", "The Smith chart and matching | ulaby 2-10 to 2-11", "Transients on lines | ulaby 2-12"]),
-  sub("electromagnetics", "waves-and-antennas", "Waves and Antennas", 6, ["changing-fields", "transmission-lines"], "Fields that leave the circuit and travel on their own.", [
-    "Plane waves | ulaby Ch. 7", "Reflection and transmission | ulaby Ch. 8", "Radiation and antennas | ulaby Ch. 9", "Satellite links and radar | ulaby Ch. 10"]),
+  sub("electromagnetics", "waves-and-antennas", "Waves and Antennas", 5, ["static-fields", "ac-circuits"], "A changing magnetic field makes an electric one, and the other way round. That is how fields leave the circuit and travel on their own.", [
+    "Faraday's law and induction | purcell Ch. 7; ulaby Ch. 6", "Displacement current and Maxwell's equations | purcell Ch. 9; ulaby Ch. 6", "Plane waves | ulaby Ch. 7", "Reflection and transmission | ulaby Ch. 8", "Radiation and antennas | ulaby Ch. 9", "Satellite links and radar | ulaby Ch. 10"]),
 
   sub("electronics", "diodes-and-transistors", "Diodes and Transistors", 3, ["dc-circuits"], "How semiconductors conduct, and how to set a transistor at the right operating point.", [
     "Semiconductors and the pn junction | floyd Ch. 1", "Diodes and rectifiers | floyd Ch. 2", "Zener and other special diodes | floyd Ch. 3", "Bipolar transistors and their bias | floyd Ch. 4\u20135", "Field-effect transistors | floyd Ch. 8"], "Analog Electronics"),
@@ -110,26 +105,22 @@ export const SUBS = [
     "Vectors and vector functions | stewart-calculus Ch. 12\u201313", "Partial derivatives | stewart-calculus Ch. 14", "Multiple integrals | stewart-calculus Ch. 15", "Divergence, curl and Stokes | stewart-calculus Ch. 16"]),
   sub("mathematics", "probability", "Probability", 4, ["vector-calculus"], "A way to be exact about things you can't predict, such as noise.", [
     "Experiments and probability | yates Ch. 1", "Discrete random variables | yates Ch. 2", "Continuous random variables | yates Ch. 3", "Pairs and vectors | yates Ch. 4\u20135", "Sums, estimates and tests | yates Ch. 6\u20139"]),
-  sub("mathematics", "random-signals", "Random Signals", 6, ["probability", "fourier-analysis"], "Signals that are different every time but follow the same rules.", [
+  sub("mathematics", "random-signals", "Random Signals", 5, ["probability", "fourier-analysis"], "Signals that are different every time but follow the same rules.", [
     "Stochastic processes | yates Ch. 10", "Random signal processing | yates Ch. 11", "Markov chains | yates Ch. 12"]),
 
-  sub("signals-and-systems", "signals-and-lti-systems", "Signals and LTI Systems", 4, ["differential-equations"], "If you know how a system answers one short pulse, you know how it answers everything.", [
+  sub("signals-and-systems", "signals-and-lti-systems", "Signals and LTI Systems", 3, ["calculus", "linear-algebra"], "If you know how a system answers one short pulse, you know how it answers everything. Goes well next to Differential Equations.", [
     "Signals and their properties | oppenheim Ch. 1", "Linear time-invariant systems | oppenheim Ch. 2", "Convolution | oppenheim Ch. 2", "Fourier series | oppenheim Ch. 3"]),
-  sub("signals-and-systems", "fourier-analysis", "Fourier Analysis and Sampling", 5, ["signals-and-lti-systems"], "Any signal as a sum of sinusoids, and what is lost when you only keep samples.", [
+  sub("signals-and-systems", "fourier-analysis", "Fourier Analysis and Sampling", 4, ["signals-and-lti-systems"], "Any signal as a sum of sinusoids, and what is lost when you only keep samples.", [
     "Continuous-time Fourier transform | oppenheim Ch. 4", "Discrete-time Fourier transform | oppenheim Ch. 5", "Filters in time and frequency | oppenheim Ch. 6", "Sampling | oppenheim Ch. 7", "Modulation and communication | oppenheim Ch. 8"]),
-  sub("signals-and-systems", "transforms-and-feedback", "Laplace, z and Feedback", 6, ["fourier-analysis"], "Poles and zeros, stability, and systems that watch their own output.", [
+  sub("signals-and-systems", "transforms-and-feedback", "Laplace, z and Feedback", 5, ["fourier-analysis"], "Poles and zeros, stability, and systems that watch their own output.", [
     "The Laplace transform | oppenheim Ch. 9", "The z-transform | oppenheim Ch. 10", "Linear feedback systems | oppenheim Ch. 11"]),
 
-  sub("software", "linux-essentials", "Linux Essentials", 1, [], "Files, the shell and users. Enough to be comfortable on the system most engineering tools run on.", [
+  sub("software", "linux-essentials", "Linux", 1, [], "Files, the shell and users. Enough to be comfortable on the system most engineering tools run on.", [
     "What Linux is | barkakati Book I", "The shell and the file system | barkakati Book II, Ch. 2\u20133", "Text editors | barkakati Book II, Ch. 5", "Users, files and packages | barkakati Book V, Ch. 1\u20134", "Shell scripts | barkakati Book VIII, Ch. 3"]),
   sub("software", "writing-with-latex", "Writing with LaTeX", 1, [], "Reports and equations that look the way they do in the books.", [
     "Structure of a document | latex-beginners Ch. 2", "Text, tables and figures | latex-beginners Ch. 3\u20135", "Equations | latex-beginners Ch. 6", "References | latex-beginners Ch. 7"]),
-  sub("software", "matlab-essentials", "MATLAB Essentials", 2, ["precalculus"], "A calculator that takes whole graphs. Use it to check every answer you work out by hand.", [
+  sub("software", "matlab-essentials", "MATLAB", 2, ["precalculus"], "A calculator that takes whole graphs. Use it to check every answer you work out by hand.", [
     "First steps | sizemore Ch. 1\u20134", "Vectors and matrices | sizemore Ch. 5", "Plots | sizemore Ch. 6\u20137", "Scripts and functions | sizemore Ch. 8\u201310", "Solving equations | sizemore Ch. 14"]),
-  sub("software", "linux-programming", "Programming on Linux", 3, ["linux-essentials"], "Programs that run together and talk to hardware, written in C.", [
-    "C on Linux | barkakati Book VIII, Ch. 1\u20132", "Good GNU/Linux software | mitchell Ch. 1\u20132", "Processes and threads | mitchell Ch. 3\u20135", "Devices and system calls | mitchell Ch. 6\u20138"]),
-  sub("software", "matlab-for-engineers", "MATLAB for Engineers", 4, ["matlab-essentials", "linear-algebra"], "The same tool, now on engineering problems with real data.", [
-    "Matrices and program flow | magrab Ch. 2, 4", "Numerical functions | magrab Ch. 5", "2D and 3D graphics | magrab Ch. 6\u20137", "Statistics | magrab Ch. 8", "Control systems | magrab Ch. 10"]),
 ];
 
 /* ------------------------------------------------- lessons of Circuit Theory */

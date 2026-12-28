@@ -1,6 +1,7 @@
 // Writes every page under /ee/. The content is in data.mjs and lessons.mjs, the interactive parts are in assets/ee/.
 
-import { ART } from "./art.mjs";
+import { AFLOAT, ANIMALS } from "./animals.mjs";
+import { LESSON_ART } from "./art.mjs";
 import { BOOKS, COURSES, LESSONS, LEVELS, SUBS, booksOf, leadsTo, lessonsOf, lessonUrl, subById, subsOf, subUrl, usedBy } from "./data.mjs";
 import { CONTENT } from "./lessons.mjs";
 import { KATEX, blocks, rich, tex } from "./blocks.mjs";
@@ -8,6 +9,7 @@ import { KATEX, blocks, rich, tex } from "./blocks.mjs";
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const courseOf = (slug) => COURSES.find((c) => c.slug === slug);
 const READY = LESSONS.filter((l) => l.slug);
+const onLevel = (n) => COURSES.flatMap((c) => subsOf(c.slug).filter((s) => s.level === n));
 const topicCount = (list) => list.reduce((n, s) => n + s.topics.length, 0);
 const levelsOf = (list) => { const l = list.map((s) => s.level); const [a, b] = [Math.min(...l), Math.max(...l)]; return a === b ? `Level ${a}` : `Levels ${a} to ${b}`; };
 
@@ -18,26 +20,38 @@ export const eePages = ({ page, esc, crumbs, person, keepVersion }) => {
   const katex = `  <script src="${KATEX}.js" defer></script>\n`;
   const module = (f) => `  <script type="module" src="/assets/ee/${f}"></script>\n`;
 
-  const nav = (here) => `    <nav class="ee-nav wrap" aria-label="Electronics engineering">
-      ${[["Overview", "/ee/"], ["Roadmap", "/ee/roadmap/"], ["Library", "/ee/library/"]].map(([n, u]) => `<a href="${u}"${u === here ? ' aria-current="page"' : ""}>${n}</a>`).join("")}
-    </nav>`;
+  // One bar on every page: the three views first, then the six courses.
+  const nav = (here, sticky = true) => {
+    const link = ([n, u]) => `<a href="${u}"${here === u ? ' aria-current="page"' : here.startsWith(u) && u !== "/ee/" ? ' aria-current="true"' : ""}>${esc(n)}</a>`;
+    return `    <nav class="ee-bar${sticky ? " is-sticky" : ""}" aria-label="Electronics engineering"><div class="wrap">
+      ${[["Overview", "/ee/"], ["Roadmap", "/ee/roadmap/"], ["Library", "/ee/library/"]].map(link).join("")}<i></i>${COURSES.map((c) => link([c.name, `/ee/${c.slug}/`])).join("")}
+    </div></nav>`;
+  };
   const add = (url, { title, description, main, scripts = "", ld = {}, trail = [] }) => out.push([`${url.slice(1)}index.html`, page({
     url, active: "", title, description, ...og, styles, scripts,
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: `https://peterishak.dev${url}`, description, author: person, isAccessibleForFree: true, breadcrumb: crumbs(["Electronics engineering", "/ee/"], ...trail), ...ld },
     main: `  <main id="main" class="surface-cream ee">\n${main}\n  </main>`,
   })]);
 
+  const animal = (id, eager) => {
+    const [, w, h] = ANIMALS[id];
+    return `<span class="vol-plate${AFLOAT.has(id) ? " is-afloat" : ""}"><img src="/assets/ee/animals/${id}.webp" width="${w}" height="${h}" alt=""${eager ? "" : ' loading="lazy"'}></span>`;
+  };
+  const cloth = (slug) => ` style="--cloth:${courseOf(slug).cloth}"`;
+  // A subcourse as a small book in the colour of its course.
+  const mini = (s) => `${animal(s.id)}<span class="vol-face"><span class="vol-title">${esc(s.name)}</span></span>`;
+
+  // What to read stays folded away, so that a subject is its topics first.
   const refs = (t) => t.refs.map((r) => `<a href="/ee/library/#${r.book}">${esc(BOOKS[r.book].short)}</a>, ${esc(r.at)}`).join("<br>");
-  const topics = (s) => `<ul class="topics">${s.topics.map((t) => `<li><span>${esc(t.title)}</span><span class="topic-at">${refs(t)}</span></li>`).join("")}</ul>`;
-  const links = (list) => list.map((s) => `<a class="chip" href="${subUrl(s)}" data-sub="${s.id}">${esc(s.name)}</a>`).join("");
+  const reading = (s) => `<details class="fold"><summary>Where to read it</summary><ul class="topics">${s.topics.map((t) => `<li><span>${esc(t.title)}</span><span class="topic-at">${refs(t)}</span></li>`).join("")}</ul></details>`;
+  const topicList = (s) => `<ul class="plain">${s.topics.map((t) => `<li>${esc(t.title)}</li>`).join("")}</ul>`;
+  const links = (list) => list.map((s) => `<a class="chip" href="${subUrl(s)}" data-sub="${s.id}"${cloth(s.course)}>${esc(s.name)}</a>`).join("");
   const ties = (s) => {
     const next = leadsTo(s.id);
-    return `<dl class="ties"><div><dt>First</dt><dd>${s.needs.length ? links(s.needs.map((n) => subById.get(n))) : "Nothing. You can start here."}</dd></div>${next.length ? `<div><dt>Then</dt><dd>${links(next)}</dd></div>` : ""}</dl>`;
+    return `<dl class="ties"><div><dt>Before</dt><dd>${s.needs.length ? links(s.needs.map((n) => subById.get(n))) : "Nothing. You can start here."}</dd></div>${next.length ? `<div><dt>After</dt><dd>${links(next)}</dd></div>` : ""}</dl>`;
   };
-  const lessonCount = (list) => { const ready = list.filter((l) => l.slug).length; return ready ? `Lessons: ${ready} ready, ${list.length - ready} planned` : "Lessons, planned"; };
-  const lessonList = (list) => `<ol class="lessons" start="${list[0].n}">${list.map((l) => l.slug
-    ? `<li class="is-ready" data-lesson-row="${l.slug}"><a href="${lessonUrl(l)}"><span class="l-n">${l.n}</span><span class="l-t">${esc(l.title)}</span><span class="l-s">Ready</span></a></li>`
-    : `<li><span class="l-n">${l.n}</span><span class="l-t">${esc(l.title)}</span></li>`).join("")}</ol>`;
+  const lessonCards = (list) => `<ol class="lesson-cards">${list.map((l) => `<li data-lesson-row="${l.slug}"><a href="${lessonUrl(l)}"><span class="lesson-art">${LESSON_ART[l.slug]}</span><span class="l-t">${esc(l.title)}</span><span class="lesson-meta">Lesson ${l.n}, ${CONTENT[l.slug].minutes} min<span class="l-s"></span></span></a></li>`).join("")}</ol>`;
+  const planned = (list) => `<details class="fold"><summary>${plural(list.length, "lesson")} planned</summary><ol class="lessons">${list.map((l) => `<li><span class="l-n">${l.n}</span><span>${esc(l.title)}</span></li>`).join("")}</ol></details>`;
   const cover = (id, cls = "") => {
     const b = BOOKS[id];
     return b.cover
@@ -47,129 +61,74 @@ export const eePages = ({ page, esc, crumbs, person, keepVersion }) => {
 
   /* ------------------------------------------------------------ overview */
 
-  const card = (c) => {
+  const courseVol = (c, tag, eager) => {
     const list = subsOf(c.slug);
-    const lessons = c.slug === "circuit-theory";
-    return `        <li class="course"><a href="/ee/${c.slug}/"><span class="course-art">${ART[c.slug]}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><span class="course-facts">${plural(list.length, "subcourse")}, ${plural(topicCount(list), "topic")}<br>${levelsOf(list)}</span>${lessons ? `<span class="course-state is-on">${READY.length} of ${LESSONS.length} lessons ready</span>` : '<span class="course-state">Reading list ready, lessons planned</span>'}</a></li>`;
+    return `${animal(c.slug, eager)}<span class="vol-face"><${tag} class="vol-title">${esc(c.name)}</${tag}><span class="vol-line">${esc(c.line)}</span><span class="vol-foot"><span>${plural(list.length, "subcourse")}</span><span>${levelsOf(list)}</span></span></span>${c.slug === "circuit-theory" ? `<span class="vol-ribbon">${READY.length} lessons ready</span>` : ""}`;
   };
   add("/ee/", {
     title: "Electronics Engineering: Roadmap and Visual Lessons",
     description: `A roadmap through ${COURSES.length} electronics engineering courses in ${LEVELS.length} levels, with ${Object.keys(BOOKS).length} reference books and interactive circuit theory lessons.`,
     ld: { "@type": "WebPage" },
-    scripts: katex + module("figs/ohms-law.js") + module("ee.js"),
+    scripts: module("ee.js"),
     main: `${nav("/ee/")}
-    <div class="wrap ee-hero">
-      <div class="ee-hero-text">
-        <h1 class="display">Electronics engineering you can move.</h1>
-        <p class="page-lede">Six courses on one roadmap, taught with circuits and graphs that answer when you touch them. Start by dragging the voltage.</p>
-        <div class="hero-actions"><a class="btn-primary" href="${lessonUrl(READY[0])}" data-continue>Start with lesson 1</a><a class="btn-second" href="/ee/roadmap/">See the roadmap</a></div>
-      </div>
-      <figure class="fig" data-fig="ohm" data-hero aria-label="Ohm's law"><div class="fig-stage"><noscript><p>This circuit needs JavaScript turned on.</p></noscript></div></figure>
+    <div class="wrap ee-open">
+      <h1 class="display">Electronics engineering, in the right order.</h1>
+      <p class="page-lede">Six courses in five levels, from your first circuit to antennas and feedback. Every subject shows what to learn before it and what it opens.</p>
     </div>
-    <section class="wrap ee-block" id="courses" aria-labelledby="h-courses">
-      <div class="ee-head"><h2 id="h-courses">Courses</h2><p>Circuit Theory is the first one with lessons. The other five already have their topics and their reading in order.</p></div>
-      <ul class="courses">
-${COURSES.map(card).join("\n")}
+    <section class="wrap" id="courses" aria-label="Courses">
+      <ul class="covers">
+${COURSES.map((c, i) => `        <li><a class="vol vol-course" href="/ee/${c.slug}/"${cloth(c.slug)}>${courseVol(c, "h2", i < 3)}</a></li>`).join("\n")}
       </ul>
     </section>
+    <section class="wrap ee-block" aria-labelledby="h-lessons">
+      <div class="ee-head"><h2 id="h-lessons">Lessons you can do now</h2><p>The start of Circuit Theory. Each one has circuits you can drag, a solved problem and three questions.</p></div>
+      ${lessonCards(READY)}
+    </section>
     <section class="wrap ee-block" aria-labelledby="h-levels">
-      <div class="ee-head"><h2 id="h-levels">What to study first</h2><p>Everything on a level only needs the levels before it.</p></div>
+      <div class="ee-head"><h2 id="h-levels">What to study first</h2><p>Everything on a level only needs the levels before it. <a class="text-link" href="/ee/roadmap/">Open the roadmap</a></p></div>
       <ol class="levels">
-${LEVELS.map((l) => `        <li><h3><span>Level ${l.n}</span>${esc(l.name)}</h3><ul>${SUBS.filter((s) => s.level === l.n).map((s) => `<li><a href="${subUrl(s)}">${esc(s.name)}</a></li>`).join("")}</ul></li>`).join("\n")}
+${LEVELS.map((l) => `        <li><h3><span>Level ${l.n}</span>${esc(l.name)}</h3><ul>${onLevel(l.n).map((s) => `<li${cloth(s.course)}><a href="/ee/roadmap/#${s.id}">${esc(s.name)}</a></li>`).join("")}</ul></li>`).join("\n")}
       </ol>
-      <a class="btn-second" href="/ee/roadmap/">See how they connect</a>
     </section>
     <section class="wrap ee-block" aria-labelledby="h-books">
-      <div class="ee-head"><h2 id="h-books">Library</h2><p>${plural(Object.keys(BOOKS).length, "book")} behind the courses, and where each one is used.</p></div>
+      <div class="ee-head"><h2 id="h-books">Library</h2><p>${plural(Object.keys(BOOKS).length, "book")} behind the courses, and where each one is used. <a class="text-link" href="/ee/library/">Open the library</a></p></div>
       <ul class="shelf">${Object.entries(BOOKS).filter(([, b]) => b.cover).map(([id, b]) => `<li><a href="/ee/library/#${id}" aria-label="${esc(b.title)}">${cover(id)}</a></li>`).join("")}</ul>
-      <a class="btn-second" href="/ee/library/">Open the library</a>
+      <p class="credit">The animals are old engravings from the Pearson Scott Foresman archive, in the public domain.</p>
     </section>`,
   });
 
   /* ------------------------------------------------------------- roadmap */
 
-  const ROWS = ["mathematics", "signals-and-systems", "circuit-theory", "electromagnetics", "electronics", "software"];
-  const map = (() => {
-    const [LABEL, COL, W, H, SLOT, HEAD, PAD] = [112, 184, 150, 50, 66, 58, 14];
-    const at = new Map();
-    const rows = [];
-    let y = HEAD;
-    for (const c of ROWS) {
-      const list = subsOf(c);
-      const slots = Math.max(...LEVELS.map((l) => list.filter((s) => s.level === l.n).length));
-      const top = y + PAD / 2;
-      for (const l of LEVELS) {
-        const cell = list.filter((s) => s.level === l.n);
-        cell.forEach((s, k) => at.set(s.id, { x: LABEL + (l.n - 1) * COL, y: top + ((slots - cell.length) / 2 + k) * SLOT + (SLOT - H) / 2 }));
-      }
-      rows.push({ c, y, h: slots * SLOT + PAD });
-      y += slots * SLOT + PAD;
-    }
-    const height = y;
-    // Long wires run between the nodes. Look for a height that no node on the way touches.
-    const free = (from, to, want) => {
-      const blocked = [...at.values()].filter((n) => n.x > from && n.x + W < to).map((n) => [n.y - 5, n.y + H + 5]);
-      for (let d = 0; d < height; d += 2) for (const c of [want - d, want + d]) if (c > HEAD && c < height && blocked.every(([a, b]) => c < a || c > b)) return c;
-      return want;
-    };
-    const trunks = new Map();
-    const edges = SUBS.flatMap((s) => s.needs.map((n) => [n, s.id]));
-    const used = [];
-    const wires = edges.map(([a, b]) => {
-      const [p, q] = [at.get(a), at.get(b)];
-      const lane = `${p.x}`;
-      if (!trunks.has(lane)) trunks.set(lane, []);
-      const mates = trunks.get(lane);
-      if (!mates.includes(a)) mates.push(a);
-      const x1 = p.x + W + 7 + (mates.indexOf(a) % 6) * 4;
-      const inputs = subById.get(b).needs;
-      const y1 = p.y + H / 2;
-      const y2 = q.y + H / 2 + (inputs.indexOf(a) - (inputs.length - 1) / 2) * 11;
-      let d;
-      if (q.x - p.x === COL) d = `M${p.x + W} ${y1}H${x1}V${y2}H${q.x}`;
-      else {
-        let c = free(p.x, q.x, y2);
-        while (used.some((u) => Math.abs(u - c) < 3)) c += 4;
-        used.push(c);
-        const x2 = q.x - 8 - (inputs.indexOf(a) % 3) * 4;
-        d = Math.abs(c - y2) < 3 ? `M${p.x + W} ${y1}H${x1}V${y2}H${q.x}` : `M${p.x + W} ${y1}H${x1}V${c}H${x2}V${y2}H${q.x}`;
-      }
-      return `<path data-from="${a}" data-to="${b}" d="${d}"/>`;
-    });
-    const width = LABEL + 5 * COL + W;
-    return `<div class="map" style="--mw:${width}px;--mh:${height}px">
-        ${rows.map((r) => `<div class="map-row" style="top:${r.y}px;height:${r.h}px"><a href="/ee/${r.c}/">${esc(courseOf(r.c).name)}</a></div>`).join("")}
-        ${LEVELS.map((l) => `<div class="map-col" style="left:${LABEL + (l.n - 1) * COL}px;width:${W}px"><b>Level ${l.n}</b>${esc(l.name)}</div>`).join("")}
-        <svg class="map-wires" viewBox="0 0 ${width} ${height}" aria-hidden="true">${wires.join("")}</svg>
-        ${LEVELS.flatMap((l) => ROWS.flatMap((c) => subsOf(c).filter((s) => s.level === l.n))).map((s) => `<a class="map-node" href="${subUrl(s)}" data-node="${s.id}" style="left:${at.get(s.id).x}px;top:${at.get(s.id).y}px;width:${W}px;height:${H}px">${esc(s.name)}</a>`).join("")}
-      </div>`;
-  })();
-  const outline = LEVELS.map((l) => {
-    const list = ROWS.flatMap((c) => subsOf(c).filter((s) => s.level === l.n));
-    return `      <details class="lv" open><summary><h2><span>Level ${l.n}</span>${esc(l.name)}</h2><p>${esc(l.text)}</p></summary>
-        <div class="lv-body">${list.map((s) => `<details class="sb" id="map-${s.id}"><summary><span class="sb-name">${esc(s.name)}</span><span class="sb-course">${esc(courseOf(s.course).name)}${s.group ? `, ${esc(s.group)}` : ""}</span><span class="sb-count">${plural(s.topics.length, "topic")}</span></summary>
-          <div class="sb-body"><div class="sb-text"><p>${esc(s.text)}</p>${ties(s)}<a class="btn-second" href="${subUrl(s)}">Open in ${esc(courseOf(s.course).name)}</a></div><div class="sb-topics">${topics(s)}${lessonsOf(s.id).length ? `<details class="ls"><summary>${lessonCount(lessonsOf(s.id))}</summary>${lessonList(lessonsOf(s.id))}</details>` : ""}</div></div></details>`).join("\n          ")}</div></details>`;
-  }).join("\n");
+  // Five shelves of small books. Picking one opens its details under its row and marks what comes before and after it.
+  const node = (s) => `<a class="vol vol-mini" id="${s.id}" href="${subUrl(s)}" data-node data-course="${s.course}" data-needs="${s.needs.join(" ")}"${cloth(s.course)}>${mini(s)}<span class="visually-hidden">, ${esc(courseOf(s.course).name)}</span></a>`;
+  const peek = (s) => {
+    const ready = lessonsOf(s.id).filter((l) => l.slug);
+    return `<section class="peek" id="peek-${s.id}" aria-labelledby="peek-h-${s.id}"${cloth(s.course)} hidden>
+          <div class="peek-text"><p class="peek-course">${esc(courseOf(s.course).name)}</p><h3 id="peek-h-${s.id}">${esc(s.name)}</h3><p>${esc(s.text)}</p><a class="btn-second" href="${subUrl(s)}">${ready.length ? `See its ${ready.length} lessons` : `Open in ${esc(courseOf(s.course).name)}`}</a></div>
+          <div class="peek-topics"><h4>Topics</h4>${topicList(s)}</div>
+          <div class="peek-ties">${ties(s)}</div>
+          ${reading(s)}
+          <button class="peek-close" type="button" aria-label="Close"></button>
+        </section>`;
+  };
   add("/ee/roadmap/", {
     title: "Electronics Engineering Roadmap", trail: [["Roadmap", "/ee/roadmap/"]],
     description: `What to study first in electronics engineering and what comes next: ${SUBS.length} subcourses in ${LEVELS.length} levels, with every topic, prerequisite and book chapter.`,
     scripts: module("roadmap.js") + module("ee.js"),
     main: `${nav("/ee/roadmap/")}
-    <div class="wrap ee-top">
+    <div class="wrap ee-open">
       <h1 class="display">Roadmap</h1>
-      <p class="page-lede">${SUBS.length} subcourses in ${LEVELS.length} levels. Each one needs only what comes on the levels before it.</p>
+      <p class="page-lede">${SUBS.length} subcourses in ${LEVELS.length} levels. Start at the top. Pick a book to see its topics, what comes before it and what it opens.</p>
     </div>
-    <div class="wrap map-tools" hidden>
-      <div class="choose" role="group" aria-label="View"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
-      <p class="map-hint">Pick a subject. Lines lead in from what comes first and out to what it opens.</p><div class="map-fold"><button type="button" class="press" data-fold="open">Open all</button><button type="button" class="press" data-fold="close">Close all</button></div>
-    </div>
-    <div class="wrap map-wrap" data-panel="map" hidden>
-      ${map}
-      <div class="map-panel" aria-live="polite"></div>
-    </div>
-    <div class="wrap outline" data-panel="list">
-${outline}
-    </div>`,
+    <div class="wrap road-tools" role="group" aria-label="Show one course" hidden><button type="button" data-show="" aria-pressed="true">All courses</button>${COURSES.map((c) => `<button type="button" data-show="${c.slug}" aria-pressed="false"${cloth(c.slug)}>${esc(c.name)}</button>`).join("")}</div>
+    <ol class="wrap road">
+${LEVELS.map((l) => `      <li class="road-level"><div class="road-head"><span class="road-n" aria-hidden="true">${l.n}</span><h2><span class="visually-hidden">Level ${l.n}: </span>${esc(l.name)}</h2><p>${esc(l.text)}</p></div>
+        <div class="road-shelf">
+        ${onLevel(l.n).map(node).join("\n        ")}
+        </div>
+        ${onLevel(l.n).map(peek).join("\n        ")}
+      </li>`).join("\n")}
+    </ol>`,
   });
 
   /* ------------------------------------------------------------- courses */
@@ -178,25 +137,33 @@ ${outline}
     const list = subsOf(c.slug);
     const books = [...new Set(list.flatMap(booksOf))];
     const groups = [...new Set(list.map((s) => s.group || ""))];
-    const section = (s) => `      <section class="sub" id="${s.id}" aria-labelledby="h-${s.id}">
-        <div class="sub-text"><p class="sub-level">Level ${s.level}</p><h2 id="h-${s.id}">${esc(s.name)}</h2><p>${esc(s.text)}</p>${ties(s)}</div>
-        <div class="sub-list"><h3>Topics and where to read them</h3>${topics(s)}${lessonsOf(s.id).length ? `<h3>${lessonCount(lessonsOf(s.id))}</h3>${lessonList(lessonsOf(s.id))}` : ""}</div>
-      </section>`;
+    const stop = (s) => {
+      const lessons = lessonsOf(s.id);
+      const [ready, later] = [lessons.filter((l) => l.slug), lessons.filter((l) => !l.slug)];
+      return `        <li class="stop" id="${s.id}">
+          <div class="vol vol-mini" aria-hidden="true">${mini(s)}</div>
+          <div class="stop-text"><p class="stop-level">Level ${s.level}</p><${under} class="stop-name">${esc(s.name)}</${under}><p>${esc(s.text)}</p>${ties(s)}</div>
+          <div class="stop-topics">${topicList(s)}${reading(s)}${later.length ? planned(later) : ""}</div>${ready.length ? `
+          <div class="stop-lessons">${lessonCards(ready)}</div>` : ""}
+        </li>`;
+    };
+    const under = groups.length > 1 ? "h3" : "h2";
     const built = c.slug === "circuit-theory";
     add(`/ee/${c.slug}/`, {
       title: `${c.name}: Topics, Order and Books`, trail: [[c.name, `/ee/${c.slug}/`]],
       description: `${c.line} ${plural(list.length, "subcourse")} and ${topicCount(list)} topics in order, with the book chapters for each${built ? `, and the first ${READY.length} of ${LESSONS.length} interactive lessons` : ""}.`,
       ld: { "@type": "Course", name: c.name, description: c.text, provider: person, hasPart: built ? READY.map((l) => ({ "@type": "LearningResource", name: l.title, url: `https://peterishak.dev${lessonUrl(l)}` })) : undefined },
       scripts: module("ee.js"),
-      main: `${nav("")}
-    <div class="wrap ee-top course-top">
-      <div><h1 class="display">${esc(c.name)}</h1><p class="page-lede">${esc(c.text)}</p>${built ? `<div class="hero-actions"><a class="btn-primary" href="${lessonUrl(READY[0])}" data-continue>Start with lesson 1</a></div>` : `<p class="course-note">The lessons for this course aren't written yet. The order and the reading are, so you can already study it from the books.</p>`}</div>
-      <span class="course-art">${ART[c.slug]}</span>
+      main: `${nav(`/ee/${c.slug}/`)}
+    <div class="wrap course-top"${cloth(c.slug)}>
+      <div class="vol vol-course" aria-hidden="true">${animal(c.slug, true)}<span class="vol-face"><span class="vol-title">${esc(c.name)}</span></span></div>
+      <div><h1 class="display">${esc(c.name)}</h1><p class="page-lede">${esc(c.text)}</p><p class="course-facts">${plural(list.length, "subcourse")}, ${plural(topicCount(list), "topic")}, ${levelsOf(list).toLowerCase()}.${built ? ` The first ${READY.length} of ${LESSONS.length} lessons are ready.` : " The lessons aren't written yet, but the order and the reading are."}</p></div>
     </div>
     <div class="wrap">
-${groups.map((g) => `${g ? `      <h2 class="group">${esc(g)}</h2>\n` : ""}${list.filter((s) => (s.group || "") === g).map(section).join("\n")}`).join("\n")}
+${groups.map((g) => `${g ? `      <h2 class="group">${esc(g)}</h2>\n` : ""}      <ol class="path"${cloth(c.slug)}>
+${list.filter((s) => (s.group || "") === g).map(stop).join("\n")}
+      </ol>`).join("\n")}
       <section class="sub-books" aria-labelledby="h-course-books"><h2 id="h-course-books">Books for this course</h2><ul class="shelf is-named">${books.map((b) => `<li><a href="/ee/library/#${b}">${cover(b)}<span>${esc(BOOKS[b].title)}</span></a></li>`).join("")}</ul></section>
-      <p class="more-courses">Other courses: ${COURSES.filter((o) => o !== c).map((o) => `<a href="/ee/${o.slug}/">${esc(o.name)}</a>`).join(" ")}</p>
     </div>`,
     });
   }
@@ -216,9 +183,9 @@ ${groups.map((g) => `${g ? `      <h2 class="group">${esc(g)}</h2>\n` : ""}${lis
     title: "Electronics Engineering Books, by Course", trail: [["Library", "/ee/library/"]],
     description: `The ${Object.keys(BOOKS).length} books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.`,
     ld: { mainEntity: { "@type": "ItemList", itemListElement: Object.values(BOOKS).map((b, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Book", name: b.title, author: b.by, bookEdition: b.edition } })) } },
-    scripts: module("library.js"),
+    scripts: module("library.js") + module("ee.js"),
     main: `${nav("/ee/library/")}
-    <div class="wrap ee-top">
+    <div class="wrap ee-open">
       <h1 class="display">Library</h1>
       <p class="page-lede">The books behind the roadmap, and exactly where each one is used. These are references: the books themselves aren't hosted here.</p>
     </div>
@@ -246,7 +213,7 @@ ${Object.entries(BOOKS).filter(([, b]) => b.home === c.slug).map(book).join("\n"
       description: `${c.lede} Lesson ${l.n} of Circuit Theory, with interactive figures, a solved problem and three questions.`,
       ld: { "@type": "LearningResource", name: l.title, learningResourceType: "Lesson", timeRequired: `PT${c.minutes}M`, educationalLevel: "Undergraduate", isPartOf: { "@type": "Course", name: "Circuit Theory", url: "https://peterishak.dev/ee/circuit-theory/" }, teaches: c.parts.map((p) => p.title) },
       scripts: katex + module(`figs/${l.slug}.js`) + module("ee.js") + module("lesson.js"),
-      main: `${nav("")}
+      main: `${nav(lessonUrl(l), false)}
     <article data-lesson="${l.slug}">
       <header class="wrap ee-top lesson-top">
         <p class="trail"><a href="/ee/circuit-theory/">Circuit Theory</a> <a href="/ee/circuit-theory/#${l.sub}">${esc(subById.get(l.sub).name)}</a></p>

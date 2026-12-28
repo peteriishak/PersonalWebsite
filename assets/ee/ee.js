@@ -23,3 +23,6 @@ if (go && Object.keys(done).length) {
   const next = order.find(([slug]) => !done[slug]?.done);
   if (next) { go.href = `${ANTENNA ? "/antenna/" : "/ee/circuit-theory/"}${next[0]}/`; go.textContent = `Continue with ${next[1]}`; } else { go.textContent = "Go over the lessons again"; }
 }
+// On a small screen the bar scrolls sideways: start it where you are.
+const here = document.querySelector(".ee-bar [aria-current]");
+if (here) { const bar = here.parentNode; bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2; }

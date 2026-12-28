@@ -140,12 +140,15 @@ answer. What is written stays in the browser.
 Theory has its first five lessons; the rest are listed as planned.
 
 - `scripts/ee/data.mjs` holds the courses, subcourses, topics, prerequisites, books and the list of lessons. A subcourse may only
-  need subcourses from lower levels. `scripts/ee/pages.mjs` writes the pages, and routes the lines of the map.
+  need subcourses from lower levels. `scripts/ee/pages.mjs` writes the pages. Book chapters stay folded under "Where to read it".
+- The covers show old engravings from the Pearson Scott Foresman archive (public domain). `scripts/ee/animals.mjs` lists the animal and
+  the source file of each one, and `scripts/ee/ink.sh` turns a scan into a transparent picture in `assets/ee/animals/`. A new course
+  or subcourse needs one.
 - `scripts/ee/lessons.mjs` holds the text, solved problem and questions of each lesson. Maths goes between dollar signs, with `\cv`,
   `\ci`, `\cp` and `\cq` for the colours of voltage, current, power and charge. Those colours mean nothing else on these pages.
 - `assets/ee/figs/<lesson>.js` holds the figures of a lesson. `assets/ee/lib/` has what they share: circuit symbols (`draw.js`),
   graphs (`plot.js`), sliders and goals (`ui.js`), numbers with units (`format.js`) and a circuit solver (`solve.js`).
-- To add a lesson: give it a `slug` in `data.mjs`, its text in `lessons.mjs` and its figures in `figs/<slug>.js`, add it to `ORDER` in
+- To add a lesson: give it a `slug` in `data.mjs`, a small drawing in `art.mjs`, its text in `lessons.mjs` and its figures in `figs/<slug>.js`, add it to `ORDER` in
   `assets/ee/ee.js`, then run `npm run build` and `npm test`.
 - The books are references only. Their files stay in `Electronics Engineering/`, which git and the server both leave out.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Electronics Engineering Books, by Course | Peter Ishak</title>
-  <meta name="description" content="The 18 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
+  <meta name="description" content="The 16 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
   <meta name="author" content="Peter Ishak">
   <meta name="theme-color" content="#F1E7D8">
   <link rel="canonical" href="https://peterishak.dev/ee/library/">
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="Peter Ishak">
   <meta property="og:url" content="https://peterishak.dev/ee/library/">
   <meta property="og:title" content="Electronics Engineering Books, by Course">
-  <meta property="og:description" content="The 18 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
-  <meta property="og:image" content="https://peterishak.dev/assets/og/ee.png?v=81f95231">
+  <meta property="og:description" content="The 16 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
+  <meta property="og:image" content="https://peterishak.dev/assets/og/ee.png?v=0a446057">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
   <meta name="twitter:site" content="@peteriishak">
   <meta name="twitter:creator" content="@peteriishak">
   <meta name="twitter:title" content="Electronics Engineering Books, by Course">
-  <meta name="twitter:description" content="The 18 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
-  <meta name="twitter:image" content="https://peterishak.dev/assets/og/ee.png?v=81f95231">
+  <meta name="twitter:description" content="The 16 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.">
+  <meta name="twitter:image" content="https://peterishak.dev/assets/og/ee.png?v=0a446057">
   <meta name="twitter:image:alt" content="Electronics engineering, a visual roadmap and lessons by Peter Ishak">
 
   <link rel="icon" href="/assets/favicon.svg?v=8" type="image/svg+xml">
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/styles.css?v=fd4143b1">
   <link rel="stylesheet" href="/site.css?v=a46cbebd">
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.3/katex.min.css?v=215457f8">
-  <link rel="stylesheet" href="/assets/ee/ee.css?v=28fd7e07">
+  <link rel="stylesheet" href="/assets/ee/ee.css?v=a58d161a">
 
   <script>document.documentElement.classList.add("js");</script>
   <!-- PostHog (project PersonalWebsite, 756507), through /ingest on this domain. Only the live site reports. -->
@@ -53,7 +53,7 @@
     "@type": "CollectionPage",
     "name": "Electronics Engineering Books, by Course",
     "url": "https://peterishak.dev/ee/library/",
-    "description": "The 18 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.",
+    "description": "The 16 books behind the electronics engineering roadmap, sorted by course, with the chapters each subcourse uses.",
     "author": {
       "@type": "Person",
       "name": "Peter Ishak",
@@ -231,16 +231,6 @@
           "position": 15,
           "item": {
             "@type": "Book",
-            "name": "Advanced Linux Programming",
-            "author": "Mark Mitchell, Jeffrey Oldham, Alex Samuel",
-            "bookEdition": "1st edition"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 16,
-          "item": {
-            "@type": "Book",
             "name": "LaTeX for Beginners",
             "author": "The University of Edinburgh",
             "bookEdition": "Workbook, edition 5"
@@ -248,22 +238,12 @@
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 16,
           "item": {
             "@type": "Book",
             "name": "MATLAB For Dummies",
             "author": "Jim Sizemore, John Paul Mueller",
             "bookEdition": "1st edition"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 18,
-          "item": {
-            "@type": "Book",
-            "name": "An Engineer's Guide to MATLAB",
-            "author": "Edward B. Magrab and others",
-            "bookEdition": "3rd edition"
           }
         }
       ]
@@ -316,10 +296,10 @@
   </header>
 
   <main id="main" class="surface-cream ee">
-    <nav class="ee-nav wrap" aria-label="Electronics engineering">
-      <a href="/ee/">Overview</a><a href="/ee/roadmap/">Roadmap</a><a href="/ee/library/" aria-current="page">Library</a>
-    </nav>
-    <div class="wrap ee-top">
+    <nav class="ee-bar is-sticky" aria-label="Electronics engineering"><div class="wrap">
+      <a href="/ee/">Overview</a><a href="/ee/roadmap/">Roadmap</a><a href="/ee/library/" aria-current="page">Library</a><i></i><a href="/ee/circuit-theory/">Circuit Theory</a><a href="/ee/electromagnetics/">Electromagnetics</a><a href="/ee/electronics/">Electronics</a><a href="/ee/mathematics/">Mathematics</a><a href="/ee/signals-and-systems/">Signals and Systems</a><a href="/ee/software/">Software</a>
+    </div></nav>
+    <div class="wrap ee-open">
       <h1 class="display">Library</h1>
       <p class="page-lede">The books behind the roadmap, and exactly where each one is used. These are references: the books themselves aren't hosted here.</p>
     </div>
@@ -336,15 +316,15 @@
         </li>
       </ul></section>
       <section data-group><h2>Electromagnetics</h2><ul class="books">
-        <li class="book" id="purcell" data-find="electricity and magnetism edward m. purcell, david j. morin static fields electromagnetics electric charge and field potential, conductors and capacitance current and resistance magnetic field and force fields inside materials changing fields electromagnetics faraday's law and induction displacement current maxwell's equations" data-courses="electromagnetics">
+        <li class="book" id="purcell" data-find="electricity and magnetism edward m. purcell, david j. morin static fields electromagnetics electric charge and field potential, conductors and capacitance current and resistance magnetic field and force fields inside materials waves and antennas electromagnetics faraday's law and induction displacement current and maxwell's equations" data-courses="electromagnetics">
           <img class="cover " src="/assets/ee/covers/purcell.webp" width="400" height="497" alt="" loading="lazy">
           <div><h3>Electricity and Magnetism</h3><p class="book-by">Edward M. Purcell, David J. Morin<br>3rd edition</p><p class="book-about">Builds the fields from physical reasoning, and gets magnetism out of electricity and relativity.</p>
-          <ul class="uses"><li><a href="/ee/electromagnetics/#static-fields">Static Fields</a><span>Electromagnetics. Ch. 1, Ch. 2–3, Ch. 4, Ch. 5–6, Ch. 10–11</span></li><li><a href="/ee/electromagnetics/#changing-fields">Changing Fields</a><span>Electromagnetics. Ch. 7, Ch. 9</span></li></ul></div>
+          <ul class="uses"><li><a href="/ee/electromagnetics/#static-fields">Static Fields</a><span>Electromagnetics. Ch. 1, Ch. 2–3, Ch. 4, Ch. 5–6, Ch. 10–11</span></li><li><a href="/ee/electromagnetics/#waves-and-antennas">Waves and Antennas</a><span>Electromagnetics. Ch. 7, Ch. 9</span></li></ul></div>
         </li>
-        <li class="book" id="ulaby" data-find="fundamentals of applied electromagnetics fawwaz t. ulaby, umberto ravaioli static fields electromagnetics vectors and coordinate systems electric charge and field potential, conductors and capacitance magnetic field and force changing fields electromagnetics faraday's law and induction displacement current maxwell's equations transmission lines electromagnetics waves and phasors the lumped-element model reflections and standing waves the smith chart and matching transients on lines waves and antennas electromagnetics plane waves reflection and transmission radiation and antennas satellite links and radar" data-courses="electromagnetics">
+        <li class="book" id="ulaby" data-find="fundamentals of applied electromagnetics fawwaz t. ulaby, umberto ravaioli static fields electromagnetics vectors and coordinate systems electric charge and field potential, conductors and capacitance magnetic field and force transmission lines electromagnetics waves and phasors the lumped-element model reflections and standing waves the smith chart and matching transients on lines waves and antennas electromagnetics faraday's law and induction displacement current and maxwell's equations plane waves reflection and transmission radiation and antennas satellite links and radar" data-courses="electromagnetics">
           <img class="cover " src="/assets/ee/covers/ulaby.webp" width="400" height="516" alt="" loading="lazy">
           <div><h3>Fundamentals of Applied Electromagnetics</h3><p class="book-by">Fawwaz T. Ulaby, Umberto Ravaioli<br>8th edition, Global</p><p class="book-about">The engineer's route: transmission lines first, then fields, waves and antennas.</p>
-          <ul class="uses"><li><a href="/ee/electromagnetics/#static-fields">Static Fields</a><span>Electromagnetics. Ch. 3, Ch. 4, Ch. 5</span></li><li><a href="/ee/electromagnetics/#changing-fields">Changing Fields</a><span>Electromagnetics. Ch. 6</span></li><li><a href="/ee/electromagnetics/#transmission-lines">Transmission Lines</a><span>Electromagnetics. Ch. 1, 2-1 to 2-4, 2-6 to 2-8, 2-10 to 2-11, 2-12</span></li><li><a href="/ee/electromagnetics/#waves-and-antennas">Waves and Antennas</a><span>Electromagnetics. Ch. 7, Ch. 8, Ch. 9, Ch. 10</span></li></ul></div>
+          <ul class="uses"><li><a href="/ee/electromagnetics/#static-fields">Static Fields</a><span>Electromagnetics. Ch. 3, Ch. 4, Ch. 5</span></li><li><a href="/ee/electromagnetics/#transmission-lines">Transmission Lines</a><span>Electromagnetics. Ch. 1, 2-1 to 2-4, 2-6 to 2-8, 2-10 to 2-11, 2-12</span></li><li><a href="/ee/electromagnetics/#waves-and-antennas">Waves and Antennas</a><span>Electromagnetics. Ch. 6, Ch. 7, Ch. 8, Ch. 9, Ch. 10</span></li></ul></div>
         </li>
       </ul></section>
       <section data-group><h2>Electronics</h2><ul class="books">
@@ -404,30 +384,20 @@
         </li>
       </ul></section>
       <section data-group><h2>Software</h2><ul class="books">
-        <li class="book" id="barkakati" data-find="linux all-in-one desk reference for dummies naba barkakati linux essentials software what linux is the shell and the file system text editors users, files and packages shell scripts programming on linux software c on linux" data-courses="software">
+        <li class="book" id="barkakati" data-find="linux all-in-one desk reference for dummies naba barkakati linux software what linux is the shell and the file system text editors users, files and packages shell scripts" data-courses="software">
           <img class="cover " src="/assets/ee/covers/barkakati.webp" width="400" height="507" alt="" loading="lazy">
           <div><h3>Linux All-in-One Desk Reference For Dummies</h3><p class="book-by">Naba Barkakati<br>2nd edition</p><p class="book-about">Eight small books in one, for looking things up while you learn the command line.</p>
-          <ul class="uses"><li><a href="/ee/software/#linux-essentials">Linux Essentials</a><span>Software. Book I, Book II, Ch. 2–3, Book II, Ch. 5, Book V, Ch. 1–4, Book VIII, Ch. 3</span></li><li><a href="/ee/software/#linux-programming">Programming on Linux</a><span>Software. Book VIII, Ch. 1–2</span></li></ul></div>
-        </li>
-        <li class="book" id="mitchell" data-find="advanced linux programming mark mitchell, jeffrey oldham, alex samuel programming on linux software good gnu/linux software processes and threads devices and system calls" data-courses="software">
-          <span class="cover cover-made " aria-hidden="true"><b>Advanced Linux Programming</b><i>Mitchell, Oldham &amp; Samuel</i></span>
-          <div><h3>Advanced Linux Programming</h3><p class="book-by">Mark Mitchell, Jeffrey Oldham, Alex Samuel<br>1st edition</p><p class="book-about">Processes, threads and devices from C. Assumes you can already read C.</p>
-          <ul class="uses"><li><a href="/ee/software/#linux-programming">Programming on Linux</a><span>Software. Ch. 1–2, Ch. 3–5, Ch. 6–8</span></li></ul></div>
+          <ul class="uses"><li><a href="/ee/software/#linux-essentials">Linux</a><span>Software. Book I, Book II, Ch. 2–3, Book II, Ch. 5, Book V, Ch. 1–4, Book VIII, Ch. 3</span></li></ul></div>
         </li>
         <li class="book" id="latex-beginners" data-find="latex for beginners the university of edinburgh writing with latex software structure of a document text, tables and figures equations references" data-courses="software">
           <span class="cover cover-made " aria-hidden="true"><b>LaTeX for Beginners</b><i>LaTeX for Beginners</i></span>
           <div><h3>LaTeX for Beginners</h3><p class="book-by">The University of Edinburgh<br>Workbook, edition 5</p><p class="book-about">A short workbook that ends with you typesetting equations.</p>
           <ul class="uses"><li><a href="/ee/software/#writing-with-latex">Writing with LaTeX</a><span>Software. Ch. 2, Ch. 3–5, Ch. 6, Ch. 7</span></li></ul></div>
         </li>
-        <li class="book" id="sizemore" data-find="matlab for dummies jim sizemore, john paul mueller matlab essentials software first steps vectors and matrices plots scripts and functions solving equations" data-courses="software">
+        <li class="book" id="sizemore" data-find="matlab for dummies jim sizemore, john paul mueller matlab software first steps vectors and matrices plots scripts and functions solving equations" data-courses="software">
           <span class="cover cover-made " aria-hidden="true"><b>MATLAB For Dummies</b><i>Sizemore &amp; Mueller</i></span>
           <div><h3>MATLAB For Dummies</h3><p class="book-by">Jim Sizemore, John Paul Mueller<br>1st edition</p><p class="book-about">The gentle start: vectors, plots and scripts, without assuming you program.</p>
-          <ul class="uses"><li><a href="/ee/software/#matlab-essentials">MATLAB Essentials</a><span>Software. Ch. 1–4, Ch. 5, Ch. 6–7, Ch. 8–10, Ch. 14</span></li></ul></div>
-        </li>
-        <li class="book" id="magrab" data-find="an engineer's guide to matlab edward b. magrab and others matlab for engineers software matrices and program flow numerical functions 2d and 3d graphics statistics control systems" data-courses="software">
-          <img class="cover " src="/assets/ee/covers/magrab.webp" width="400" height="557" alt="" loading="lazy">
-          <div><h3>An Engineer's Guide to MATLAB</h3><p class="book-by">Edward B. Magrab and others<br>3rd edition</p><p class="book-about">MATLAB on real engineering problems, including control systems and statistics.</p>
-          <ul class="uses"><li><a href="/ee/software/#matlab-for-engineers">MATLAB for Engineers</a><span>Software. Ch. 2, 4, Ch. 5, Ch. 6–7, Ch. 8, Ch. 10</span></li></ul></div>
+          <ul class="uses"><li><a href="/ee/software/#matlab-essentials">MATLAB</a><span>Software. Ch. 1–4, Ch. 5, Ch. 6–7, Ch. 8–10, Ch. 14</span></li></ul></div>
         </li>
       </ul></section>
       <p class="lib-none" hidden>No book matches. Try a shorter word.</p>
@@ -488,5 +458,6 @@
   <script src="/script.js?v=d4ab92af" defer></script>
   <script src="/track.js?v=d4466d7e" defer></script>
   <script type="module" src="/assets/ee/library.js?v=a56100ba"></script>
+  <script type="module" src="/assets/ee/ee.js?v=333a4e75"></script>
 </body>
 </html>

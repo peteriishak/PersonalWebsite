@@ -12,6 +12,8 @@ import { CURVES, RHO } from "../assets/ee/figs/ohms-law.js";
 import { bench } from "../assets/ee/figs/kirchhoffs-current-law.js";
 import { loopVolts, potentialAt, twoLoops } from "../assets/ee/figs/kirchhoffs-voltage-law.js";
 import { BOOKS, COURSES, LESSONS, LEVELS, SUBS, booksOf, lessonsOf, subById, usedBy } from "../scripts/ee/data.mjs";
+import { ANIMALS } from "../scripts/ee/animals.mjs";
+import { LESSON_ART } from "../scripts/ee/art.mjs";
 import { CONTENT } from "../scripts/ee/lessons.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -21,6 +23,7 @@ new Function("module", "exports", fs.readFileSync(new URL("assets/vendor/katex-0
 
 test("the roadmap can be studied in order", () => {
   assert.deepEqual(COURSES.map((c) => c.name), ["Circuit Theory", "Electromagnetics", "Electronics", "Mathematics", "Signals and Systems", "Software"]);
+  assert.equal(LEVELS.length, 5);
   assert.equal(new Set(SUBS.map((s) => s.id)).size, SUBS.length);
   for (const s of SUBS) {
     assert.ok(LEVELS.some((l) => l.n === s.level) && COURSES.some((c) => c.slug === s.course) && s.topics.length, s.id);
@@ -44,6 +47,13 @@ test("every ready lesson has its text, its figures and its page, and the others 
     assert.ok(!/katex-error|undefined|NaN/.test(html), l.slug);
     assert.ok(order.includes(`"${l.slug}"`));
   }
+});
+
+test("every course and subcourse has its own animal, and every ready lesson its drawing", () => {
+  assert.deepEqual(Object.keys(ANIMALS).sort(), [...COURSES.map((c) => c.slug), ...SUBS.map((s) => s.id)].sort());
+  assert.equal(new Set(Object.values(ANIMALS).map(([name]) => name)).size, Object.keys(ANIMALS).length);
+  for (const id of Object.keys(ANIMALS)) assert.ok(fs.existsSync(new URL(`assets/ee/animals/${id}.webp`, root)), id);
+  assert.deepEqual(Object.keys(LESSON_ART), Object.keys(CONTENT));
 });
 
 test("links between the pages lead somewhere, and no book is offered as a file", () => {
