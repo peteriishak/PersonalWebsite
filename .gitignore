@@ -10,6 +10,9 @@ node_modules/
 # The course books behind /ee/. They are copyrighted and this repository is public: never commit them.
 /Electronics Engineering/
 
+# The lecture slides behind /antenna/. They belong to the lecturer: never commit them. (The site's own folder is lower case.)
+/Antenna/
+
 # --- Secrets and credentials: never commit (standard block, keep in every repo) ---
 .env
 .env.*

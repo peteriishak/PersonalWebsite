@@ -3,7 +3,7 @@
 //   npm run build
 //
 //   header, newsletter, footer   from partials/, into every page between its @ markers
-//   /work/, /tools/..., /playbook/, /build-log/, /students/ and /ee/...   whole pages, from site-data.mjs and partials/
+//   /work/, /tools/..., /playbook/, /build-log/, /students/, /ee/... and /antenna/...   whole pages, from site-data.mjs and partials/
 //   ?v= on CSS and JS            set from each file's content, so browsers never keep an old one
 //   sitemap                      one entry per page
 //
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
 import { CHOICES, MIN, SUGGESTED, dollars } from "../server/price.mjs";
+import { antennaPages } from "./antenna/pages.mjs";
 import { EE_URLS, eePages } from "./ee/pages.mjs";
 import { BUILD_LOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
@@ -337,13 +338,17 @@ write("students/index.html", page({
 
 for (const [file, html] of eePages({ page, esc, crumbs, person, keepVersion })) write(file, html);
 
+/* -------------------------------------------------------------- antennas */
+
+for (const [file, html] of antennaPages({ page, esc, crumbs, person })) write(file, html);
+
 /* ------------------------------------------- the hand-written pages too */
 
 const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((d) => {
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students", "ee"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students", "ee", "antenna"].flatMap(walk)];
 
 {
   let home = read("index.html");

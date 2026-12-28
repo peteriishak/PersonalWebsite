@@ -9,7 +9,7 @@ import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 const PUBLIC = new Set([
   "index.html", "404.html", "styles.css", "site.css", "script.js", "track.js", "robots.txt", "sitemap.xml",
   "pages-sitemap.xml", "assets", "picks", "blog", "me", "work", "tools", "admin", "newsletter",
-  "playbook", "build-log", "students", "ee",
+  "playbook", "build-log", "students", "ee", "antenna",
 ]);
 
 const TYPES = {
@@ -53,7 +53,7 @@ const cacheControl = (rel) => {
   // One address shows the sign-in page or the lessons, so always ask again
   if (rel.startsWith("student")) return "private, no-cache";
   if (/^assets\/(fonts|vendor)\//.test(rel)) return "public, max-age=31536000, immutable";
-  if (rel.startsWith("assets/") && !/^assets\/(tools|ee)\//.test(rel)) return "public, max-age=86400";
+  if (rel.startsWith("assets/") && !/^assets\/(tools|ee|antenna)\//.test(rel)) return "public, max-age=86400";
   return "public, max-age=0, must-revalidate";
 };
 
@@ -65,7 +65,7 @@ const send = (req, res, file, rel, status = 200) => {
   res.setHeader("Cache-Control", cacheControl(rel));
   res.setHeader("Content-Type", entry.type);
   if (COMPRESS.test(entry.type)) res.setHeader("Vary", "Accept-Encoding");
-  if (/^(admin|student)/.test(rel)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  if (/^(admin|student|antenna)/.test(rel)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
   if (status === 200 && req.headers["if-none-match"] === etag) return res.writeHead(304).end();
   const body = encoded ? encoded.body : entry.body;
   if (encoded) res.setHeader("Content-Encoding", encoded.name);

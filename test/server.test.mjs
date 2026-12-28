@@ -120,8 +120,8 @@ before(async () => {
 after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); posthog.close(); });
 
 test("pages load and private files don't", async () => {
-  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/students/", "/students/app.js", "/ee/", "/ee/roadmap/", "/ee/library/", "/ee/software/", "/ee/circuit-theory/ohms-law/", "/assets/ee/ee.css", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
-  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/scripts/ee/data.mjs", "/Electronics%20Engineering/", "/%73tudent/index.html", "/partials/footer.html", "/%00", "/%zz"]) {
+  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/students/", "/students/app.js", "/ee/", "/ee/roadmap/", "/ee/library/", "/ee/software/", "/ee/circuit-theory/ohms-law/", "/assets/ee/ee.css", "/antenna/", "/antenna/directivity/", "/antenna/sheet-3/", "/antenna/formulas/", "/assets/antenna/antenna.css", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
+  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/scripts/ee/data.mjs", "/Electronics%20Engineering/", "/Antenna/", "/scripts/antenna/lessons.mjs", "/%73tudent/index.html", "/partials/footer.html", "/%00", "/%zz"]) {
     const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: p }, done));
     assert.equal(res.statusCode, 404, p);
     res.resume();

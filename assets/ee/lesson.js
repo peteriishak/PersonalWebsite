@@ -19,25 +19,26 @@ const spy = () => {
 addEventListener("scroll", spy, { passive: true });
 spy();
 
-/* The solved problem opens one step at a time, and the drawing follows */
-const solve = document.querySelector(".solve");
-const steps = [...solve.querySelectorAll(".solution > li")];
-const foot = solve.querySelector(".solve-foot");
-const [forward, again] = [foot.querySelector("[data-next]"), foot.querySelector("[data-again]")];
-const fig = solve.querySelector("[data-fig]");
-let n = 0;
-const show = () => {
-  steps.forEach((s, i) => { s.hidden = i >= n; s.classList.toggle("is-now", i === n - 1); });
-  fig.handle?.step(n);
-  forward.hidden = n === steps.length;
-  forward.textContent = n ? "Next step" : "Show the first step";
-  again.hidden = n === 0;
-};
-foot.hidden = false;
-forward.addEventListener("click", () => { n += 1; show(); if (n === steps.length) again.focus(); });
-again.addEventListener("click", () => { n = 0; show(); forward.focus(); });
-fig.addEventListener("ready", show);
-show();
+/* A solved problem opens one step at a time, and the drawing follows */
+for (const solve of document.querySelectorAll(".solve")) {
+  const steps = [...solve.querySelectorAll(".solution > li")];
+  const foot = solve.querySelector(".solve-foot");
+  const [forward, again] = [foot.querySelector("[data-next]"), foot.querySelector("[data-again]")];
+  const fig = solve.querySelector("[data-fig]");
+  let n = 0;
+  const show = () => {
+    steps.forEach((s, i) => { s.hidden = i >= n; s.classList.toggle("is-now", i === n - 1); });
+    fig.handle?.step(n);
+    forward.hidden = n === steps.length;
+    forward.textContent = n ? "Next step" : "Show the first step";
+    again.hidden = n === 0;
+  };
+  foot.hidden = false;
+  forward.addEventListener("click", () => { n += 1; show(); if (n === steps.length) again.focus(); });
+  again.addEventListener("click", () => { n = 0; show(); forward.focus(); });
+  fig.addEventListener("ready", show);
+  show();
+}
 
 /* Questions. A wrong answer gets the reason for that mistake when there is one. */
 const forms = [...document.querySelectorAll(".q")];

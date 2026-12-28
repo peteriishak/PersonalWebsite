@@ -22,6 +22,7 @@ Its only dependency is `pg`.
 | Electronics engineering | `ee/index.html`, `ee/<course>/`, `ee/roadmap/`, `ee/library/` | A roadmap of six courses in levels, a library of their books, and interactive circuit theory lessons (generated) |
 | Student | `student/index.html` | Interactive maths lessons in Arabic, opened with a student's name. Not linked from the site or listed in search |
 | Students | `students/index.html` | Peter's exam practice for EEC 222 (power electronics). Open to anyone with the address, but not linked from the site or listed in search |
+| Antennas | `antenna/index.html`, `antenna/<lesson>/`, `antenna/sheet-3/`, `antenna/formulas/` | Interactive lessons on antenna fundamentals and types, with a practice sheet and all formulas (generated). Open to anyone with the address, but not linked from the site or listed in search |
 | Admin | `admin/index.html` | Private: overview, analytics, sales, buyer emails, reviews, subscribers and newsletter issues |
 
 ## Project structure
@@ -29,7 +30,7 @@ Its only dependency is `pg`.
 ```text
 .
 ├── index.html, blog/, picks/, me/, newsletter/, 404.html    Pages written by hand
-├── work/, tools/, playbook/, build-log/, ee/, picks/<slug>/    Generated pages: don't edit these
+├── work/, tools/, playbook/, build-log/, ee/, antenna/, picks/<slug>/    Generated pages: don't edit these
 ├── styles.css, site.css            Styles
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
@@ -39,10 +40,12 @@ Its only dependency is `pg`.
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
 ├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
 ├── scripts/ee/                     Courses, roadmap, books and lesson text of /ee/, and the pages made from them
+├── scripts/antenna/                Lesson text and questions of /antenna/, and the pages made from them
 ├── scripts/og/build.mjs            Preview cards (1200 x 630) and pick share pages
 ├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
 ├── assets/tools/                   One script per tool, plus shared styles and helpers
 ├── assets/ee/                      The figures and styles of /ee/
+├── assets/antenna/                 The figures and styles of /antenna/
 ├── assets/vendor/                  pdf-lib, pdf.js and qrcode-generator, with their licenses
 ├── test/                           Server tests, and tests that work out every maths answer again
 └── Dockerfile
@@ -145,6 +148,18 @@ Theory has its first five lessons; the rest are listed as planned.
 - To add a lesson: give it a `slug` in `data.mjs`, its text in `lessons.mjs` and its figures in `figs/<slug>.js`, add it to `ORDER` in
   `assets/ee/ee.js`, then run `npm run build` and `npm test`.
 - The books are references only. Their files stay in `Electronics Engineering/`, which git and the server both leave out.
+
+## Antennas
+
+`/antenna/` explains antenna fundamentals and types in ten lessons, with an interactive figure for every idea, the worked examples,
+a practice sheet and a page with all formulas. It reuses the lesson system of `/ee/`.
+
+- `scripts/antenna/lessons.mjs` holds the lessons and `sheet.mjs` the practice sheet. `pages.mjs` writes the pages, with the
+  building blocks it shares with `/ee/` in `scripts/ee/blocks.mjs`. A `note` in a lesson marks a place where the slides need care.
+- `\cv` is the electric field, `\ci` current and magnetic field, `\cp` power and patterns, `\cq` wavelength and size.
+- `assets/antenna/figs/<lesson>.js` holds the figures. `assets/antenna/lib/` has the formulas (`model.js`), polar plots (`polar.js`),
+  shapes you can turn (`solid.js`) and moving waves (`field.js`).
+- The lecture files stay in `Antenna/`, which git and the server both leave out.
 
 ## Link tracking
 

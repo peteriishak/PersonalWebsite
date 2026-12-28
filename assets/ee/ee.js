@@ -1,6 +1,8 @@
 // Which lessons are done. Kept in this browser only. Marks the lesson lists and points "Start" at the next lesson.
 
-const KEY = "ee-progress";
+// The antenna lessons use the same pages but keep their own list.
+const ANTENNA = location.pathname.startsWith("/antenna/");
+const KEY = ANTENNA ? "antenna-progress" : "ee-progress";
 export const progress = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } };
 export const save = (slug, patch) => {
   const all = progress();
@@ -17,6 +19,7 @@ for (const row of document.querySelectorAll("[data-lesson-row]")) {
 }
 const go = document.querySelector("[data-continue]");
 if (go && Object.keys(done).length) {
-  const next = ORDER.find(([slug]) => !done[slug]?.done);
-  if (next) { go.href = `/ee/circuit-theory/${next[0]}/`; go.textContent = `Continue with ${next[1]}`; } else { go.textContent = "Go over the lessons again"; }
+  const order = ANTENNA ? [...document.querySelectorAll("[data-lesson-row]")].map((r) => [r.dataset.lessonRow, r.querySelector(".l-t").textContent]) : ORDER;
+  const next = order.find(([slug]) => !done[slug]?.done);
+  if (next) { go.href = `${ANTENNA ? "/antenna/" : "/ee/circuit-theory/"}${next[0]}/`; go.textContent = `Continue with ${next[1]}`; } else { go.textContent = "Go over the lessons again"; }
 }

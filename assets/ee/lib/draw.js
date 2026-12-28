@@ -7,7 +7,7 @@ export const place = (x, y, deg, inner, cls = "") => `<g${cls ? ` class="${cls}"
 
 /** Text with $maths$ in it: "$R_1$ = 4 kΩ", "$v_{ab}$" */
 export const label = (x, y, s, { at = "middle", cls = "" } = {}) => {
-  const math = (m) => m.replace(/([A-Za-z\u03c1\u2113\u0394])(?:_(?:\{([^}]+)\}|(\w)))?|([^A-Za-z]+)/g, (_, base, long, one, other) => {
+  const math = (m) => m.replace(/([A-Za-z\u03c1\u2113\u0394\u03a9])(?:_(?:\{([^}]+)\}|(\w)))?|([^A-Za-z]+)/g, (_, base, long, one, other) => {
     if (other) return `<tspan class="t-up">${other}</tspan>`;
     const lower = long || one;
     return `<tspan class="t-it">${base}</tspan>${lower ? `<tspan class="t-sub" dy="4">${lower}</tspan><tspan dy="-4">\u200b</tspan>` : ""}`;
