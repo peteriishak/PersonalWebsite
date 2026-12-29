@@ -228,17 +228,6 @@ body { font-size: 17px; }
 .cl-month a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .cl-tag { grid-column: 2; grid-row: 1; padding-top: 2px; font-size: 15px; color: var(--ink-muted); white-space: nowrap; }
 
-/* ---------- Course covers on the homepage ---------- */
-
-.cv-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
-.cv-grid li { display: flex; }
-.cv { display: flex; flex-direction: column; width: 100%; overflow: hidden; border-radius: 3px 9px 9px 3px; background: var(--cloth); box-shadow: 0 1px 3px rgba(50, 39, 31, 0.2), 0 18px 26px -20px rgba(50, 39, 31, 0.6); transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out); }
-.cv:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(50, 39, 31, 0.18), 0 28px 32px -22px rgba(50, 39, 31, 0.7); }
-.cv-plate { display: flex; align-items: flex-end; justify-content: center; height: clamp(150px, 14vw, 190px); padding: 16px 16px 0; background: #fdf9f2; }
-.cv-plate.is-afloat { align-items: center; padding-bottom: 16px; }
-.cv-plate img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; }
-.cv h3 { flex: 1; min-height: 74px; padding: 14px 16px 16px; color: #fffaf0; font-size: 1.1rem; font-weight: 500; letter-spacing: -0.018em; line-height: 1.22; }
-
 /* ---------- The playbook on the homepage and in the blog ---------- */
 
 .book-row { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
@@ -262,7 +251,6 @@ body { font-size: 17px; }
 
 @media (max-width: 1000px) {
   .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -284,17 +272,13 @@ body { font-size: 17px; }
   .split-head { grid-template-columns: minmax(0, 1fr); }
   .split-head .head-go { grid-column: 1; grid-row: auto; justify-self: start; }
   .split-head .head-note { margin-top: 0; }
-  .cv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cv-plate { height: 132px; }
-  .cv h3 { min-height: 0; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cl-month li { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
   .cl-month p, .cl-tag { grid-column: 1; grid-row: auto; }
   .nl-row input { flex: none; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pj, .tl-card a, .btn-second, .cv { transition: none; }
-  .cv:hover { transform: none; }
+  .pj, .tl-card a, .btn-second { transition: none; }
 }
 @media (max-width: 720px) {
   .book-row { grid-template-columns: minmax(0, 1fr); }

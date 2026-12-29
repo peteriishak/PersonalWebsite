@@ -61,7 +61,7 @@ export const PLAYBOOK = {
 
 // The /changelog/ page, newest first. Only launches, rebuilds and redesigns belong here.
 export const CHANGELOG = [
-  ["2026-12", "Electronics first", "This site now starts with circuits. The projects, the footer and the newsletter follow the same order.", "This site"],
+  ["2026-12", "A new front page", "Electrotik leads the projects, the newsletter has a new plan, and the footer is sorted by topic.", "This site"],
   ["2026-12", "Electrotik opens", `<a href="https://electrotik.io" data-go="electrotik">A place to learn electronics</a> from the physics up, with a circuit you can change next to every idea.`, "Electrotik"],
   ["2026-12", "Electronics engineering, in order", `<a href="/ee/">Six courses in five levels</a>, a library of the books behind them, and the first five circuit lessons.`, "This site"],
   ["2026-12", "Lab From Scratch, my first book", `A 74 page guide to <a href="/playbook/">building an electronics lab at home</a>, with pictures of every part and three projects.`, "Writing"],

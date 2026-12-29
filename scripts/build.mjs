@@ -16,8 +16,6 @@ import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
 import { CHOICES, MIN, NOTE_BELOW, SUGGESTED, dollars } from "../server/price.mjs";
-import { AFLOAT, ANIMALS } from "./ee/animals.mjs";
-import { COURSES } from "./ee/data.mjs";
 import { EE_URLS, eePages } from "./ee/pages.mjs";
 import { CHANGELOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
@@ -345,10 +343,6 @@ const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "too
     .map((slug) => `          ${toolCard(TOOLS.find((t) => t.slug === slug))}`).join("\n"));
   home = block(home, "work", () => ["electrotik", "roadmapit", "larklaunch"]
     .map((slug) => `          ${projectCard(PROJECTS.find((p) => p.slug === slug), "h3")}`).join("\n"));
-  home = block(home, "courses", () => COURSES.map((c) => {
-    const [, w, h] = ANIMALS[c.slug];
-    return `          <li><a class="cv" href="/ee/${c.slug}/" style="--cloth:${c.cloth}"><span class="cv-plate${AFLOAT.has(c.slug) ? " is-afloat" : ""}"><img src="/assets/ee/animals/${c.slug}.webp" width="${w}" height="${h}" alt="" loading="lazy"></span><h3>${esc(c.name)}</h3></a></li>`;
-  }).join("\n"));
   write("index.html", home);
 }
 for (const f of pages) write(f, shared(read(f)));

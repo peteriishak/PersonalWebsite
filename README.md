@@ -1,7 +1,7 @@
 # peterishak.dev
 
-Source of [peterishak.dev](https://peterishak.dev), the personal website of Peter Ishak: electrical engineer first,
-software engineer second, building [Electrotik](https://electrotik.io), [Roadmapit](https://roadmapit.xyz),
+Source of [peterishak.dev](https://peterishak.dev), the personal website of Peter Ishak: an electrical engineer
+who writes software to explain circuits, building [Electrotik](https://electrotik.io), [Roadmapit](https://roadmapit.xyz),
 [LarkLaunch](https://larklaunch.com) and [LarkBeat](https://larkbeat.com).
 
 The pages are plain HTML, CSS and JavaScript with no framework. A small Node server serves them, counts link clicks,
@@ -12,7 +12,7 @@ Its only dependency is `pg`.
 
 | Page | File | What it is |
 | :--- | :--- | :--- |
-| Home | `index.html` | Selected work, the electronics courses, the book, free tools, about, latest writing, three picks for today, newsletter and contact |
+| Home | `index.html` | Selected work, the book, free tools, about, latest writing, three picks for today, newsletter and contact |
 | Work | `work/index.html` | Every product and open source app (generated) |
 | Tools | `tools/index.html`, `tools/<slug>/` | Ten free tools for electronics and for the browser (generated) |
 | Blog | `blog/index.html`, `blog/<slug>/` | All posts, newest first, with an RSS feed at `blog/rss.xml` |

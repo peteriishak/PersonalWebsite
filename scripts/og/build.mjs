@@ -368,7 +368,7 @@ const homeCard = () =>
      .role { margin-top: 12px; font-size: 26px; letter-spacing: -.012em; color: #59493c; }
      .portrait { position: absolute; left: 50%; top: 110px; width: 590px; transform: translateX(-50%); }`,
     `<h1 class="name">Peter Ishak<i class="pixel-dot"></i></h1>
-     <p class="role">Electrical engineer first, software engineer second</p>
+     <p class="role">I work out how circuits behave, then write software that shows it.</p>
      <img class="portrait" src="${fileUrl("assets/art/peter-math-high.webp")}" alt="">`
   );
 
