@@ -9,6 +9,7 @@ import {
 import { cleanEmail } from "./newsletter.mjs";
 
 const ORDERS = `select o.id, o.name, o.email, o.amount_cents, o.price_cents, o.net_cents, o.refunded_cents, o.status, o.country, o.device, o.paid_at, o.note,
+    (select n.note from checkout_notes n where n.order_id = o.id limit 1) as buyer_note,
     (select count(*)::int from downloads d where d.order_id = o.id) as downloads,
     (select max(created_at) from downloads d where d.order_id = o.id) as downloaded_at,
     (select status from emails e where e.order_id = o.id and e.template in ('playbook', 'playbook-free') order by e.id desc limit 1) as email_status

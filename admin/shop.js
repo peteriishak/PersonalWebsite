@@ -8,7 +8,7 @@ import {
 
 const kept = (o) => (o.status === "disputed" ? 0 : o.amount_cents - o.refunded_cents);
 const net = (o) => (o.status === "disputed" ? 0 : Math.max(0, o.net_cents - o.refunded_cents));
-// A free copy is an order with a note instead of money. It never counts as a sale.
+// Until the end of December 2026 the book could be taken for $0 with a note. Those copies never count as sales.
 const isFree = (o) => o.note != null;
 const isSale = (o) => !isFree(o);
 const sum = (rows, of) => rows.reduce((a, r) => a + of(r), 0);
@@ -155,7 +155,7 @@ const period = () => {
 
 // What the buyer chose, before tax. Older orders may only have the total.
 const chosen = (o) => o.price_cents ?? o.amount_cents;
-const CHOICES = [500, 1000, 1500];
+const CHOICES = [100, 500, 1000, 1500];
 const PRICES = [...CHOICES.map((c) => [`$${c / 100}`, (o) => chosen(o) === c]), ["Custom amount", (o) => !CHOICES.includes(chosen(o)) && o.paid_at >= PAY_WHAT_YOU_WANT], ["Old fixed price", (o) => !CHOICES.includes(chosen(o)) && o.paid_at < PAY_WHAT_YOU_WANT]];
 
 const drawSales = () => {
@@ -213,10 +213,10 @@ const drawSales = () => {
   $("sa-note").textContent = shop.connected
     ? `${shop.error ? `Whop could not be reached (${shop.error}). ` : ""}${shop.syncedAt ? `Updated ${time(shop.syncedAt)}.` : "Waiting for the first update."} Only playbook sales are counted. After fees is what Whop pays you.`
     : "Sales are not connected on the server yet. It needs WHOP_API_KEY and WHOP_ACCOUNT_ID.";
-  const notes = p.rows.filter(isFree);
+  const notes = p.rows.filter((o) => o.note || o.buyer_note);
   $("sa-notes").hidden = !notes.length;
   $("sa-notes-list").replaceChildren(...notes.slice(0, 100).map((o) => el("li", {},
-    el("p", { textContent: o.note }), el("small", { textContent: [o.name, o.email, time(o.paid_at)].filter(Boolean).join(", ") }))));
+    el("p", { textContent: o.note || o.buyer_note }), el("small", { textContent: [money(chosen(o)), o.name, o.email, time(o.paid_at)].filter(Boolean).join(", ") }))));
   drawFunnel(p);
 };
 
@@ -248,10 +248,10 @@ const drawFunnel = async (p) => {
     ["Opened the checkout", opened, of(opened, seen, "of visitors")],
     ["Bought it", sold.length, of(sold.length, seen, "of visitors")],
   ], "Nobody visited the playbook page in this period.");
-  $("sa-samples").textContent = `${num.format(samples)} ${samples === 1 ? "person" : "people"} took the free sample, and ${num.format(free)} ${free === 1 ? "person" : "people"} took the whole book for $0.`;
+  $("sa-samples").textContent = `${num.format(samples)} ${samples === 1 ? "person" : "people"} took the free sample${free ? `, and ${num.format(free)} ${free === 1 ? "person" : "people"} took the whole book when it could be $0` : ""}.`;
   const all = samples + orders.length;
   barList("sa-prices", [["Only the free sample", samples], ["$0, with a note", free], ...PRICES.map(([name, is]) => [name, sold.filter(is).length])]
-    .filter(([name, n]) => n || name !== "Old fixed price").map(([name, n]) => [name, n, all ? `${num.format(n)}, ${Math.round((n / all) * 100)}%` : "0"]));
+    .filter(([name, n]) => n || !["Old fixed price", "$0, with a note"].includes(name)).map(([name, n]) => [name, n, all ? `${num.format(n)}, ${Math.round((n / all) * 100)}%` : "0"]));
   $("sa-average").textContent = [
     sold.length ? `Average price paid: ${money(Math.round(sum(sold, chosen) / sold.length))}.` : "No sales in this period.",
     seen ? `Revenue per visitor: ${money(Math.round(sum(sold, kept) / seen))}.` : "",

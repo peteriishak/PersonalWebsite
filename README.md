@@ -1,9 +1,8 @@
 # peterishak.dev
 
-Source of [peterishak.dev](https://peterishak.dev), the personal website of Peter Ishak: independent software
-developer, digital product designer and electrical engineer, building
-[LarkLaunch](https://larklaunch.com), [LarkBeat](https://larkbeat.com), [LarkVeo](https://larkveo.com) and
-[Roadmapit](https://roadmapit.xyz).
+Source of [peterishak.dev](https://peterishak.dev), the personal website of Peter Ishak: electrical engineer first,
+software engineer second, building [Electrotik](https://electrotik.io), [Roadmapit](https://roadmapit.xyz),
+[LarkLaunch](https://larklaunch.com) and [LarkBeat](https://larkbeat.com).
 
 The pages are plain HTML, CSS and JavaScript with no framework. A small Node server serves them, counts link clicks,
 checks links for the link preview tool, keeps the newsletter list in Postgres and runs the private admin panel.
@@ -13,16 +12,14 @@ Its only dependency is `pg`.
 
 | Page | File | What it is |
 | :--- | :--- | :--- |
-| Home | `index.html` | Selected work, free tools, about, latest writing, three picks for today, newsletter and contact |
+| Home | `index.html` | Selected work, the electronics courses, the book, free tools, about, latest writing, three picks for today, newsletter and contact |
 | Work | `work/index.html` | Every product and open source app (generated) |
 | Tools | `tools/index.html`, `tools/<slug>/` | Ten free tools for electronics and for the browser (generated) |
 | Blog | `blog/index.html`, `blog/<slug>/` | All posts, newest first, with an RSS feed at `blog/rss.xml` |
 | Picks | `picks/index.html` | Software, hardware and books, with filters and search. `picks/<slug>/` are generated share pages |
 | Me | `me/index.html` | Every link in one place, for social bios |
 | Electronics engineering | `ee/index.html`, `ee/<course>/`, `ee/roadmap/`, `ee/library/` | A roadmap of six courses in levels, a library of their books, and interactive circuit theory lessons (generated) |
-| Student | `student/index.html` | Interactive maths lessons in Arabic, opened with a student's name. Not linked from the site or listed in search |
-| Students | `students/index.html` | Peter's exam practice for EEC 222 (power electronics). Open to anyone with the address, but not linked from the site or listed in search |
-| Antennas | `antenna/index.html`, `antenna/<lesson>/`, `antenna/sheet-3/`, `antenna/formulas/` | Interactive lessons on antenna fundamentals and types, with a practice sheet and all formulas (generated). Open to anyone with the address, but not linked from the site or listed in search |
+| Changelog | `changelog/index.html` | The biggest launches and redesigns, newest first (generated). `/build-log/` forwards here |
 | Admin | `admin/index.html` | Private: overview, analytics, sales, buyer emails, reviews, subscribers and newsletter issues |
 
 ## Project structure
@@ -30,22 +27,18 @@ Its only dependency is `pg`.
 ```text
 .
 ├── index.html, blog/, picks/, me/, newsletter/, 404.html    Pages written by hand
-├── work/, tools/, playbook/, build-log/, ee/, antenna/, picks/<slug>/    Generated pages: don't edit these
+├── work/, tools/, playbook/, changelog/, ee/, picks/<slug>/    Generated pages: don't edit these
 ├── styles.css, site.css            Styles
 ├── script.js, track.js             Page behavior and click tracking
 ├── admin/                          The admin panel
-├── student/                        The maths lessons
-├── students/                       Peter's exam practice
 ├── partials/                       Header, footer, newsletter box, and each tool's form
 ├── scripts/build.mjs               Fills in the partials and writes the generated pages
-├── scripts/site-data.mjs           Projects, tools, the playbook and the build log
+├── scripts/site-data.mjs           Projects, tools, the playbook and the changelog
 ├── scripts/ee/                     Courses, roadmap, books and lesson text of /ee/, and the pages made from them
-├── scripts/antenna/                Lesson text and questions of /antenna/, and the pages made from them
 ├── scripts/og/build.mjs            Preview cards (1200 x 630) and pick share pages
 ├── server/                         The Node server: routes, tracking, newsletter, admin, migrations
 ├── assets/tools/                   One script per tool, plus shared styles and helpers
 ├── assets/ee/                      The figures and styles of /ee/
-├── assets/antenna/                 The figures and styles of /antenna/
 ├── assets/vendor/                  pdf-lib, pdf.js and qrcode-generator, with their licenses
 ├── test/                           Server tests, and tests that work out every maths answer again
 └── Dockerfile
@@ -70,7 +63,6 @@ Without a database everything works except newsletter sign-ups, the subscriber p
 | `DATABASE_URL` | Postgres for the newsletter and the reviews |
 | `MIGRATION_DATABASE_URL` | Owner role that creates the tables at start. Falls back to `DATABASE_URL` |
 | `ADMIN_PASSWORD` | Password for `/admin/` |
-| `STUDENT_NAMES` | Names that open `/student/`, separated by commas. Without it nobody can sign in |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and prompts that buyers get |
 | `WHOP_OLD_API_KEY`, `WHOP_OLD_ACCOUNT_ID` | Optional. The account that sold the book until December 2026, only read so that refunds of old sales show up |
 | `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `LarkLabs <support@example.com>` |
@@ -84,22 +76,25 @@ The newsletter test needs an empty throwaway Postgres in `TEST_DATABASE_URL` and
 ## Changing the site
 
 After changing a partial, `scripts/site-data.mjs`, a tool or any style or script, run `npm run build` and commit the
-result. It also updates the `?v=` on every file so browsers fetch the new one. To add a project, a tool or a build log
+result. It also updates the `?v=` on every file so browsers fetch the new one. To add a project, a tool or a changelog
 entry, add it to `scripts/site-data.mjs`. A new tool also needs `partials/tools/<slug>.html`, `assets/tools/<slug>.js`
 and a drawing in `scripts/icons.mjs`. Then run `npm run og` and `npm run build`.
 
-The build log page lists only the biggest launches and redesigns, newest first.
+The changelog lists only the biggest launches and redesigns, newest first.
 
 ## The playbook
 
 `/playbook/` sells Lab From Scratch, a PDF, through Whop. The full PDF is not in this repository. The text, projects,
 page previews and questions are in `PLAYBOOK` in `scripts/site-data.mjs` and `partials/playbook.html`.
 
-Buyers choose the price, from $0. The lowest card payment, the highest one and the suggested ones are in `server/price.mjs`; run
-`npm run build` after changing them. `POST /api/playbook/checkout` checks the price, makes a Whop checkout for exactly that
-amount, and the page shows it in place. If that can't load, or without JavaScript, the buyer goes to Whop's own page. Whop
-sends people back to `/playbook/thanks/`. With an amount of 0 there is no Whop checkout: the form asks for an email and a note, and the
-book goes out with the "Free copy delivery" email. The notes are in `/admin/#sales`. Free copies never count as sales. The Whop key needs permission to create checkouts and plans.
+Buyers choose the price, from $1. Below $5 they also leave a note. Both limits, the highest price and the suggested ones are in
+`server/price.mjs`; run `npm run build` after changing them. `POST /api/playbook/checkout` checks the price and the note, makes a
+Whop checkout for exactly that amount, and the page shows it in place. If that can't load, or without JavaScript, the buyer goes to
+Whop's own page. Whop sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
+
+A note stays in the `checkout_notes` table. Whop only gets its id, as metadata of the checkout, and returns it with the payment.
+Paid notes are in `/admin/#sales`; the others are deleted after 30 days. Until the end of December 2026 the book could be taken for
+$0, so older orders can be free copies. They never count as sales.
 
 The free sample, 11 pages about building the lab, is `assets/playbook/lab-from-scratch-sample.pdf`, sent by `/api/playbook/sample` so that it is counted. The
 sample, the cover, the page previews, the lab levels, the project pictures and everything in `assets/lab/` are made from the
@@ -111,28 +106,6 @@ appears when there is at least one.
 
 `/admin/#sales` shows visitors, presses on Get the Playbook, checkouts opened, sales, free samples, the average price, what
 people chose and the revenue per visitor. Reviews sent from `/playbook/review/` are read in `/admin/` and are not shown on the site.
-
-## The maths lessons
-
-`/student/` teaches the straight line for the third preparatory year (first term): slope, parallel and perpendicular lines, intercepts,
-and the equation of a line. The student types a name from `STUDENT_NAMES` and stays signed in for 400 days, counted again
-from every visit. The name is a simple door, not a password, so nothing private belongs there. Progress is kept in the browser.
-
-- `unit1.js` and `unit2.js` hold the lessons, `questions.js` makes the exercises with new numbers each time, and `math.js` does the
-  arithmetic in exact fractions. `graph.js` and `ui.js` are the shared pieces.
-- Maths is written between dollar signs: `$y = {2|3}x + 1$` shows a real fraction and `$m_1$` a small 1.
-- After changing an exercise run `npm test`. It makes thousands of questions and works out each answer a second way.
-
-## Peter's exam practice
-
-`/students/` covers four questions from the EEC 222 exam sheets and nothing else. Explanation mode goes through each one step by
-step beside the circuit and its curves. Full answer mode is one page to write the whole answer on, then check it or see the model
-answer. What is written stays in the browser.
-
-- `questions.js` holds the questions as printed, their explanation and their answers, and `values.js` works out every number from
-  what the sheet gives. `check.js` reads answers with their units and names common mistakes.
-- `diagrams.js` draws the circuits the way the sheets print them, and the waveforms. Maths is KaTeX, kept in `assets/vendor/katex-0.19.3/`.
-- The page itself is `partials/students.html`, written into `students/index.html` by `npm run build`.
 
 ## Electronics engineering
 
@@ -151,18 +124,6 @@ Theory has its first five lessons; the rest are listed as planned.
 - To add a lesson: give it a `slug` in `data.mjs`, a small drawing in `art.mjs`, its text in `lessons.mjs` and its figures in `figs/<slug>.js`, add it to `ORDER` in
   `assets/ee/ee.js`, then run `npm run build` and `npm test`.
 - The books are references only. Their files stay in `Electronics Engineering/`, which git and the server both leave out.
-
-## Antennas
-
-`/antenna/` explains antenna fundamentals and types in ten lessons, with an interactive figure for every idea, the worked examples,
-a practice sheet and a page with all formulas. It reuses the lesson system of `/ee/`.
-
-- `scripts/antenna/lessons.mjs` holds the lessons and `sheet.mjs` the practice sheet. `pages.mjs` writes the pages, with the
-  building blocks it shares with `/ee/` in `scripts/ee/blocks.mjs`. A `note` in a lesson marks a place where the slides need care.
-- `\cv` is the electric field, `\ci` current and magnetic field, `\cp` power and patterns, `\cq` wavelength and size.
-- `assets/antenna/figs/<lesson>.js` holds the figures. `assets/antenna/lib/` has the formulas (`model.js`), polar plots (`polar.js`),
-  shapes you can turn (`solid.js`) and moving waves (`field.js`).
-- The lecture files stay in `Antenna/`, which git and the server both leave out.
 
 ## Link tracking
 
@@ -230,7 +191,7 @@ sets the security headers and forwards `/ingest` to PostHog.
 ## Fonts
 
 Self-hosted under the SIL Open Font License 1.1: [Geist](https://github.com/vercel/geist-font) and
-[IBM Plex Mono](https://github.com/IBM/plex). The maths lessons use [Readex Pro](https://github.com/ThomasJockin/readexpro) and
+[IBM Plex Mono](https://github.com/IBM/plex). The pages under `/ee/` also use
 [STIX Two](https://github.com/stipub/stixfonts).
 
 ## License

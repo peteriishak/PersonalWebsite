@@ -167,3 +167,4 @@ html:not(.js) .pb-choices { display: none; }
   .pb-author img { width: 80px; height: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-pages img { transition: none; } }
+.pb-gift #pb-why { margin: 0 0 10px; }

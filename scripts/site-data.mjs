@@ -1,7 +1,7 @@
 // Content that shows up in more than one place. `npm run build` writes it into the pages.
 
 export const NAV = [
-  ["Work", "/work/"], ["Tools", "/tools/"], ["Playbook", "/playbook/"], ["Blog", "/blog/"], ["Picks", "/picks/"], ["About", "/#about"], ["Contact", "/#contact"],
+  ["Work", "/work/"], ["Electronics", "/ee/"], ["Tools", "/tools/"], ["Playbook", "/playbook/"], ["Blog", "/blog/"], ["Picks", "/picks/"], ["About", "/#about"],
 ];
 
 // The PDF sold on Whop. When the price changes, change it in Whop too: that is what people pay.
@@ -52,15 +52,18 @@ export const PLAYBOOK = {
     ["Do I need to pay for an AI agent?", "No. The prompts are plain text, so any agent works, including the ones with a free plan. If the first answer has a mistake, the book shows you what to send back."],
     ["What do I need to buy?", "For the first project, an Arduino starter kit is enough. Nibble needs three breadboards and nine common chips. The book has a full parts list for each project, and none of them needs soldering."],
     ["Are these photos?", "No. I made the pictures on a computer so that they all look alike and show every part clearly. The three circuits were checked in a simulator, hole by hole. Your real parts may have another color or other letters on them."],
-    ["How much should I pay?", "Whatever feels fair, from $0. Everyone gets the same files. If you choose $0, I ask for a short note instead of money: what you want to build, or why you'd like it for free. Only I read it."],
+    ["How much should I pay?", "Whatever feels fair, from $1. Everyone gets the same files. If you pay less than $5, I ask for a short note too: what you want to build, or why you picked that price. Only I read it."],
     ["Who am I paying?", "Me, Peter Ishak. Whop handles the payment and sends you the receipt."],
     ["What if it isn't useful to me?", `Write to ${MAIL} within 30 days of buying, from the email you paid with, and I'll refund the full price. You don't have to give a reason.`],
     ["Is this The Electronics Homelab Playbook?", `It grew out of it. This edition is all about building the lab, with new pictures, three new projects and prompts in place of code. If you bought an earlier edition, you don't need to buy it again. Write to ${MAIL} and I'll send you this one.`],
   ],
 };
 
-// The /build-log/ page, newest first. Only launches, rebuilds and redesigns belong here.
-export const BUILD_LOG = [
+// The /changelog/ page, newest first. Only launches, rebuilds and redesigns belong here.
+export const CHANGELOG = [
+  ["2026-12", "Electronics first", "This site now starts with circuits. The projects, the footer and the newsletter follow the same order.", "This site"],
+  ["2026-12", "Electrotik opens", `<a href="https://electrotik.io" data-go="electrotik">A place to learn electronics</a> from the physics up, with a circuit you can change next to every idea.`, "Electrotik"],
+  ["2026-12", "Electronics engineering, in order", `<a href="/ee/">Six courses in five levels</a>, a library of the books behind them, and the first five circuit lessons.`, "This site"],
   ["2026-12", "Lab From Scratch, my first book", `A 74 page guide to <a href="/playbook/">building an electronics lab at home</a>, with pictures of every part and three projects.`, "Writing"],
   ["2026-12", "Free tools and a newsletter", "Ten free tools, a weekly email, and this site moved to my own server.", "This site"],
   ["2026-12", "Writing it down", `The blog opens with a guide to <a href="/blog/electronics-homelab/">building an electronics lab at home</a>.`, "Writing"],
@@ -77,34 +80,28 @@ export const BUILD_LOG = [
 
 export const PROJECTS = [
   {
+    slug: "electrotik", name: "Electrotik", url: "https://electrotik.io", host: "electrotik.io", kind: "web",
+    line: "Learn electronics from the physics up.",
+    text: "Every idea sits next to a circuit or a graph you can change, so you can test your guess right away. The map shows what to learn first and what each course opens. The lessons are free.",
+    facts: ["Electronics learning", "Newest product"], img: "electrotik.webp", size: [1600, 1000], alt: "Electrotik home page with the headline Learn electronics, apply the physics, above a breadboard",
+  },
+  {
+    slug: "roadmapit", name: "Roadmapit", url: "https://roadmapit.xyz", host: "roadmapit.xyz", kind: "web",
+    line: "Tells you what to learn next.",
+    text: "Describe what you want to learn and get a path with phases, milestones and tasks you can tick off. The ready made roadmaps are free and open for anyone to improve.",
+    facts: ["Learning roadmaps", "Free"], img: "roadmapit.webp?v=3", size: [1600, 1000], alt: "Roadmapit home page with the headline Turn any goal into a clear roadmap",
+  },
+  {
     slug: "larklaunch", name: "LarkLaunch", url: "https://larklaunch.com", host: "larklaunch.com", kind: "web",
     line: "A weekly launch board for SaaS and AI products.",
     text: "Makers submit a product, people vote, and the board starts fresh every Monday. Launching is free, and I read every submission myself before it goes live.",
-    facts: ["Launch platform", "Built and run solo"], img: "larklaunch.webp?v=2", size: [2000, 1250], alt: "LarkLaunch home page showing this week's board",
-  },
-  {
-    slug: "signalbee", name: "SignalBee", url: "https://signalbee.app", host: "signalbee.app", kind: "web",
-    line: "Finds people on Reddit who are asking for what you sell.",
-    text: "It reads live Reddit threads, scores each one from 0 to 100 for buying intent, and drafts a reply that fits the community's rules. Nothing is posted until you approve it.",
-    facts: ["Lead finding", "Newest product"], img: "signalbee.webp", size: [1600, 1000], alt: "SignalBee home page with the headline Find the Reddit threads where buyers ask for what you sell",
+    facts: ["Launch platform", "Built and run solo"], img: "larklaunch.webp?v=3", size: [1600, 1000], alt: "LarkLaunch home page showing this week's board",
   },
   {
     slug: "larkbeat", name: "LarkBeat", url: "https://larkbeat.com", host: "larkbeat.com", kind: "web",
     line: "Plan your posts in one calendar and publish on time.",
     text: "A scheduler for X, Instagram, TikTok and YouTube. Plan the week once, let posts go out at the minute you chose, and see which ones worked.",
     facts: ["Social scheduling", "LarkLabs"], img: "larkbeat.webp?v=2", size: [2000, 1250], alt: "LarkBeat home page",
-  },
-  {
-    slug: "larkveo", name: "LarkVeo", url: "https://larkveo.com", host: "larkveo.com", kind: "web",
-    line: "Long videos in, short vertical clips out.",
-    text: "Paste a link to a podcast, interview or talk. LarkVeo finds the strongest moments, reframes them for phones and adds captions word by word.",
-    facts: ["Video clipping", "LarkLabs"], img: "larkveo.webp?v=2", size: [2000, 1250], alt: "LarkVeo home page",
-  },
-  {
-    slug: "roadmapit", name: "Roadmapit", url: "https://roadmapit.xyz", host: "roadmapit.xyz", kind: "web",
-    line: "Tells you what to learn next.",
-    text: "Describe what you want to learn and get a path with phases, milestones and tasks you can tick off. The ready made roadmaps are free and open for anyone to improve.",
-    facts: ["Learning roadmaps", "Design and development"], img: "roadmapit.webp?v=2", size: [2000, 1250], alt: "Roadmapit home page",
   },
   {
     slug: "larkaura", name: "LarkAura", url: "https://github.com/peteriishak/LarkAura", host: "View on GitHub", kind: "fedora",

@@ -9,7 +9,7 @@ import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 const PUBLIC = new Set([
   "index.html", "404.html", "styles.css", "site.css", "script.js", "track.js", "robots.txt", "sitemap.xml",
   "pages-sitemap.xml", "assets", "picks", "blog", "me", "work", "tools", "admin", "newsletter",
-  "playbook", "build-log", "students", "ee", "antenna",
+  "playbook", "changelog", "ee",
 ]);
 
 const TYPES = {
@@ -50,10 +50,8 @@ const encode = (entry, accepted) => {
 
 const cacheControl = (rel) => {
   if (rel.startsWith("admin")) return "private, no-store";
-  // One address shows the sign-in page or the lessons, so always ask again
-  if (rel.startsWith("student")) return "private, no-cache";
   if (/^assets\/(fonts|vendor)\//.test(rel)) return "public, max-age=31536000, immutable";
-  if (rel.startsWith("assets/") && !/^assets\/(tools|ee|antenna)\//.test(rel)) return "public, max-age=86400";
+  if (rel.startsWith("assets/") && !/^assets\/(tools|ee)\//.test(rel)) return "public, max-age=86400";
   return "public, max-age=0, must-revalidate";
 };
 
@@ -65,7 +63,7 @@ const send = (req, res, file, rel, status = 200) => {
   res.setHeader("Cache-Control", cacheControl(rel));
   res.setHeader("Content-Type", entry.type);
   if (COMPRESS.test(entry.type)) res.setHeader("Vary", "Accept-Encoding");
-  if (/^(admin|student|antenna)/.test(rel)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  if (rel.startsWith("admin")) res.setHeader("X-Robots-Tag", "noindex, nofollow");
   if (status === 200 && req.headers["if-none-match"] === etag) return res.writeHead(304).end();
   const body = encoded ? encoded.body : entry.body;
   if (encoded) res.setHeader("Content-Encoding", encoded.name);
@@ -73,8 +71,7 @@ const send = (req, res, file, rel, status = 200) => {
   res.writeHead(status).end(req.method === "HEAD" ? undefined : body);
 };
 
-/** `also` opens one more folder. The student route uses it, so /student/ is only reached through its sign-in. */
-export const serveStatic = (req, res, url, root, also) => {
+export const serveStatic = (req, res, url, root) => {
   if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405, { Allow: "GET, HEAD" }).end();
   const notFound = () => send(req, res, path.join(root, "404.html"), "404.html", 404);
 
@@ -86,7 +83,7 @@ export const serveStatic = (req, res, url, root, also) => {
   }
   if (rel.includes("\0") || rel.split("/").some((p) => p.startsWith("."))) return notFound();
   const top = rel.split("/")[0];
-  if (rel && top !== also && !PUBLIC.has(top)) return notFound();
+  if (rel && !PUBLIC.has(top)) return notFound();
 
   const file = path.join(root, rel);
   const stat = fs.statSync(file, { throwIfNoEntry: false });

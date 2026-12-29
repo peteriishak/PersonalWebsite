@@ -47,6 +47,8 @@ export const toOrder = (p) => {
   ];
 };
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
 /** Reads every page, so a refund of an old sale is noticed too. */
 const readSales = async (account, product, key) => {
   let after = "";
@@ -62,6 +64,8 @@ const readSales = async (account, product, key) => {
            country = excluded.country, device = excluded.device, price_cents = excluded.price_cents, updated_at = now()`,
         toOrder(p)
       );
+      const note = p.metadata?.note_id;
+      if (UUID.test(note)) await query("update checkout_notes set order_id = $1 where id = $2 and order_id is null", [p.id, note]);
     }
     if (!got.page_info?.has_next_page || !got.page_info.end_cursor) break;
     after = `&after=${encodeURIComponent(got.page_info.end_cursor)}`;
@@ -78,6 +82,8 @@ export const syncSales = () => {
       if (WHOP_OLD_API_KEY && WHOP_OLD_ACCOUNT_ID) {
         await readSales(WHOP_OLD_ACCOUNT_ID, OLD_PRODUCT, WHOP_OLD_API_KEY).catch((err) => { throw new Error(`Old account: ${err.message}`); });
       }
+      // A note without a sale is somebody who changed their mind
+      await query("delete from checkout_notes where order_id is null and created_at < now() - interval '30 days'");
       Object.assign(state, { syncedAt: new Date().toISOString(), error: null });
     } catch (err) {
       state.error = err.message;
@@ -93,13 +99,18 @@ export const syncSales = () => {
 
 const made = new Map();
 
-/** A checkout for one price. Buyers who choose the same price share it, so Whop doesn't fill up with copies. */
-export const createCheckout = async (amount) => {
-  const hit = made.get(amount);
+/** Keeps the note that comes with a price below $5. It shows up in the admin panel once the payment is in. */
+export const keepNote = async (amount, note) =>
+  (await query("insert into checkout_notes (price_cents, note) values ($1, $2) returning id", [amount, note]))[0].id;
+
+/** A checkout for one price. Buyers who choose the same price share it, so Whop doesn't fill up with copies.
+ *  One with a note is only for the person who wrote it: payments carry the metadata of their checkout. */
+export const createCheckout = async (amount, noteId) => {
+  const hit = !noteId && made.get(amount);
   if (hit && Date.now() - hit.at < 6 * 3600000) return hit;
   const got = await whop("/checkout_configurations", {
     account_id: process.env.WHOP_ACCOUNT_ID, mode: "payment", redirect_url: `${SITE}/playbook/thanks/`,
-    metadata: { source: "peterishak.dev", price_cents: String(amount) },
+    metadata: { source: "peterishak.dev", price_cents: String(amount), ...(noteId ? { note_id: noteId } : {}) },
     variant: {
       product_id: PRODUCT, title: BOOK, billing_type: "one_time", release_method: "buy_now", visibility: "hidden",
       currency: "usd", initial_price: amount / 100, unlimited_stock: true,
@@ -111,31 +122,8 @@ export const createCheckout = async (amount) => {
   if (got.variant && Math.round(got.variant.initial_price * 100) !== amount) throw new Error("Whop made a checkout with another price");
   const entry = { id: got.id, url: url.href, at: Date.now() };
   if (made.size > 500) made.clear();
-  made.set(amount, entry);
+  if (!noteId) made.set(amount, entry);
   return entry;
-};
-
-/* --------------------------------------------------------- free copies */
-
-/** $0: a note instead of money. It becomes an order, so the email, the downloads and the admin panel all work the
- *  same. One copy per address, and it is sent again once a day at most, so nobody's inbox can be filled up. */
-export const giveFree = async ({ email, name, note, userAgent }) => {
-  const [made] = await query(
-    `insert into orders (id, name, email, price_cents, device, paid_at, note)
-     values ('free_' || gen_random_uuid(), $1, $2, 0, $3, now(), $4) on conflict do nothing returning id`,
-    [name || null, email, device(userAgent), note]
-  );
-  if (!made) {
-    await query(
-      `insert into emails (template, order_id, recipient)
-       select 'playbook-free', o.id, o.email from orders o where o.note is not null and o.status = 'paid' and lower(o.email) = lower($1)
-         and not exists (select 1 from emails e where e.order_id = o.id and e.created_at > now() - interval '1 day')
-       on conflict do nothing`,
-      [email]
-    );
-  }
-  // The visitor doesn't have to wait for the email. If this fails, the next round tries again within a minute.
-  step("Sending a free copy", async () => { await queueDue(); await sendQueued(); });
 };
 
 /* ------------------------------------------------------- the PDF and prompts */

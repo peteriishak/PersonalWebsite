@@ -28,7 +28,7 @@ if (priceForm) {
   const pay = $("pb-pay");
   const status = $("pb-status");
   const gift = $("pb-gift");
-  const asks = { email: $("pb-email"), note: $("pb-words") };
+  const note = $("pb-words");
   let open = null;
 
   const read = () => {
@@ -40,16 +40,17 @@ if (priceForm) {
     const n = read();
     choices.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.amount) === n)));
     $("pb-for").textContent = n === null ? "" : ` for ${show(n)}`;
-    // $0 costs a note instead of money
-    gift.hidden = n !== 0;
-    $("pb-seller").hidden = n === 0;
-    for (const el of Object.values(asks)) { el.required = n === 0; el.removeAttribute("aria-invalid"); }
+    // A low price comes with a note
+    const low = n !== null && n < Number(gift.dataset.below);
+    gift.hidden = !low;
+    note.required = low;
+    note.removeAttribute("aria-invalid");
     status.textContent = "";
     amount.removeAttribute("aria-invalid");
   };
   choices.forEach((b) => b.addEventListener("click", () => { amount.value = b.dataset.amount; refresh(); }));
   amount.addEventListener("input", refresh);
-  for (const el of Object.values(asks)) el.addEventListener("input", () => { el.removeAttribute("aria-invalid"); status.textContent = ""; });
+  note.addEventListener("input", () => { note.removeAttribute("aria-invalid"); status.textContent = ""; });
   refresh();
 
   const loadWhop = () => new Promise((done, stop) => {
@@ -77,14 +78,13 @@ if (priceForm) {
     status.textContent = "";
     let made;
     try {
-      const res = await fetch(priceForm.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...(read() === 0 ? Object.fromEntries(new FormData(priceForm)) : {}), amount: amount.value, placement: "price" }) });
+      const res = await fetch(priceForm.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ amount: amount.value, placement: "price", ...(note.required ? { note: note.value } : {}) }) });
       made = await res.json().catch(() => ({}));
       if (!res.ok) {
         status.textContent = made.error || "The checkout didn't open. Try again in a minute.";
-        if (res.status === 400) { const wrong = asks[made.field] || amount; wrong.setAttribute("aria-invalid", "true"); wrong.focus(); }
+        if (res.status === 400) { const wrong = made.field === "note" ? note : amount; wrong.setAttribute("aria-invalid", "true"); wrong.focus(); }
         return;
       }
-      if (made.free) return location.assign("/playbook/thanks/");
     } catch (_) {
       status.textContent = "No connection. Check your internet and try again.";
       return;

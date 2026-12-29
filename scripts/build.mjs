@@ -3,7 +3,7 @@
 //   npm run build
 //
 //   header, newsletter, footer   from partials/, into every page between its @ markers
-//   /work/, /tools/..., /playbook/, /build-log/, /students/, /ee/... and /antenna/...   whole pages, from site-data.mjs and partials/
+//   /work/, /tools/..., /playbook/, /changelog/ and /ee/...   whole pages, from site-data.mjs and partials/
 //   ?v= on CSS and JS            set from each file's content, so browsers never keep an old one
 //   sitemap                      one entry per page
 //
@@ -15,10 +15,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ICONS } from "./icons.mjs";
-import { CHOICES, MIN, SUGGESTED, dollars } from "../server/price.mjs";
-import { antennaPages } from "./antenna/pages.mjs";
+import { CHOICES, MIN, NOTE_BELOW, SUGGESTED, dollars } from "../server/price.mjs";
+import { AFLOAT, ANIMALS } from "./ee/animals.mjs";
+import { COURSES } from "./ee/data.mjs";
 import { EE_URLS, eePages } from "./ee/pages.mjs";
-import { BUILD_LOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
+import { CHANGELOG, NAV, PLAYBOOK, PROJECTS, TOOLS } from "./site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...p) => path.join(ROOT, ...p);
@@ -39,7 +40,6 @@ const header = (active) => {
     mobile: NAV.map((n) => `<li>${link(n)}</li>`).join("\n          "),
   });
 };
-const month = (d) => new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}-01T00:00:00Z`));
 const footer = read("partials/footer.html");
 const newsletter = (source) => fill(read("partials/newsletter.html"), { source });
 const analytics = /<!-- PostHog[\s\S]*?<\/script>/.exec(read("index.html"))[0].replace(/<!-- PostHog[\s\S]*?-->/,
@@ -138,7 +138,7 @@ const group = (kind) => PROJECTS.filter((p) => p.kind === kind).map((p) => `    
 write("work/index.html", page({
   url: "/work/", active: "/work/",
   title: "Work: Products and Open Source Apps",
-  description: "Everything Peter Ishak has built and still runs: LarkLaunch, SignalBee, LarkBeat, LarkVeo, Roadmapit and three open source apps for Fedora Linux.",
+  description: "Everything Peter Ishak has built and still runs: Electrotik, Roadmapit, LarkLaunch, LarkBeat and three open source apps for Fedora Linux.",
   og: keepVersion("work/index.html", "work.png"), ogAlt: "Work by Peter Ishak: products and open source apps",
   ld: {
     "@context": "https://schema.org", "@type": "CollectionPage", name: "Work by Peter Ishak", url: "https://peterishak.dev/work/", author: person,
@@ -148,7 +148,7 @@ write("work/index.html", page({
   main: `  <main id="main" class="surface-cream">
     <div class="wrap page-top" id="top">
       <h1 class="display">Everything I've built.</h1>
-      <p class="page-lede">Five products you can use today and three open source apps for Fedora. Most of them started with a problem I ran into myself.</p>
+      <p class="page-lede">Four products you can use today and three open source apps for Fedora. Most of them started with a problem I ran into myself.</p>
     </div>
     <div class="wrap pj-group">
       <div class="pj-head"><h2>Products</h2><p>Live on the web. I design, build and run them.</p></div>
@@ -156,7 +156,7 @@ write("work/index.html", page({
 ${group("web")}
       </div>
     </div>
-    <div class="wrap pj-group">
+    <div class="wrap pj-group" id="open-source">
       <div class="pj-head"><h2>Open source for Fedora</h2><p>Native Linux desktop apps. Read the code, install them, or improve them.</p></div>
       <div class="pj-grid pj-three">
 ${group("fedora")}
@@ -186,13 +186,13 @@ write("tools/index.html", page({
       <h1 class="display">Free tools for the bench and the browser.</h1>
       <p class="page-lede">Ten small tools for jobs that come up all the time. They're free, there's no account to make, and your PDFs and images never leave your device.</p>
     </div>
-    <div class="wrap tl-group">
+    <div class="wrap tl-group" id="electronics">
       <h2>Electronics</h2>
       <ul class="tl-grid">
 ${toolGroup("electronics")}
       </ul>
     </div>
-    <div class="wrap tl-group">
+    <div class="wrap tl-group" id="software">
       <h2>Software</h2>
       <ul class="tl-grid">
 ${toolGroup("software")}
@@ -265,7 +265,7 @@ write("playbook/index.html", page({
     breadcrumb: crumbs(["Playbook", "/playbook/"]),
   },
   main: fill(read("partials/playbook.html"), {
-    pages: String(PLAYBOOK.pages), refundDays: String(PLAYBOOK.refundDays), min: dollars(MIN), suggested: String(SUGGESTED / 100), newsletter: newsletter("playbook").trimEnd(),
+    pages: String(PLAYBOOK.pages), refundDays: String(PLAYBOOK.refundDays), min: dollars(MIN), noteBelow: dollars(NOTE_BELOW), noteCents: String(NOTE_BELOW / 100), suggested: String(SUGGESTED / 100), newsletter: newsletter("playbook").trimEnd(),
     choices: CHOICES.map((c) => `<button type="button" data-amount="${c / 100}" aria-pressed="${c === SUGGESTED}">${dollars(c)}</button>`).join(""),
     levels: PLAYBOOK.levels.map((l) => `          <li><img src="/assets/playbook/levels/${l.img}.webp" width="1200" height="800" alt="${esc(l.alt)}" loading="lazy"><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p></li>`).join("\n"),
     shelf: PLAYBOOK.shelf.map(([img, name]) => `          <li><img src="/assets/lab/${img}.webp" width="960" height="720" alt="" loading="lazy"><span>${esc(name)}</span></li>`).join("\n"),
@@ -300,47 +300,36 @@ write("playbook/review/index.html", page({
   }),
 }));
 
-/* ------------------------------------------------------------- build log */
+/* ------------------------------------------------------------- changelog */
 
-const moments = BUILD_LOG.map(([date, title, text, tag]) => `        <li><time datetime="${date}">${month(date)}</time><div class="log-text"><h2>${esc(title)}</h2><p>${text}</p></div><span class="log-tag">${esc(tag)}</span></li>`);
-write("build-log/index.html", page({
-  url: "/build-log/", active: "/build-log/", title: "Build Log: What I Launched and When",
-  description: "The big launches, rebuilds and redesigns by Peter Ishak, newest first: LarkLaunch, SignalBee, LarkBeat, Roadmapit and Lab From Scratch.",
-  og: keepVersion("build-log/index.html", "build-log.png"), ogAlt: "Build log by Peter Ishak",
-  ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Build log", url: "https://peterishak.dev/build-log/", author: person, breadcrumb: crumbs(["Build log", "/build-log/"]) },
+const months = [...new Set(CHANGELOG.map(([date]) => date))];
+const longMonth = (d) => new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}-01T00:00:00Z`));
+const changes = (date) => CHANGELOG.filter(([d]) => d === date).map(([, title, text, tag]) => `          <li><h3>${esc(title)}</h3><p>${text.replace(/<a href="https:/g, '<a target="_blank" rel="noopener" href="https:')}</p><span class="cl-tag">${esc(tag)}</span></li>`).join("\n");
+write("changelog/index.html", page({
+  url: "/changelog/", active: "/changelog/", title: "Changelog: What I Launched and When",
+  description: "The big launches, rebuilds and redesigns by Peter Ishak, newest first: Electrotik, Roadmapit, LarkLaunch, LarkBeat and Lab From Scratch.",
+  og: keepVersion("changelog/index.html", "changelog.png"), ogAlt: "Changelog by Peter Ishak",
+  ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Changelog", url: "https://peterishak.dev/changelog/", author: person, breadcrumb: crumbs(["Changelog", "/changelog/"]) },
   main: `  <main id="main" class="surface-cream">
     <div class="wrap page-top" id="top">
-      <h1 class="display">Build log</h1>
+      <h1 class="display">Changelog</h1>
       <p class="page-lede">The big launches, rebuilds and redesigns, newest first. Everything smaller is left out.</p>
     </div>
-    <div class="wrap log-wrap">
-      <ol class="log">
-${moments.join("\n")}
-      </ol>
+    <div class="wrap cl">
+${months.map((d) => `      <section class="cl-month" aria-labelledby="m-${d}">
+        <h2 id="m-${d}"><time datetime="${d}">${longMonth(d)}</time></h2>
+        <ol>
+${changes(d)}
+        </ol>
+      </section>`).join("\n")}
     </div>
-${newsletter("build-log").trimEnd()}
+${newsletter("changelog").trimEnd()}
   </main>`,
-}));
-
-/* -------------------------------------------------------------- students */
-
-// Peter's exam practice. Not linked from the site or listed in search.
-write("students/index.html", page({
-  url: "/students/", active: "/students/", title: "EEC 222 Exam Practice", description: "Exam practice for Advanced Industrial Electronics: AC choppers, buck and buck-boost regulators, and bridge inverters.",
-  og: "home.png", ogAlt: "Peter Ishak", robots: "noindex, nofollow",
-  ld: { "@context": "https://schema.org", "@type": "WebPage", name: "EEC 222 Exam Practice", url: "https://peterishak.dev/students/" },
-  styles: `  <link rel="stylesheet" href="/assets/vendor/katex-0.19.3/katex.min.css">\n  <link rel="stylesheet" href="/students/students.css">\n`,
-  scripts: `  <script src="/assets/vendor/katex-0.19.3/katex.min.js" defer></script>\n  <script type="module" src="/students/app.js"></script>\n`,
-  main: read("partials/students.html"),
 }));
 
 /* -------------------------------------------------- electronics engineering */
 
 for (const [file, html] of eePages({ page, esc, crumbs, person, keepVersion })) write(file, html);
-
-/* -------------------------------------------------------------- antennas */
-
-for (const [file, html] of antennaPages({ page, esc, crumbs, person })) write(file, html);
 
 /* ------------------------------------------- the hand-written pages too */
 
@@ -348,14 +337,18 @@ const walk = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((
   const p = path.posix.join(dir, d.name);
   return d.isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "build-log", "student", "students", "ee", "antenna"].flatMap(walk)];
+const pages = ["index.html", "404.html", ...["blog", "picks", "me", "work", "tools", "newsletter", "admin", "playbook", "changelog", "ee"].flatMap(walk)];
 
 {
   let home = read("index.html");
   home = block(home, "tools", () => ["resistor-color-code", "led-resistor", "555-timer", "pdf-toolkit", "link-preview", "qr-code"]
     .map((slug) => `          ${toolCard(TOOLS.find((t) => t.slug === slug))}`).join("\n"));
-  home = block(home, "work", () => ["larklaunch", "signalbee", "larkbeat", "roadmapit"]
+  home = block(home, "work", () => ["electrotik", "roadmapit", "larklaunch"]
     .map((slug) => `          ${projectCard(PROJECTS.find((p) => p.slug === slug), "h3")}`).join("\n"));
+  home = block(home, "courses", () => COURSES.map((c) => {
+    const [, w, h] = ANIMALS[c.slug];
+    return `          <li><a class="cv" href="/ee/${c.slug}/" style="--cloth:${c.cloth}"><span class="cv-plate${AFLOAT.has(c.slug) ? " is-afloat" : ""}"><img src="/assets/ee/animals/${c.slug}.webp" width="${w}" height="${h}" alt="" loading="lazy"></span><h3>${esc(c.name)}</h3></a></li>`;
+  }).join("\n"));
   write("index.html", home);
 }
 for (const f of pages) write(f, shared(read(f)));
@@ -373,7 +366,7 @@ for (const f of pages) {
 const old = new Map([...read("pages-sitemap.xml").matchAll(/<loc>https:\/\/peterishak\.dev(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const today = process.env.LASTMOD || new Date().toISOString().slice(0, 10);
 const touched = new Set((process.env.TOUCHED || "").split(",").filter(Boolean));
-const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/playbook/", "/blog/", "/blog/electronics-homelab/", "/picks/", "/build-log/", "/me/", ...EE_URLS];
+const urls = ["/", "/work/", "/tools/", ...TOOLS.map((t) => `/tools/${t.slug}/`), "/playbook/", "/blog/", "/blog/electronics-homelab/", "/picks/", "/changelog/", "/me/", ...EE_URLS];
 const dated = urls.map((u) => [u, touched.has(u) || !old.has(u) ? today : old.get(u)]);
 write("pages-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

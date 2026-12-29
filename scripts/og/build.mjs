@@ -32,7 +32,7 @@ import { promisify } from "node:util";
 import { AFLOAT } from "../ee/animals.mjs";
 import { COURSES } from "../ee/data.mjs";
 import { ICONS } from "../icons.mjs";
-import { BUILD_LOG, PLAYBOOK, PROJECTS, TOOLS } from "../site-data.mjs";
+import { CHANGELOG, PLAYBOOK, PROJECTS, TOOLS } from "../site-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SITE = "https://peterishak.dev";
@@ -368,7 +368,7 @@ const homeCard = () =>
      .role { margin-top: 12px; font-size: 26px; letter-spacing: -.012em; color: #59493c; }
      .portrait { position: absolute; left: 50%; top: 110px; width: 590px; transform: translateX(-50%); }`,
     `<h1 class="name">Peter Ishak<i class="pixel-dot"></i></h1>
-     <p class="role">Software Developer &amp; Electrical Engineer</p>
+     <p class="role">Electrical engineer first, software engineer second</p>
      <img class="portrait" src="${fileUrl("assets/art/peter-math-high.webp")}" alt="">`
   );
 
@@ -419,8 +419,8 @@ const blogCard = () =>
      <div class="copy">
        <div class="top"><span class="mono">Blog · ${posts.length} ${posts.length === 1 ? "post" : "posts"}</span></div>
        <div class="mid">
-         <h1 style="font-size:58px">Guides to building <span class="gold">software and circuits.</span></h1>
-         <p class="desc">Practical guides on building software and electronics, in plain language.</p>
+         <h1 style="font-size:58px">Guides to building <span class="gold">circuits and software.</span></h1>
+         <p class="desc">Practical guides on building electronics and software, in plain language.</p>
        </div>
        ${footer("/blog")}
      </div>`
@@ -454,7 +454,7 @@ const workCard = () => {
     `<div class="panel"><div style="position:relative;width:600px;height:270px">${shots}</div></div>
      <div class="copy">
        <div class="top"><span class="mono">${PROJECTS.length} projects</span></div>
-       <div class="mid"><h1 style="font-size:66px">Everything <span class="gold">I've built.</span></h1><p class="desc">Five products you can use today and three open source apps for Fedora Linux.</p></div>
+       <div class="mid"><h1 style="font-size:66px">Everything <span class="gold">I've built.</span></h1><p class="desc">Four products you can use today and three open source apps for Fedora Linux.</p></div>
        ${footer("/work")}
      </div>`);
 };
@@ -473,11 +473,11 @@ const playbookCard = () => {
 
 const logCard = () =>
   page(".l { width: 380px; } .l div { position: relative; padding: 0 0 26px 34px; font-size: 25px; font-weight: 500; letter-spacing: -.02em; } .l div::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: -14px; width: 1.5px; background: #b9a78f; } .l div:last-child::before { display: none; } .l div::after { content: ''; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; background: #f8f1e6; border: 1.5px solid #735f4e; } .l div:first-child::after { background: #9c4f26; border-color: #9c4f26; }",
-    `<div class="panel"><div class="l">${BUILD_LOG.slice(0, 5).map(([, t]) => `<div>${esc(t)}</div>`).join("")}</div></div>
+    `<div class="panel"><div class="l">${CHANGELOG.slice(0, 5).map(([, t]) => `<div>${esc(t)}</div>`).join("")}</div></div>
      <div class="copy">
        <div class="top"><span class="mono">Newest first</span></div>
-       <div class="mid"><h1 style="font-size:84px">Build <span class="gold">log</span></h1><p class="desc">The big launches, rebuilds and redesigns, and when they happened.</p></div>
-       ${footer("/build-log")}
+       <div class="mid"><h1 style="font-size:84px">Change<span class="gold">log</span></h1><p class="desc">The big launches, rebuilds and redesigns, and when they happened.</p></div>
+       ${footer("/changelog")}
      </div>`);
 
 const eeCard = () =>
@@ -512,7 +512,7 @@ const render = async (html, outRel) => {
 };
 
 const jobs = [
-  ["home", homeCard], ["me", meCard], ["picks", picksCard], ["work", workCard], ["tools", toolsCard], ["playbook", playbookCard], ["build-log", logCard], ["ee", eeCard],
+  ["home", homeCard], ["me", meCard], ["picks", picksCard], ["work", workCard], ["tools", toolsCard], ["playbook", playbookCard], ["changelog", logCard], ["ee", eeCard],
   ...TOOLS.map((t) => [`tools/${t.slug}`, () => toolCard(t)]),
   ...groups.map((g, i) => [g.slug, () => groupCard(g, i), `picks/${g.slug}`]),
   ...picks.map((p) => [p.slug, () => pickCard(p), `picks/${p.slug}`]),
@@ -618,7 +618,7 @@ bump("work/index.html", "work");
 bump("tools/index.html", "tools");
 bump("playbook/index.html", "playbook");
 bump("playbook/review/index.html", "playbook");
-bump("build-log/index.html", "build-log");
+bump("changelog/index.html", "changelog");
 bump("ee/index.html", "ee"); // npm run build copies it to the other pages under /ee/
 TOOLS.forEach((t) => bump(`tools/${t.slug}/index.html`, `tools/${t.slug}`));
 if (posts.length) {

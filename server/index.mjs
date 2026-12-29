@@ -21,7 +21,6 @@ const { default: reviews } = await import("./routes/reviews.mjs");
 const { default: playbookFiles } = await import("./routes/playbook-files.mjs");
 const { checkout, sample } = await import("./routes/checkout.mjs");
 const { default: admin } = await import("./routes/admin.mjs");
-const student = await import("./routes/student.mjs");
 
 const { resumeSending } = await import("./mail.mjs");
 const { startShop } = await import("./shop.mjs");
@@ -32,6 +31,7 @@ const HOST = process.env.HOST || "127.0.0.1";
 const REDIRECTS = [
   [/^\/blog\/how-to-build-a-homelab\/?$/, "/blog/"],
   [/^\/analytics\/?$/, "/admin/"],
+  [/^\/build-log\/?$/, "/changelog/"],
   [/^\/(sitemap_index|sitemap-index|sitemap-main|sitemap1)\.xml$/, "/sitemap.xml"],
 ];
 
@@ -67,7 +67,6 @@ const handle = async (req, res) => {
     if (pathname === "/api/playbook/checkout") return checkout(req, res);
     if (pathname === "/api/playbook/sample") return sample(req, res);
     if (/^\/api\/playbook\/(pdf|code)$/.test(pathname)) return playbookFiles(req, res, pathname.split("/")[3]);
-    if (pathname === "/api/student/session") return student.session(req, res);
     if (pathname.startsWith("/api/admin/")) return admin(req, res, pathname.slice("/api/admin/".length));
     return json(res, 404, { error: "Not found." });
   }
@@ -75,7 +74,6 @@ const handle = async (req, res) => {
   for (const [from, to] of REDIRECTS) {
     if (from.test(pathname)) return res.writeHead(308, { Location: to }).end();
   }
-  if (/^\/student(\/|$)/.test(pathname)) return student.page(req, res, url, ROOT);
   return serveStatic(req, res, url, ROOT);
 };
 

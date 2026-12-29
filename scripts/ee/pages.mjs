@@ -28,7 +28,7 @@ export const eePages = ({ page, esc, crumbs, person, keepVersion }) => {
     </div></nav>`;
   };
   const add = (url, { title, description, main, scripts = "", ld = {}, trail = [] }) => out.push([`${url.slice(1)}index.html`, page({
-    url, active: "", title, description, ...og, styles, scripts,
+    url, active: "/ee/", title, description, ...og, styles, scripts,
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: `https://peterishak.dev${url}`, description, author: person, isAccessibleForFree: true, breadcrumb: crumbs(["Electronics engineering", "/ee/"], ...trail), ...ld },
     main: `  <main id="main" class="surface-cream ee">\n${main}\n  </main>`,
   })]);

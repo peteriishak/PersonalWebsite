@@ -358,8 +358,10 @@
         if (tile) stage.appendChild(document.importNode(tile, true));
       } else if (cat === "hardware") {
         stage.className = "dp-stage dp-stage--visual pc-visual";
-        const svg = srcCard.querySelector(".pc-visual svg");
-        if (svg) stage.appendChild(document.importNode(svg, true));
+        // A drawing or a picture, whichever the pick has
+        const art = srcCard.querySelector(".pc-visual svg, .pc-visual img");
+        if (art) stage.appendChild(document.importNode(art, true));
+        if (art?.localName === "img") stage.classList.add("has-photo");
       } else {
         stage.className = "dp-stage dp-stage--book";
         const cover = srcCard.querySelector(".book-cover");
@@ -418,7 +420,7 @@
 
         if (allLink) {
           const span = allLink.querySelector("span");
-          if (span) span.textContent = `Browse all ${allCards.length} picks`;
+          if (span) span.textContent = `All ${allCards.length} picks`;
         }
 
         const chosen = pickDailyThree(allCards);
@@ -666,6 +668,6 @@
     });
   });
 
-  // The build log used to be a section of the homepage
-  if (["#journey", "#build-log"].includes(location.hash)) location.replace("/build-log/");
+  // The changelog used to be a section of the homepage
+  if (["#journey", "#build-log"].includes(location.hash)) location.replace("/changelog/");
 })();

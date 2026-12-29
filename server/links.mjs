@@ -6,10 +6,10 @@
 // their clicks are counted by /api/click instead.
 
 export const LINKS = {
+  electrotik: { name: "Electrotik", url: "https://electrotik.io" },
   larklaunch: { name: "LarkLaunch", url: "https://larklaunch.com" },
   signalbee: { name: "SignalBee", url: "https://signalbee.app" },
   larkbeat: { name: "LarkBeat", url: "https://larkbeat.com" },
-  larkveo: { name: "LarkVeo", url: "https://larkveo.com" },
   roadmapit: { name: "Roadmapit", url: "https://roadmapit.xyz" },
 
   larkaura: { name: "LarkAura", url: "https://github.com/peteriishak/LarkAura" },

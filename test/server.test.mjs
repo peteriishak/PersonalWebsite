@@ -8,7 +8,7 @@ import { after, before, test } from "node:test";
 
 import { isPublic, readMeta } from "../server/routes/link-preview.mjs";
 import { toHtml } from "../server/mail.mjs";
-import { MIN, MIN_PAID, dollars, parseAmount } from "../server/price.mjs";
+import { CHOICES, MIN, NOTE_BELOW, dollars, parseAmount } from "../server/price.mjs";
 import { fill, firstName, toOrder } from "../server/shop.mjs";
 
 const PORT = 5391;
@@ -108,7 +108,7 @@ before(async () => {
   await new Promise((r) => posthog.listen(0, "127.0.0.1", r));
   server = spawn(process.execPath, ["server/index.mjs"], {
     env: {
-      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", STUDENT_NAMES: "Test Student, تجربة", POSTHOG_API_KEY: "ph-key", POSTHOG_API_HOST: `http://127.0.0.1:${posthog.address().port}`, NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
+      PATH: process.env.PATH, PORT, ADMIN_PASSWORD: "test password", POSTHOG_API_KEY: "ph-key", POSTHOG_API_HOST: `http://127.0.0.1:${posthog.address().port}`, NEWSLETTER_FROM: "Test <a@example.com>", RESEND_API_KEY: "x",
       RESEND_API_URL: `http://127.0.0.1:${resend.address().port}`, NEWSLETTER_GAP_MS: "5",
       SHOP_FROM: "Shop <shop@example.com>", SHOP_EVERY_MS: "150", SHOP_CHECK_AFTER_S: "0", WHOP_API_KEY: "whop-key", WHOP_ACCOUNT_ID: "biz_test", WHOP_OLD_API_KEY: "old-key", WHOP_OLD_ACCOUNT_ID: "biz_old", WHOP_API_URL: `http://127.0.0.1:${whop.address().port}`,
       ...(DB ? { DATABASE_URL: DB, MIGRATION_DATABASE_URL: DB } : {}),
@@ -120,8 +120,8 @@ before(async () => {
 after(() => { server.kill("SIGKILL"); resend.close(); whop.close(); posthog.close(); });
 
 test("pages load and private files don't", async () => {
-  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/build-log/", "/students/", "/students/app.js", "/ee/", "/ee/roadmap/", "/ee/library/", "/ee/software/", "/ee/circuit-theory/ohms-law/", "/assets/ee/ee.css", "/antenna/", "/antenna/directivity/", "/antenna/sheet-3/", "/antenna/formulas/", "/assets/antenna/antenna.css", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
-  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/scripts/ee/data.mjs", "/Electronics%20Engineering/", "/Antenna/", "/scripts/antenna/lessons.mjs", "/%73tudent/index.html", "/partials/footer.html", "/%00", "/%zz"]) {
+  for (const p of ["/", "/work/", "/tools/", "/tools/pdf-toolkit/", "/blog/", "/picks/", "/me/", "/playbook/", "/playbook/review/", "/playbook/thanks/", "/changelog/", "/ee/", "/ee/roadmap/", "/ee/library/", "/ee/software/", "/ee/circuit-theory/ohms-law/", "/assets/ee/ee.css", "/admin/", "/pages-sitemap.xml"]) assert.equal((await call(p)).status, 200, p);
+  for (const p of ["/server/auth.mjs", "/package.json", "/.env.local", "/DevSecrets.txt", "/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/..%2fpackage.json", "/scripts/build.mjs", "/scripts/ee/data.mjs", "/Electronics%20Engineering/", "/Antenna/", "/student/", "/students/", "/antenna/", "/assets/antenna/antenna.css", "/partials/footer.html", "/%00", "/%zz"]) {
     const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: p }, done));
     assert.equal(res.statusCode, 404, p);
     res.resume();
@@ -131,6 +131,7 @@ test("pages load and private files don't", async () => {
 test("addresses without a slash redirect inside the site", async () => {
   assert.equal((await call("/tools?x=1")).headers.get("location"), "/tools/?x=1");
   assert.equal((await call("/analytics/")).headers.get("location"), "/admin/");
+  assert.equal((await call("/build-log/")).headers.get("location"), "/changelog/");
   const res = await new Promise((done) => http.get({ port: PORT, host: "127.0.0.1", path: "//tools" }, done));
   assert.ok(!String(res.headers.location || "").startsWith("//"));
   res.resume();
@@ -171,29 +172,6 @@ test("page tags are read safely", () => {
 test("newsletter text can't add its own HTML", () => {
   const html = toHtml('Hi <script>x</script> **bold** [a](https://e.com/"onx) [b](javascript:1)\n\n- one\n- two');
   assert.ok(!html.includes("<script>") && html.includes("<strong>bold</strong>") && html.includes("<li") && !html.includes('href="javascript'));
-});
-
-test("the lessons ask for a name and remember it", async () => {
-  const closed = await call("/student/");
-  assert.equal(closed.status, 200);
-  assert.equal(closed.headers.get("x-robots-tag"), "noindex, nofollow");
-  assert.match(await closed.text(), /id="login"/);
-  for (const p of ["/student/index.html", "/student/app.js", "/student//index.html"]) assert.match(await (await call(p)).text(), /id="login"/, p);
-  assert.match((await call("/student/student.css")).headers.get("content-type"), /css/);
-  assert.equal((await call("/api/student/session", "POST", { name: "someone else" })).status, 401);
-  assert.equal((await call("/api/student/session", "POST", { name: ["Test Student"] })).status, 401);
-  assert.equal((await call("/api/student/session", "POST", { name: "Test Student" }, { "sec-fetch-site": "cross-site" })).status, 403);
-  for (const name of ["  test   STUDENT ", "تجربة"]) {
-    const res = await call("/api/student/session", "POST", { name });
-    assert.equal(res.status, 200);
-    const cookie = res.headers.get("set-cookie");
-    assert.match(cookie, /Path=\/student; Max-Age=34560000; SameSite=Lax/);
-    const open = await call("/student/", "GET", null, { cookie: cookie.split(";")[0] });
-    assert.match(open.headers.get("set-cookie"), /Max-Age=34560000/, "every visit starts the 400 days again");
-    assert.match(await open.text(), /app\.js/);
-  }
-  assert.match(await (await call("/student/", "GET", null, { cookie: "student=nobody" })).text(), /id="login"/);
-  assert.match(await (await call("/student/", "GET", null, { cookie: "student=%zz" })).text(), /id="login"/);
 });
 
 test("admin needs a password and locks out guessing", async () => {
@@ -249,12 +227,12 @@ test("prices are read the way people type them", () => {
   for (const [typed, cents] of [["5", 500], ["$10", 1000], [" 7.5 ", 750], ["7,50", 750], [12.34, 1234], ["", null], ["abc", null], ["-5", null], ["1e3", null], ["5.999", null], [null, null], [{}, null]]) assert.equal(parseAmount(typed), cents, String(typed));
   assert.equal(dollars(500), "$5");
   assert.equal(dollars(1250), "$12.50");
-  assert.deepEqual([MIN, MIN_PAID, dollars(MIN)], [0, 100, "$0"]);
+  assert.deepEqual([MIN, CHOICES[0], NOTE_BELOW, dollars(MIN)], [100, 100, 500, "$1"]);
 });
 
-test("the checkout charges what the buyer chose, and $0 needs a note", async () => {
+test("the checkout charges what the buyer chose, from $1", async () => {
   const buy = (amount, ip = "5.0.0.1") => call("/api/playbook/checkout", "POST", { amount }, from(ip));
-  for (const bad of ["0.50", "0.99", "0", "$0", "", "-10", "501", "free"]) assert.equal((await buy(bad)).status, 400, bad);
+  for (const bad of ["0.50", "0.99", "0", "$0", "", "-10", "501", "free", "1", "4.99"]) assert.equal((await buy(bad)).status, 400, bad);
   assert.equal(checkouts.length, 0, "nothing reached Whop");
   assert.equal((await call("/api/playbook/checkout", "POST", { amount: "10" }, { "sec-fetch-site": "cross-site" })).status, 403);
   assert.equal((await call("/api/playbook/checkout")).status, 405);
@@ -377,41 +355,41 @@ test("a sale is emailed once, tracked, and refunds stop the downloads", { skip: 
   oldPayments = [];
 });
 
-test("a $0 copy costs a note, is emailed once, and is not a sale", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
+test("less than $5 needs a note, which stays with the sale", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {
   const note = "I teach a class of twelve and we want to build the night light.";
-  const ask = (body, ip = "6.0.0.1") => call("/api/playbook/checkout", "POST", { amount: "0", email: "maker@example.com", name: "mona", note, ...body }, from(ip));
-  for (const [body, field] of [[{ email: "" }, "email"], [{ email: "not an email" }, "email"], [{ note: "" }, "note"], [{ note: " \u200b short " }, "note"], [{ note: "x".repeat(1001) }, "note"]]) {
-    const res = await ask(body);
-    assert.deepEqual([res.status, (await res.json()).field], [400, field], JSON.stringify(body).slice(0, 60));
-  }
-  assert.equal((await ask({ email: "robot@example.com", website: "spam" })).status, 200, "programs think it worked");
-  const before = buyerMails.length;
+  const ask = (body, ip = "6.0.0.1") => call("/api/playbook/checkout", "POST", { amount: "1", note, ...body }, from(ip));
   const opened = checkouts.length;
-  assert.deepEqual(await (await ask()).json(), { free: true });
-  for (let i = 0; i < 100 && buyerMails.length === before; i += 1) await new Promise((r) => setTimeout(r, 40));
-  // The same address again, in capitals: nothing more is sent today
-  assert.equal((await ask({ email: "MAKER@example.com" }, "6.0.0.2")).status, 200);
-  await new Promise((r) => setTimeout(r, 500));
-  const got = buyerMails.slice(before);
-  assert.deepEqual(got.map((m) => m.to[0]), ["maker@example.com"]);
-  assert.match(got[0].html, /Thank you for your note!<[\s\S]*Hi Mona,/);
-  assert.ok(!/buying|bought/.test(got[0].text), "a free copy is not called a purchase");
-  assert.equal(Buffer.from(got[0].attachments[0].content, "base64").toString(), "%PDF-1.7 the book");
-  assert.equal(checkouts.length, opened, "Whop is not asked");
-  const link = new URL(/https:\/\/peterishak\.dev(\/api\/playbook\/code\?t=[0-9a-f-]+)/.exec(got[0].text)[0]);
-  assert.equal(await (await call(link.pathname + link.search, "GET", null, from("6.0.0.3"))).text(), "PK the code");
+  for (const [body, says] of [[{ note: "" }, /Below \$5/], [{ note: " \u200b short " }, /Below \$5/], [{ note: "", amount: "4.99" }, /Below \$5/], [{ note: "x".repeat(1001) }, /too long|bit long/]]) {
+    const res = await ask(body);
+    const got = await res.json();
+    assert.deepEqual([res.status, got.field], [400, "note"]);
+    assert.match(got.error, says);
+  }
+  assert.equal(checkouts.length, opened, "nothing reached Whop");
 
-  const plain = await fetch(`${BASE}/api/playbook/checkout`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded", ...from("6.0.0.4") }, body: new URLSearchParams({ amount: "0", email: "plain@example.com", note }) });
-  assert.deepEqual([plain.status, plain.headers.get("location")], [303, "/playbook/thanks/"]);
-  const flood = [];
-  for (let i = 0; i < 6; i += 1) flood.push((await ask({}, "6.0.0.5")).status);
-  assert.deepEqual(flood, [200, 200, 200, 200, 200, 429]);
+  const [one, two] = [await (await ask({ note: `${note}\u202e` })).json(), await (await ask({ note: "Somebody who never pays in the end." })).json()];
+  assert.notEqual(one.id, two.id, "a checkout with a note is not shared");
+  const sent = checkouts.at(-2);
+  assert.equal(sent.variant.initial_price, 1);
+  assert.match(sent.metadata.note_id, /^[0-9a-f-]{36}$/);
+  assert.ok(!JSON.stringify(sent).includes("night light"), "Whop doesn't get the text");
+  await ask({ amount: "5.01", note: "" }, "6.0.0.2");
+  assert.equal(checkouts.at(-1).metadata.note_id, undefined);
 
+  payments = [payment("pay_low", { subtotal: usd("1.00"), metadata: sent.metadata }), payment("pay_full", { metadata: { note_id: "' or true" } })];
   const login = await call("/api/admin/session", "POST", { password: "test password" }, from("6.0.0.9"));
-  const { orders } = await (await call("/api/admin/sales", "GET", null, { ...from("6.0.0.9"), cookie: login.headers.get("set-cookie").split(";")[0] })).json();
-  const mine = orders.filter((o) => o.note);
-  assert.deepEqual(mine.map((o) => o.email).sort(), ["maker@example.com", "plain@example.com"]);
-  assert.ok(mine.every((o) => o.amount_cents === 0 && o.price_cents === 0 && o.id.startsWith("free_")));
+  const h = { ...from("6.0.0.9"), cookie: login.headers.get("set-cookie").split(";")[0] };
+  let low;
+  for (let i = 0; i < 100 && !low?.buyer_note; i += 1) {
+    await new Promise((r) => setTimeout(r, 60));
+    low = (await (await call("/api/admin/sales", "GET", null, h)).json()).orders.find((o) => o.id === "pay_low");
+  }
+  assert.deepEqual([low.buyer_note, low.note, low.price_cents], [note, null, 100]);
+  const { orders } = await (await call("/api/admin/sales", "GET", null, h)).json();
+  assert.equal(orders.filter((o) => o.buyer_note).length, 1);
+  for (let i = 0; i < 100 && !buyerMails.some((m) => m.to[0] === "pay_low@example.com"); i += 1) await new Promise((r) => setTimeout(r, 60));
+  assert.match(buyerMails.find((m) => m.to[0] === "pay_low@example.com").html, /Thank you/);
+  payments = [];
 });
 
 test("reviews wait for approval", { skip: !DB && "TEST_DATABASE_URL is not set" }, async () => {

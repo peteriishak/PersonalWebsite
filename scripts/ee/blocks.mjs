@@ -1,4 +1,4 @@
-// The pieces that every lesson page is made of, on /ee/ and on /antenna/: maths, figures, solved problems and questions.
+// The pieces that every lesson page is made of: maths, figures, solved problems and questions.
 
 import fs from "node:fs";
 import { renderTex, richText } from "../../assets/ee/lib/format.js";
