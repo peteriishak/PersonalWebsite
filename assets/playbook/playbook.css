@@ -108,10 +108,6 @@ html:not(.js) .pb-choices { display: none; }
 .pb-get .pb-card .btn-primary:hover { background: #46382d; border-color: #46382d; }
 .pb-card .btn-primary { width: 100%; margin-top: 20px; justify-content: center; white-space: pre-wrap; }
 .pb-status:not(:empty) { margin-top: 12px; font-weight: 500; color: var(--bad); }
-#pb-pay { outline: 0; scroll-margin-top: 120px; }
-.pb-chosen { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border-strong); font-size: 1.1rem; font-weight: 500; }
-.pb-chosen b { margin-left: 8px; font-weight: 500; color: var(--accent); }
-.pb-change { min-height: 44px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .pb-free { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; margin-top: clamp(36px, 6vh, 60px); }
 .pb-free p { max-width: 36rem; color: var(--ink-soft); } .pb-free b { font-weight: 500; color: var(--ink); }
 

@@ -1,11 +1,12 @@
-// POST /api/playbook/checkout { amount, note }: makes a Whop checkout for the price the buyer chose. The page shows
-// it in place. Without JavaScript the form is sent the normal way and the buyer goes to Whop's own page.
+// POST /api/playbook/checkout { amount, note }: makes a Whop checkout for the price the buyer chose. The buyer
+// pays on Whop's own page: the script on the page goes there, and without JavaScript this answers with a redirect.
 // Below $5 it also needs a note. The note is kept here, and Whop only gets its id.
 //
 // GET /api/playbook/sample: the free sample, no email needed. Both are counted in PostHog.
 
 import fs from "node:fs";
 
+import { isOwner } from "../auth.mjs";
 import { clientIp, fail, json, rateLimit, sameOrigin } from "../http.mjs";
 import { slugify } from "../links.mjs";
 import { MAX, MIN, NOTE_BELOW, NOTE_LENGTH, dollars, parseAmount } from "../price.mjs";
@@ -36,7 +37,7 @@ export const checkout = async (req, res) => {
 
   let made;
   try {
-    made = await createCheckout(cents, note && await keepNote(cents, note));
+    made = await createCheckout(cents, { noteId: note && await keepNote(cents, note), visitor: clientIp(req), owner: isOwner(req) });
   } catch (err) {
     console.error("Checkout not created:", err.message);
     throw fail(502, `The checkout didn't open. Try again in a minute. ${HELP}`);

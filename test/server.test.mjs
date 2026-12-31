@@ -244,12 +244,14 @@ test("the checkout charges what the buyer chose, from $1", async () => {
   assert.deepEqual([got.price, got.url], ["$12.50", "https://whop.com/checkout/ch_1"]);
   const sent = checkouts[0];
   assert.deepEqual([sent.variant.initial_price, sent.variant.currency, sent.variant.billing_type, sent.variant.product_id, sent.redirect_url], [12.5, "usd", "one_time", PRODUCT, "https://peterishak.dev/playbook/thanks/"]);
-  await buy("12.5", "5.0.0.2");
-  assert.equal(checkouts.length, 1, "the same price is reused");
+  assert.equal((await (await buy("12.5")).json()).url, got.url);
+  assert.equal(checkouts.length, 1, "the same visitor gets the same checkout");
+  assert.equal(sent.metadata.owner, undefined);
+  assert.notEqual((await (await buy("12.5", "5.0.0.2")).json()).url, got.url, "another visitor gets a new one");
 
   const plain = await fetch(`${BASE}/api/playbook/checkout`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded", ...from("5.0.0.3") }, body: "amount=5" });
   assert.equal(plain.status, 303);
-  assert.equal(plain.headers.get("location"), "https://whop.com/checkout/ch_2");
+  assert.equal(plain.headers.get("location"), "https://whop.com/checkout/ch_3");
   const flood = [];
   for (let i = 0; i < 21; i += 1) flood.push((await buy("5", "5.0.0.4")).status);
   assert.equal(flood.at(-1), 429);

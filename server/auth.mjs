@@ -40,6 +40,16 @@ export const isSignedIn = (req) => {
   return Boolean(signature) && Number(expires) > Date.now() && same(signature, sign(expires));
 };
 
+// The session cookie only goes to /api/admin. This second one goes everywhere, and only says "this is the
+// owner's browser", so that a checkout Peter opens himself is not reported as a customer's.
+const OWNER = "site_owner";
+export const ownerCookie = () =>
+  `${OWNER}=${sign("owner")}; Path=/; Max-Age=${365 * 86400}; HttpOnly; SameSite=Lax${process.env.SITE_ENV === "production" ? "; Secure" : ""}`;
+export const isOwner = (req) => {
+  const raw = (req.headers.cookie || "").split("; ").find((c) => c.startsWith(`${OWNER}=`));
+  return passwordIsSet() && Boolean(raw) && same(raw.slice(OWNER.length + 1), sign("owner"));
+};
+
 // Wrong guesses: 8 per address, then a 15 minute wait. Counted per running server instance.
 const LIMIT = 8;
 const WINDOW = 15 * 60000;

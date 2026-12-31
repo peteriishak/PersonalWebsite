@@ -25,11 +25,9 @@ if (priceForm) {
   const amount = $("pb-amount");
   const choices = [...priceForm.querySelectorAll("[data-amount]")];
   const submit = priceForm.querySelector("[type=submit]");
-  const pay = $("pb-pay");
   const status = $("pb-status");
   const gift = $("pb-gift");
   const note = $("pb-words");
-  let open = null;
 
   const read = () => {
     const s = amount.value.trim().replace(/^\$\s*/, "").replace(/^(\d+),(\d{1,2})$/, "$1.$2");
@@ -53,23 +51,8 @@ if (priceForm) {
   note.addEventListener("input", () => { note.removeAttribute("aria-invalid"); status.textContent = ""; });
   refresh();
 
-  const loadWhop = () => new Promise((done, stop) => {
-    if (window.WhopElements) return done(window.WhopElements);
-    const s = document.createElement("script");
-    s.src = "https://cdn.whop.com/elements/amber/elements.js";
-    s.dataset.whopElements = "";
-    s.onload = () => (window.WhopElements ? done(window.WhopElements) : stop(new Error("Whop is not ready")));
-    s.onerror = () => stop(new Error("Whop could not be loaded"));
-    document.head.append(s);
-  });
-
-  const back = () => {
-    open?.destroy();
-    open = null;
-    pay.hidden = true;
-    priceForm.hidden = false;
-  };
-  $("pb-change").addEventListener("click", () => { back(); amount.focus(); });
+  // Back from Whop with the browser's back button, the page can come back as it was left
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { submit.disabled = false; refresh(); } });
 
   priceForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -80,53 +63,18 @@ if (priceForm) {
     try {
       const res = await fetch(priceForm.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ amount: amount.value, placement: "price", ...(note.required ? { note: note.value } : {}) }) });
       made = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res.ok || !made.url) {
+        submit.disabled = false;
         status.textContent = made.error || "The checkout didn't open. Try again in a minute.";
         if (res.status === 400) { const wrong = made.field === "note" ? note : amount; wrong.setAttribute("aria-invalid", "true"); wrong.focus(); }
         return;
       }
     } catch (_) {
+      submit.disabled = false;
       status.textContent = "No connection. Check your internet and try again.";
       return;
-    } finally {
-      submit.disabled = false;
     }
-
-    $("pb-price").textContent = made.price;
-    $("pb-hosted").href = made.url;
-    const box = document.createElement("div");
-    const wait = document.createElement("p");
-    wait.className = "pb-small";
-    wait.textContent = "Opening the checkout…";
-    $("pb-checkout").replaceChildren(wait, box);
-    priceForm.hidden = true;
-    pay.hidden = false;
-    pay.focus({ preventScroll: true });
-    pay.scrollIntoView({ block: "start" });
-
-    // If the checkout can't be shown here, Whop's own page always works
-    const elsewhere = () => { if (!pay.hidden && wait.isConnected) location.assign(made.url); };
-    const timer = setTimeout(elsewhere, 15000);
-    try {
-      const whop = await loadWhop();
-      if (pay.hidden) return clearTimeout(timer);
-      open = whop().checkout.create({
-        checkoutConfiguration: made.id,
-        returnUrl: `${location.origin}/playbook/thanks/`,
-        appearance: { theme: { appearance: "light", accentColor: "brown", grayColor: "sand" }, variables: { "--radius": "12px" } },
-        onComplete: (got) => {
-          if (got.result === "payment") location.assign("/playbook/thanks/?status=succeeded");
-        },
-      });
-      open.create("checkout", {
-        onReady: () => { clearTimeout(timer); wait.remove(); },
-        onError: () => { clearTimeout(timer); elsewhere(); },
-      }).mount(box);
-    } catch (err) {
-      console.error(err);
-      clearTimeout(timer);
-      elsewhere();
-    }
+    location.assign(made.url);
   });
 
   // On a phone the button stays in reach, except where the price form or the top button is already on screen

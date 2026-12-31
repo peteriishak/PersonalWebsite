@@ -4,7 +4,7 @@
 import { live, report } from "../analytics-report.mjs";
 import {
   checkPassword, clearFailures, endedSessionCookie, isLockedOut, isSignedIn, newSessionCookie, noteFailure,
-  passwordIsSet,
+  ownerCookie, passwordIsSet,
 } from "../auth.mjs";
 import { query } from "../db.mjs";
 import { clientIp, fail, json, sameOrigin } from "../http.mjs";
@@ -23,7 +23,11 @@ const session = async (req, res) => {
     res.setHeader("Set-Cookie", endedSessionCookie());
     return json(res, 200, { ok: true });
   }
-  if (req.method === "GET") return json(res, isSignedIn(req) ? 200 : 401, { signedIn: isSignedIn(req) });
+  if (req.method === "GET") {
+    const signedIn = isSignedIn(req);
+    if (signedIn) res.setHeader("Set-Cookie", ownerCookie());
+    return json(res, signedIn ? 200 : 401, { signedIn });
+  }
   if (req.method !== "POST") return json(res, 405, { error: "Not allowed." });
   if (!passwordIsSet()) return json(res, 503, { error: "ADMIN_PASSWORD is not set on the server." });
   const ip = clientIp(req);
@@ -34,7 +38,7 @@ const session = async (req, res) => {
     return json(res, 401, { error: "That password is not right." });
   }
   clearFailures(ip);
-  res.setHeader("Set-Cookie", newSessionCookie());
+  res.setHeader("Set-Cookie", [newSessionCookie(), ownerCookie()]);
   return json(res, 200, { ok: true });
 };
 

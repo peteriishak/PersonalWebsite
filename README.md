@@ -65,7 +65,7 @@ Without a database everything works except newsletter sign-ups, the subscriber p
 | `ADMIN_PASSWORD` | Password for `/admin/` |
 | `WHOP_API_KEY`, `WHOP_ACCOUNT_ID` | The Peter Ishak account on Whop: making checkouts, reading playbook sales once a minute, and the PDF and prompts that buyers get |
 | `WHOP_OLD_API_KEY`, `WHOP_OLD_ACCOUNT_ID` | Optional. The account that sold the book until December 2026, only read so that refunds of old sales show up |
-| `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `LarkLabs <support@example.com>` |
+| `RESEND_API_KEY`, `SHOP_FROM` | Emails to buyers, for example `Electrotik <support@example.com>` |
 | `POSTHOG_API_KEY` | Personal API key with Query Read access, for the analytics tab |
 | `SITE_ENV` | `production` on the live site. Click tracking only reports there |
 | `RESEND_API_KEY`, `NEWSLETTER_FROM` | Turn on newsletter sending. Until both are set, issues can only be saved as drafts |
@@ -89,8 +89,7 @@ page previews and questions are in `PLAYBOOK` in `scripts/site-data.mjs` and `pa
 
 Buyers choose the price, from $1. Below $5 they also leave a note. Both limits, the highest price and the suggested ones are in
 `server/price.mjs`; run `npm run build` after changing them. `POST /api/playbook/checkout` checks the price and the note, makes a
-Whop checkout for exactly that amount, and the page shows it in place. If that can't load, or without JavaScript, the buyer goes to
-Whop's own page. Whop sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
+Whop checkout for exactly that amount, and the buyer goes to Whop's own page to pay. Whop sends people back to `/playbook/thanks/`. The Whop key needs permission to create checkouts and plans.
 
 A note stays in the `checkout_notes` table. Whop only gets its id, as metadata of the checkout, and returns it with the payment.
 Paid notes are in `/admin/#sales`; the others are deleted after 30 days. Until the end of December 2026 the book could be taken for

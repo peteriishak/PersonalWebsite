@@ -4,7 +4,7 @@
 //   WHOP_API_KEY, WHOP_ACCOUNT_ID   the Peter Ishak account: checkouts, sales, and the PDF and prompts that go out
 //   WHOP_OLD_API_KEY, WHOP_OLD_ACCOUNT_ID   the LarkLaunch account, where the book was sold until December 2026.
 //                                   Only read, so that a refund of an old sale is still noticed. Can be left out.
-//   RESEND_API_KEY, SHOP_FROM       sending, for example: LarkLabs <support@example.com>
+//   RESEND_API_KEY, SHOP_FROM       sending, for example: Electrotik <support@example.com>
 
 import { query } from "./db.mjs";
 import { SITE, lastEvent, layout, post, toHtml, toText } from "./mail.mjs";
@@ -103,14 +103,16 @@ const made = new Map();
 export const keepNote = async (amount, note) =>
   (await query("insert into checkout_notes (price_cents, note) values ($1, $2) returning id", [amount, note]))[0].id;
 
-/** A checkout for one price. Buyers who choose the same price share it, so Whop doesn't fill up with copies.
- *  One with a note is only for the person who wrote it: payments carry the metadata of their checkout. */
-export const createCheckout = async (amount, noteId) => {
-  const hit = !noteId && made.get(amount);
+/** A checkout for one price and one visitor. Pressing the button again gives the same visitor the same one. Visitors
+ *  never share: the message in Telegram that somebody opened the checkout is made from this list at Whop.
+ *  One with a note is always new: payments carry the metadata of their checkout. `owner` keeps Peter's own out. */
+export const createCheckout = async (amount, { noteId, visitor = "", owner = false } = {}) => {
+  const same = `${amount} ${owner} ${visitor}`;
+  const hit = !noteId && made.get(same);
   if (hit && Date.now() - hit.at < 6 * 3600000) return hit;
   const got = await whop("/checkout_configurations", {
     account_id: process.env.WHOP_ACCOUNT_ID, mode: "payment", redirect_url: `${SITE}/playbook/thanks/`,
-    metadata: { source: "peterishak.dev", price_cents: String(amount), ...(noteId ? { note_id: noteId } : {}) },
+    metadata: { source: "peterishak.dev", price_cents: String(amount), productName: BOOK, ...(noteId ? { note_id: noteId } : {}), ...(owner ? { owner: "1" } : {}) },
     variant: {
       product_id: PRODUCT, title: BOOK, billing_type: "one_time", release_method: "buy_now", visibility: "hidden",
       currency: "usd", initial_price: amount / 100, unlimited_stock: true,
@@ -122,7 +124,7 @@ export const createCheckout = async (amount, noteId) => {
   if (got.variant && Math.round(got.variant.initial_price * 100) !== amount) throw new Error("Whop made a checkout with another price");
   const entry = { id: got.id, url: url.href, at: Date.now() };
   if (made.size > 500) made.clear();
-  if (!noteId) made.set(amount, entry);
+  if (!noteId) made.set(same, entry);
   return entry;
 };
 
